@@ -1,45 +1,23 @@
-# Productietijgers – Leveranciers & verzekeringstool (prototype)
+# Productietijgers – Leveranciersbank (prototype v2)
 
-Een klikbaar prototype van een interne tool voor Productietijgers. Hiermee kun je:
+Een interne webshop voor evenementmateriaal. Hier staan alle leveranciers, hun prijzen en verzekeringswaardes bij elkaar, en vanuit de tool vraag je ook offertes aan.
 
-1. **Een aanvraag samenstellen als in een webshop.** Je kiest aantallen, bijvoorbeeld 100× bouwhek, 50× dixie, 1× podium 6×4 en 1× poort, en vult een budget en eventueel de datum van het evenement in.
-2. **De 3 beste opties krijgen** op basis van offertes van eerdere leveranciers:
-   - **Goedkoopst**: laagste totaalprijs, inclusief transportkosten per leverancier.
-   - **Snelst leverbaar**: kortste levertijd. De traagste leverancier in de mix bepaalt de levertijd.
-   - **Beste voorstel**: een afweging van prijs, levertijd, betrouwbaarheid, aantal leveranciers en hoe recent de prijzen zijn.
-3. **Per voorstel de te verzekeren waarde zien** en er met één klik een **project** van maken, met een verzekeringsoverzicht per leverancier dat je kunt afdrukken.
-4. **Offertes inlezen.** Je plakt de tekst van een offerte, controleert de herkende regels en slaat ze op. Daarmee groeit de catalogus.
-5. **De catalogus bekijken en exporteren** als CSV, als basis voor de gedeelde Google Sheet.
+## Wat het doet
 
-> ⚠️ Alle leveranciers, prijzen en verzekeringswaardes zijn **verzonnen voorbeelddata**.
+- **Catalogus als webshop:** grote categorietegels (bouwhekken, dixies, podia, …). Per categorie zie je de productkaarten, eerst van **leveranciers waarmee we eerder werkten** en daarna van **nieuwe leveranciers**. Rechtsboven kun je sorteren op prijs, levertijd, ervaring, verzekeringswaarde of offertedatum.
+- **Productpagina:** afmetingen, levering of zelf ophalen, transportkosten, opbouw, levertijd, voorraad, verzekeringswaarde, *wat vonden wij ervan* (bewerkbaar), een vergelijking met andere leveranciers en een knop **In winkelmandje**. Je kunt ook een echte productfoto uploaden.
+- **Nieuwe aanvraag:** het winkelmandje komt hier binnen. De tool rekent alle combinaties door en geeft drie voorstellen: **goedkoopst**, **snelst leverbaar** en **beste voorstel**. Het beste voorstel blijft zo veel mogelijk bij de leveranciers die je zelf koos.
+- **Projecten:** een verzekeringsoverzicht per leverancier, plus **offerteaanvraag-mails** die al zijn opgesteld. Een medewerker controleert elke mail, vinkt dat aan en keurt hem goed. Daarna kan de mail verstuurd worden.
+- **Offerte inlezen:** je uploadt een PDF of foto, of plakt de tekst. Claude haalt de leverancier, regels, prijzen en verzekeringswaardes eruit. Jij controleert alles, waarna het in de catalogus komt.
 
-## Bekijken
+## Gedeeld werken
 
-Open `index.html` in een browser. Er is geen installatie nodig.
+In Claude gebruikt de pagina een gedeelde database. Iedereen met wie het artifact gedeeld is (rol *Contributor* of hoger) ziet dezelfde catalogus en projecten. Het winkelmandje is per persoon.
 
-Online zetten via **GitHub Pages**: ga naar *Settings → Pages → Branch: main / root*. De tool staat dan op `https://<gebruikersnaam>.github.io/<repo-naam>/`.
+Buiten Claude, bijvoorbeeld via GitHub Pages, draait de pagina in **demo-modus** met voorbeelddata. Wijzigingen worden daar niet bewaard.
 
-Gegevens worden in dit prototype alleen in de eigen browser opgeslagen (localStorage). Collega's zien elkaars wijzigingen dus nog niet.
+## Nog niet automatisch
 
-## Van prototype naar echte tool
+- **Mails versturen:** dit gebeurt nu via *Open in mailprogramma* of *Kopieer tekst*, daarna markeer je de mail als verstuurd. Automatisch versturen na goedkeuring vraagt een gekoppelde Gmail- of Outlook-koppeling, of een eigen backend.
 
-| Onderdeel | Prototype | Echte versie (voorstel) |
-|---|---|---|
-| Data | Vast in de code + browseropslag | Gedeelde **Google Sheet** (tabbladen *Leveranciers*, *Artikelen*, *Aanbod*, *Projecten*) of een database die met de Sheet synchroniseert |
-| Inloggen | Geen | Inloggen met Google Workspace-account van kantoor |
-| Offerte inlezen | Eenvoudige tekstherkenning | **AI** leest PDF's of mails uit, bijvoorbeeld automatisch via **Zapier** zodra een offerte binnenkomt; een mens keurt goed |
-| Combinaties | Eén leverancier per artikel | Ook aantallen verdelen over meerdere leveranciers, beschikbaarheid per datum, kortingen bij grote aantallen |
-| Verzekering | Overzicht op scherm/print | Export naar PDF of mail naar de verzekeraar, waarschuwing bij verouderde waardes |
-
-### Datamodel (zo kan de Google Sheet eruitzien)
-
-- **Leveranciers**: id, naam, contact, transportkosten, betrouwbaarheid (1–5)
-- **Artikelen**: id, standaardnaam, categorie, synoniemen (bijv. "Heras", "bouwhek 350 cm")
-- **Aanbod**: leverancier, artikel, prijs per stuk, verzekeringswaarde per stuk, levertijd (werkdagen), max. voorraad, offertedatum, link naar offerte-PDF
-- **Projecten**: naam, datum, budget, gekozen regels, totaal, verzekerde waarde
-
-Het belangrijkste werk vooraf is een **vaste lijst met standaardartikelen**. Alleen dan kan de tool offertes van verschillende leveranciers met elkaar vergelijken.
-
-### Hoe de "3 beste opties" worden berekend
-
-Voor elk artikel zoekt de tool de leveranciers die genoeg voorraad hebben en op tijd kunnen leveren. Daarna rekent de tool alle combinaties door. Per combinatie telt hij de artikelprijzen op, plus één keer de transportkosten per leverancier. Uit de combinaties binnen het budget kiest hij de goedkoopste en de snelste. De "beste" krijgt een score: 40% prijs, 20% levertijd, 25% betrouwbaarheid, 15% zo min mogelijk leveranciers, met een aftrek voor prijzen die ouder zijn dan 12 maanden. Zie de functie `zoek()` in `index.html`.
+Alle leveranciers en prijzen zijn **verzonnen voorbeelddata**.

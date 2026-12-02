@@ -3,542 +3,936 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Productietijgers · Leveranciers &amp; Verzekeringstool (prototype)</title>
+<title>Productietijgers · Leveranciersbank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --coral:#f3615a; --coral-d:#d94b44; --coral-l:#fde6e4;
-    --ink:#1f2430; --muted:#6b7280; --line:#e7e2de; --bg:#faf7f5; --card:#fff;
-    --ok:#16a34a; --warn:#b45309; --warn-l:#fef3c7; --bad:#b91c1c;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
-  header{background:var(--ink);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-  .brand{font-weight:800;font-size:19px;letter-spacing:.2px}
-  .brand span{color:var(--coral)}
-  .brand small{display:block;font-weight:400;font-size:12px;color:#c9ccd3}
-  nav{display:flex;gap:4px;flex-wrap:wrap}
-  nav button{background:transparent;border:0;color:#d6d9df;padding:8px 14px;border-radius:8px;font-size:14px;cursor:pointer}
-  nav button.active,nav button:hover{background:#ffffff1a;color:#fff}
-  nav button.active{box-shadow:inset 0 -3px 0 var(--coral)}
-  .proto{margin-left:auto;background:var(--coral);color:#fff;font-size:12px;padding:4px 10px;border-radius:99px}
-  main{max-width:1280px;margin:0 auto;padding:24px}
-  h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:0 0 12px} h3{font-size:15px;margin:0 0 8px}
-  .sub{color:var(--muted);margin:0 0 20px}
-  .layout{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
-  @media (max-width:900px){.layout{grid-template-columns:1fr}}
-  .cat-title{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:18px 0 10px;font-weight:700}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
-  .prod .icon{font-size:26px;width:46px;height:46px;border-radius:10px;background:var(--coral-l);display:flex;align-items:center;justify-content:center;margin-bottom:8px}
-  .prod .name{font-weight:700}
-  .prod .meta{color:var(--muted);font-size:13px;margin:2px 0 10px}
-  .prod.selected{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral-l)}
-  .qty{display:flex;align-items:center;gap:6px}
-  .qty button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;font-size:16px}
-  .qty input{width:70px;height:30px;text-align:center;border:1px solid var(--line);border-radius:8px;font-size:14px}
-  .side{position:sticky;top:16px}
-  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
-  input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
-  textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
-  .btn{display:inline-block;background:var(--coral);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px}
-  .btn:hover{background:var(--coral-d)}
-  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
-  .btn.ghost:hover{background:#f3f0ee}
-  .btn.full{width:100%;margin-top:14px}
-  .btn.sm{padding:6px 10px;font-size:13px}
-  .req-list{list-style:none;padding:0;margin:8px 0;font-size:14px}
-  .req-list li{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line)}
-  .empty{color:var(--muted);font-size:14px}
-  .options{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
-  @media (max-width:1100px){.options{grid-template-columns:1fr}}
-  .opt{border-top:5px solid var(--coral)}
-  .opt.o-snel{border-top-color:#2563eb}.opt.o-beste{border-top-color:#16a34a}
-  .tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--coral-l);color:var(--coral-d)}
-  .o-snel .tag{background:#dbeafe;color:#1d4ed8}.o-beste .tag{background:#dcfce7;color:#15803d}
-  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-  .kpi{background:var(--bg);border-radius:8px;padding:8px 10px}
-  .kpi b{display:block;font-size:17px}
-  .kpi span{font-size:12px;color:var(--muted)}
-  .kpi.verz{grid-column:1/-1;background:var(--ink);color:#fff}
-  .kpi.verz span{color:#c9ccd3}
-  table{width:100%;border-collapse:collapse;font-size:13px}
-  th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:6px 6px}
-  td{border-bottom:1px solid var(--line);padding:6px 6px;vertical-align:top}
-  td.n,th.n{text-align:right;white-space:nowrap}
-  .warn{background:var(--warn-l);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:13px;margin:8px 0}
-  .info{background:#eef2ff;color:#3730a3;border-radius:8px;padding:10px 12px;font-size:13px;margin:0 0 16px}
-  .badge-old{color:var(--warn);font-weight:700;font-size:12px}
-  .why{font-size:13px;color:var(--muted);margin:6px 0 0}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  @media (max-width:900px){.two{grid-template-columns:1fr}}
-  .proj-item{cursor:pointer}
-  .proj-item:hover{border-color:var(--coral)}
-  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
-  .toast.show{opacity:1}
-  .hidden{display:none}
-  .stars{color:#f59e0b;letter-spacing:1px}
-  @media print{header,nav,.no-print{display:none!important} body{background:#fff} .card{border:0}}
+/*
+VOICE: warm, praktisch, als een goede webshop: rustig wit, grote beelden, weinig ruis.
+IDEA: de catalogus gedraagt zich als een webwinkel voor evenementmateriaal (zoals PLNTS/SOLK).
+PICTURE: geschilderd ogende SVG-scènes per categorie en productillustraties op een zandkleurige ondergrond.
+COLOUR and TYPE: koraal #f3615a (Productietijgers) als accent, inkt #1f2430, warm wit; Archivo + Inter.
+LAYOUT: grote categorietegels, productgrid met sorteren rechtsboven, productpagina in twee kolommen.
+*/
+:root{color-scheme:light;--coral:#f3615a;--coral-d:#d9463f;--coral-l:#fde4e1;--ink:#1f2430;--ink2:#4b5260;--muted:#7a7f88;--line:#e9e3dc;--bg:#fbf8f4;--sand:#f1eae1;--card:#fff;--ok:#1f8a4c;--ok-l:#def3e6;--warn:#9a5b00;--warn-l:#fdf0d5;--blue:#2457c5;--blue-l:#e1e9fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.tlabel{font-family:Archivo,Inter,sans-serif}
+h1{font-size:clamp(28px,3.4vw,40px);line-height:1.08;margin:0 0 6px;text-wrap:balance;font-weight:800}
+h2{font-size:21px;margin:0 0 12px;font-weight:700}
+h3{font-size:16px;margin:0 0 8px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,244,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:20px;height:68px}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.2px;cursor:pointer;white-space:nowrap}
+.brand span{color:var(--coral)}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600;color:var(--ink2);min-height:44px}
+nav button:hover{background:var(--sand)}
+nav button.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--coral);border-radius:10px 10px 0 0}
+.cartbtn{margin-left:auto;position:relative;background:none;border:0;cursor:pointer;width:48px;height:48px;border-radius:12px;display:grid;place-items:center}
+.cartbtn:hover{background:var(--sand)}
+.cartbtn b{position:absolute;top:4px;right:2px;background:var(--coral);color:#fff;font-size:12px;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.mode{font-size:13px;padding:8px 0;color:var(--ink2);border-bottom:1px solid var(--line);background:var(--sand)}
+@media(max-width:760px){.hbar{flex-wrap:wrap;height:auto;padding:8px 0;gap:4px}nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap}}
+main{padding:28px 0 80px}
+.sub{color:var(--ink2);margin:0 0 22px;max-width:70ch}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:14px}
+.crumb button{background:none;border:0;padding:0;color:var(--ink2);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.tile{position:relative;grid-column:span 2;aspect-ratio:4/4.6;border-radius:16px;overflow:hidden;cursor:pointer;border:0;padding:0;background:#ddd;display:block;text-align:left}
+.tile.big{grid-column:span 3;aspect-ratio:4/3.2}
+.tile svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s ease}
+.tile:hover svg{transform:scale(1.035)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.38))}
+.tlabel{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#fff;font-weight:700;font-size:clamp(20px,2.2vw,28px);z-index:1;text-shadow:0 1px 12px rgba(0,0,0,.3)}
+.tlabel small{display:block;font:500 14px Inter,sans-serif;opacity:.92}
+@media(max-width:800px){.tile,.tile.big{grid-column:span 6;aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.tile svg{transition:none}}
+/* category */
+.banner{position:relative;height:200px;border-radius:16px;overflow:hidden;margin-bottom:22px}
+.banner svg{position:absolute;inset:0;width:100%;height:100%}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.42),transparent 70%)}
+.banner div{position:absolute;left:28px;bottom:24px;color:#fff;z-index:1}
+.banner h1{color:#fff;margin:0}
+.banner p{margin:2px 0 0;opacity:.95}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:40px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sortbox{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
+.sortbox select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font-size:15px}
+.sec{display:flex;align-items:baseline;gap:10px;margin:30px 0 4px}
+.sec span{color:var(--muted);font:500 15px Inter,sans-serif}
+.sec-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.pcard{cursor:pointer;display:flex;flex-direction:column}
+.pimg{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--sand)}
+.pimg svg,.pimg img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s}
+.pcard:hover .pimg svg,.pcard:hover .pimg img{transform:scale(1.04)}
+.pbadge{position:absolute;top:12px;left:12px;background:#fff;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+.pbadge.new{background:var(--blue);color:#fff}
+.pbadge.old{background:var(--warn-l);color:var(--warn);left:auto;right:12px}
+.pmeta{padding:12px 2px 0}
+.plev{font-size:13px;color:var(--muted);font-weight:600}
+.pname{font-weight:600;margin:1px 0 4px}
+.pprice{font-weight:700;font-size:18px;white-space:nowrap}
+.pprice small{font-weight:500;color:var(--muted);font-size:13px}
+.pfacts{font-size:13px;color:var(--ink2);margin-top:2px}
+.stars{color:#e3a008;letter-spacing:1px;white-space:nowrap}
+.padd{margin-top:10px;align-self:flex-start}
+/* buttons, forms */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--coral);color:#fff;border:0;border-radius:12px;padding:0 18px;min-height:44px;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px}
+.btn:hover{background:var(--coral-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--sand)}
+.btn.dark{background:var(--ink)}
+.btn.sm{min-height:38px;padding:0 12px;font-size:14px}
+.btn.full{width:100%}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
+input[type=text],input[type=email],input[type=number],input[type=date],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer}
+.qty button:hover{background:var(--sand)}
+.qty input{width:72px;border:0;text-align:center;font-size:16px;font-weight:600;height:44px;-moz-appearance:textfield}
+/* product page */
+.pp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(min-width:861px){.pp>div:first-child{position:sticky;top:90px}}
+@media(max-width:860px){.pp{grid-template-columns:1fr}}
+.ppimg{border-radius:18px;overflow:hidden;background:var(--sand);aspect-ratio:1;position:relative}
+.ppimg svg,.ppimg img{width:100%;height:100%;display:block;object-fit:cover}
+.pplev{color:var(--ink2);font-weight:600}
+.ppprice{font:800 32px Archivo,sans-serif;margin:10px 0 2px}
+.specs{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+.specs th{text-align:left;font-weight:500;color:var(--ink2);padding:10px 0;border-bottom:1px solid var(--line);width:44%}
+.specs td{padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+.review{background:var(--sand);border-radius:14px;padding:16px 18px;margin-top:20px}
+.review p{margin:6px 0 0}
+.compare{margin-top:20px}
+.compare button{display:flex;justify-content:space-between;width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:6px;cursor:pointer;text-align:left;gap:10px;min-height:44px}
+.compare button:hover{border-color:var(--coral)}
+/* aanvraag */
+.two{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.cartrow{display:grid;grid-template-columns:72px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cartrow .th{width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--sand)}
+.cartrow .th svg,.cartrow .th img{width:100%;height:100%;object-fit:cover;display:block}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;width:44px;height:44px;border-radius:10px;font-size:20px}
+.x:hover{background:var(--sand);color:var(--ink)}
+@media(max-width:600px){.cartrow{grid-template-columns:56px minmax(0,1fr) auto}.cartrow .th{width:56px;height:56px}.cartrow .qty{grid-column:2/4}}
+.mine{display:flex;flex-wrap:wrap;gap:8px 24px;background:var(--sand);border-radius:12px;padding:12px 16px;margin:6px 0 16px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1050px){.opts{grid-template-columns:1fr}}
+.opt{border-top:6px solid var(--coral)}
+.opt.snel{border-top-color:var(--blue)}.opt.beste{border-top-color:var(--ok)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--coral-l);color:var(--coral-d)}
+.snel .tag{background:var(--blue-l);color:var(--blue)}.beste .tag{background:var(--ok-l);color:var(--ok)}
+.why{font-size:14px;color:var(--ink2);margin:8px 0 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.kpi{background:var(--bg);border-radius:10px;padding:9px 12px}
+.kpi span{display:block;font-size:13px;color:var(--muted)}
+.kpi b{font-size:18px;white-space:nowrap}
+.kpi.verz{grid-column:1/-1;background:var(--ink);color:#fff}.kpi.verz span{color:#c8ccd4}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line);padding:7px 6px}
+table.t td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:top}
+.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.p-mine{background:var(--ok-l);color:var(--ok)}
+.p-old{background:var(--warn-l);color:var(--warn)}
+.p-new{background:var(--blue-l);color:var(--blue)}
+.warn{background:var(--warn-l);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+.info{background:var(--blue-l);color:#1d3f8f;border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+.empty{color:var(--muted)}
+/* projects */
+.plist .card{cursor:pointer;margin-bottom:10px;padding:14px 16px}
+.plist .card:hover,.plist .card.on{border-color:var(--coral)}
+.mail{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;background:#fff}
+.mail textarea{min-height:240px;font-size:15px}
+.st-concept{background:var(--sand);color:var(--ink2)}.st-goedgekeurd{background:var(--ok-l);color:var(--ok)}.st-verzonden{background:var(--blue-l);color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;margin:12px 0}
+.check input{width:22px;height:22px}
+/* inlezen */
+.drop{border:2px dashed #d8cfc4;border-radius:16px;padding:30px;text-align:center;background:#fff;cursor:pointer}
+.drop.over{border-color:var(--coral);background:var(--coral-l)}
+.status{font-size:14px;color:var(--ink2);margin-top:10px;min-height:20px}
+.scroll{overflow-x:auto}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.show{opacity:1}
+.hidden{display:none!important}
+@media(max-width:600px){table.t{font-size:13px}}
+@media print{header,.mode,.noprint{display:none!important}body{background:#fff}.card{border:0}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">Productie<span>tijgers</span><small>Leveranciers &amp; verzekeringstool</small></div>
-  <nav id="nav">
-    <button data-view="aanvraag" class="active">Nieuwe aanvraag</button>
-    <button data-view="projecten">Projecten</button>
-    <button data-view="catalogus">Catalogus</button>
-    <button data-view="inlezen">Offerte inlezen</button>
-  </nav>
-  <div class="proto">Prototype · voorbeelddata</div>
+  <div class="wrap hbar">
+    <div class="brand" data-go="catalogus">Productie<span>tijgers</span></div>
+    <nav id="nav">
+      <button data-go="catalogus">Catalogus</button>
+      <button data-go="aanvraag">Nieuwe aanvraag</button>
+      <button data-go="projecten">Projecten</button>
+      <button data-go="inlezen">Offerte inlezen</button>
+    </nav>
+    <button class="cartbtn" data-go="aanvraag" aria-label="Winkelmandje">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
+      <b id="cartcount" class="hidden">0</b>
+    </button>
+  </div>
+  <div class="mode hidden" id="mode"><div class="wrap" id="modetxt"></div></div>
 </header>
-
-<main>
-  <!-- ============ NIEUWE AANVRAAG ============ -->
-  <section id="v-aanvraag">
-    <h1>Nieuwe aanvraag</h1>
-    <p class="sub">Kies wat je nodig hebt. De tool zoekt in de offertes van eerdere leveranciers naar de drie beste combinaties.</p>
-    <div class="layout">
-      <div id="shop"></div>
-      <aside class="side">
-        <div class="card">
-          <h2>Jouw aanvraag</h2>
-          <ul class="req-list" id="req-list"></ul>
-          <label for="f-naam">Projectnaam</label>
-          <input type="text" id="f-naam" placeholder="bijv. Hockeytoernooi Amstelveen">
-          <label for="f-budget">Budget (€)</label>
-          <input type="number" id="f-budget" value="30000" min="0" step="500">
-          <label for="f-datum">Datum evenement (optioneel)</label>
-          <input type="date" id="f-datum">
-          <button class="btn full" id="b-zoek">Zoek de 3 beste opties</button>
-          <button class="btn ghost full" id="b-leeg" style="margin-top:8px">Aanvraag leegmaken</button>
-        </div>
-      </aside>
-    </div>
-    <div id="results" style="margin-top:28px"></div>
-  </section>
-
-  <!-- ============ PROJECTEN ============ -->
-  <section id="v-projecten" class="hidden">
-    <h1>Projecten</h1>
-    <p class="sub">Projecten die je vanuit een voorstel hebt aangemaakt, met het verzekeringsoverzicht.</p>
-    <div class="two">
-      <div id="proj-list"></div>
-      <div id="proj-detail"></div>
-    </div>
-  </section>
-
-  <!-- ============ CATALOGUS ============ -->
-  <section id="v-catalogus" class="hidden">
-    <h1>Catalogus</h1>
-    <p class="sub">Alle bekende leveranciers en hun aanbod. In de echte versie komt dit uit een gedeelde Google Sheet.</p>
-    <div class="row no-print" style="margin-bottom:14px">
-      <input type="text" id="f-zoekcat" placeholder="Zoek op artikel of leverancier…" style="max-width:320px">
-      <button class="btn ghost sm" id="b-csv">Download als CSV (Google Sheet-sjabloon)</button>
-      <button class="btn ghost sm" id="b-reset">Voorbeelddata herstellen</button>
-    </div>
-    <div class="card" style="margin-bottom:18px"><h2>Leveranciers</h2><div id="tbl-lev"></div></div>
-    <div class="card"><h2>Aanbod (uit offertes)</h2><div id="tbl-aanbod"></div></div>
-  </section>
-
-  <!-- ============ OFFERTE INLEZEN ============ -->
-  <section id="v-inlezen" class="hidden">
-    <h1>Offerte inlezen</h1>
-    <p class="sub">Plak de tekst van een offerte. De tool haalt de regels eruit, jij controleert ze en slaat ze op in de catalogus.</p>
-    <div class="info">In dit prototype doet een eenvoudige tekstherkenning het uitlezen. In de echte versie doet AI dit, ook rechtstreeks uit PDF's of uit offertes die per mail binnenkomen (bijvoorbeeld via Zapier).</div>
-    <div class="two">
-      <div class="card">
-        <label for="f-offerte" style="margin-top:0">Offertetekst</label>
-        <textarea id="f-offerte"></textarea>
-        <button class="btn full" id="b-lees">Offerte uitlezen</button>
-      </div>
-      <div class="card" id="parse-out"><p class="empty">Hier verschijnen de herkende regels.</p></div>
-    </div>
-  </section>
-</main>
-<div class="toast" id="toast"></div>
+<main><div class="wrap" id="app"><p class="empty">Laden…</p></div></main>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="fotoinput" accept="image/*" class="hidden">
 
 <script>
-/* ================= VOORBEELDDATA (verzonnen leveranciers) ================= */
-const DEMO = {
-  leveranciers: [
-    {id:"L1", naam:"Hekwerk Holland",      transport:350, betrouwbaarheid:4.5, contact:"planning@hekwerkholland.example"},
-    {id:"L2", naam:"Dranghek Direct",      transport:250, betrouwbaarheid:3.8, contact:"verhuur@dranghekdirect.example"},
-    {id:"L3", naam:"Sanitair Events",      transport:300, betrouwbaarheid:4.2, contact:"info@sanitairevents.example"},
-    {id:"L4", naam:"Toiletverhuur Noord",  transport:200, betrouwbaarheid:3.5, contact:"orders@toiletnoord.example"},
-    {id:"L5", naam:"PodiumPro Verhuur",    transport:600, betrouwbaarheid:4.7, contact:"sales@podiumpro.example"},
-    {id:"L6", naam:"EventRent Totaal",     transport:450, betrouwbaarheid:4.0, contact:"offerte@eventrent.example"}
-  ],
-  artikelen: [
-    {id:"hek",       naam:"Bouwhek 3,5 m",              categorie:"Hekwerk",  icon:"🚧", syn:["bouwhek","hek 3,5","heras","bouwhekken"]},
-    {id:"dranghek",  naam:"Dranghek 2,5 m",             categorie:"Hekwerk",  icon:"🛑", syn:["dranghek","nadar"]},
-    {id:"poort",     naam:"Poort / toegangshek 4 m",    categorie:"Hekwerk",  icon:"🚪", syn:["poort","toegangshek","toegangspoort"]},
-    {id:"dixie",     naam:"Dixie standaard",            categorie:"Sanitair", icon:"🚻", syn:["dixie","dixi","mobiel toilet","toiletcabine"]},
-    {id:"dixie_mv",  naam:"Dixie mindervaliden",        categorie:"Sanitair", icon:"♿", syn:["mindervaliden","invaliden","rolstoel"]},
-    {id:"toiletunit",naam:"Toiletunit luxe",            categorie:"Sanitair", icon:"🚽", syn:["toiletunit","toiletwagen","luxe toilet"]},
-    {id:"podium64",  naam:"Podium 6 × 4 m",             categorie:"Podia",    icon:"🎤", syn:["podium 6x4","podium 6 x 4","6x4","6 bij 4"]},
-    {id:"podium86",  naam:"Podium 8 × 6 m",             categorie:"Podia",    icon:"🎸", syn:["podium 8x6","podium 8 x 6","8x6","8 bij 6"]},
-    {id:"trap",      naam:"Podiumtrap met leuning",     categorie:"Podia",    icon:"🪜", syn:["trap","podiumtrap"]}
-  ],
-  // prijs = huurprijs per stuk per evenement; verz = verzekeringswaarde per stuk; levertijd in werkdagen
-  aanbod: [
-    {lev:"L1",art:"hek",prijs:4.50,verz:85,levertijd:3,voorraad:1000,datum:"2026-09-12"},
-    {lev:"L1",art:"dranghek",prijs:3.95,verz:70,levertijd:3,voorraad:500,datum:"2026-09-12"},
-    {lev:"L1",art:"poort",prijs:45,verz:650,levertijd:5,voorraad:10,datum:"2026-09-12"},
-    {lev:"L2",art:"hek",prijs:3.80,verz:80,levertijd:7,voorraad:600,datum:"2026-05-20"},
-    {lev:"L2",art:"dranghek",prijs:3.20,verz:65,levertijd:7,voorraad:800,datum:"2026-05-20"},
-    {lev:"L2",art:"poort",prijs:39,verz:600,levertijd:7,voorraad:6,datum:"2025-06-02"},
-    {lev:"L6",art:"hek",prijs:5.10,verz:90,levertijd:2,voorraad:300,datum:"2026-11-03"},
-    {lev:"L6",art:"dranghek",prijs:4.40,verz:75,levertijd:2,voorraad:200,datum:"2026-11-03"},
-    {lev:"L6",art:"poort",prijs:55,verz:700,levertijd:2,voorraad:4,datum:"2026-11-03"},
-    {lev:"L6",art:"dixie",prijs:79,verz:1100,levertijd:2,voorraad:40,datum:"2026-11-03"},
-    {lev:"L6",art:"dixie_mv",prijs:120,verz:1900,levertijd:2,voorraad:6,datum:"2026-11-03"},
-    {lev:"L6",art:"podium64",prijs:1450,verz:18000,levertijd:4,voorraad:2,datum:"2026-11-03"},
-    {lev:"L6",art:"trap",prijs:95,verz:900,levertijd:4,voorraad:6,datum:"2026-11-03"},
-    {lev:"L3",art:"dixie",prijs:65,verz:1000,levertijd:5,voorraad:120,datum:"2026-08-14"},
-    {lev:"L3",art:"dixie_mv",prijs:110,verz:1800,levertijd:5,voorraad:20,datum:"2026-08-14"},
-    {lev:"L3",art:"toiletunit",prijs:395,verz:14000,levertijd:10,voorraad:8,datum:"2026-08-14"},
-    {lev:"L4",art:"dixie",prijs:55,verz:950,levertijd:10,voorraad:80,datum:"2025-04-22"},
-    {lev:"L4",art:"dixie_mv",prijs:95,verz:1700,levertijd:10,voorraad:10,datum:"2025-04-22"},
-    {lev:"L5",art:"podium64",prijs:1150,verz:16000,levertijd:6,voorraad:4,datum:"2026-10-01"},
-    {lev:"L5",art:"podium86",prijs:2100,verz:28000,levertijd:6,voorraad:3,datum:"2026-10-01"},
-    {lev:"L5",art:"trap",prijs:75,verz:850,levertijd:6,voorraad:10,datum:"2026-10-01"}
-  ],
-  projecten: []
+{
+/* ============================================================
+   VASTE INDELING: categorieën en standaardartikelen
+   ============================================================ */
+const ART = {
+  hek:        {naam:"Bouwhek 3,5 m",           cat:"bouwhekken",   kleur:"#b9c0c8"},
+  dranghek:   {naam:"Dranghek 2,5 m",          cat:"dranghekken",  kleur:"#c3c8ce"},
+  poort:      {naam:"Poort / toegangshek 4 m", cat:"poorten",      kleur:"#b9c0c8"},
+  dixie:      {naam:"Dixie standaard",         cat:"dixies",       kleur:"#2f6db5"},
+  dixie_mv:   {naam:"Dixie mindervaliden",     cat:"dixies",       kleur:"#2f6db5"},
+  toiletunit: {naam:"Toiletwagen luxe",        cat:"toiletwagens", kleur:"#2f6db5"},
+  podium64:   {naam:"Podium 6 × 4 m",          cat:"podia",        kleur:"#2c3038"},
+  podium86:   {naam:"Podium 8 × 6 m",          cat:"podia",        kleur:"#2c3038"},
+  trap:       {naam:"Podiumtrap met leuning",  cat:"trappen",      kleur:"#3a3f48"}
 };
-const VOORBEELD_OFFERTE = `OFFERTE 2026-118
-Hekwerk Holland B.V. — planning@hekwerkholland.example
-Datum: 28-11-2026
+const CATS = [
+  {id:"bouwhekken",   naam:"Bouwhekken",   big:true},
+  {id:"dixies",       naam:"Dixies",       big:true},
+  {id:"dranghekken",  naam:"Dranghekken"},
+  {id:"poorten",      naam:"Poorten"},
+  {id:"podia",        naam:"Podia"},
+  {id:"toiletwagens", naam:"Toiletwagens", big:true},
+  {id:"trappen",      naam:"Trappen",      big:true}
+];
 
-Betreft: Kerstmarkt Westerpark
+/* Voorbeelddata voor als de gedeelde database niet beschikbaar is (bijv. buiten Claude geopend). */
+const DEMO = {"leveranciers":{"L1":{"naam":"Hekwerk Holland","email":"planning@hekwerkholland.example","telefoon":"020 123 4501","transport":350,"levering":true,"opbouw":"Ja, inbegrepen","gebruikt":true,"beoordeling":4.5,"notitie":"Altijd op tijd en de chauffeur hielp mee met plaatsen. Last-minute bestellingen zijn wel duurder.","laatstGebruikt":"2026-09-20"},"L2":{"naam":"Dranghek Direct","email":"verhuur@dranghekdirect.example","telefoon":"030 765 4321","transport":250,"levering":true,"opbouw":"Nee","gebruikt":true,"beoordeling":3.5,"notitie":"Goedkoop, maar bij Koningsdag waren twee hekken beschadigd bij levering.","laatstGebruikt":"2026-04-27"},"L3":{"naam":"Sanitair Events","email":"info@sanitairevents.example","telefoon":"010 555 1200","transport":300,"levering":true,"opbouw":"Ja, inclusief schoonmaakservice","gebruikt":true,"beoordeling":4.3,"notitie":"Schoonmaakservice tijdens het evenement was top. Plaats op tijd reserveren in de zomer.","laatstGebruikt":"2026-08-30"},"L4":{"naam":"Toiletverhuur Noord","email":"orders@toiletnoord.example","telefoon":"050 444 8800","transport":200,"levering":true,"opbouw":"Nee","gebruikt":true,"beoordeling":3,"notitie":"Goedkoop, maar te laat geleverd bij het festival in Zwolle. Alleen gebruiken met ruime marge.","laatstGebruikt":"2025-05-10"},"L5":{"naam":"PodiumPro Verhuur","email":"sales@podiumpro.example","telefoon":"040 222 9090","transport":600,"levering":true,"opbouw":"Ja, eigen opbouwploeg + keuringsrapport","gebruikt":true,"beoordeling":4.8,"notitie":"Zeer professioneel. Keuringsrapport werd vooraf gemaild, opbouw ging vlekkeloos.","laatstGebruikt":"2026-10-12"},"L6":{"naam":"EventRent Totaal","email":"offerte@eventrent.example","telefoon":"020 987 6543","transport":450,"levering":true,"opbouw":"Tegen meerprijs","gebruikt":true,"beoordeling":4,"notitie":"Alles bij één partij, makkelijk schakelen. Iets duurder per stuk.","laatstGebruikt":"2026-11-08"},"L7":{"naam":"Hekkenland Utrecht","email":"info@hekkenland.example","telefoon":"030 300 3030","transport":300,"levering":true,"opbouw":"Ja, tegen meerprijs","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Offerte opgevraagd in november 2026.","laatstGebruikt":null},"L8":{"naam":"Fris Sanitair","email":"verhuur@frissanitair.example","telefoon":"070 360 3600","transport":275,"levering":true,"opbouw":"Ja","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Aangeraden door een collega-bureau.","laatstGebruikt":null},"L9":{"naam":"StageCraft BV","email":"hallo@stagecraft.example","telefoon":"024 240 2400","transport":550,"levering":true,"opbouw":"Ja, inclusief keuring","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Nieuw bedrijf, scherpe prijzen.","laatstGebruikt":null},"L10":{"naam":"Ophaal Verhuur Amsterdam","email":"balie@ophaalverhuur.example","telefoon":"020 600 6000","transport":0,"levering":false,"opbouw":"Nee, zelf ophalen in Amsterdam-Noord","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Alleen zelf ophalen, wel direct beschikbaar.","laatstGebruikt":null}},"producten":{"P01":{"lev":"L1","art":"hek","naam":"Bouwhek 3,5 m verzinkt","prijs":4.5,"verz":85,"levertijd":3,"voorraad":1000,"afmetingen":"350 × 200 cm, 18 kg","beschrijving":"Inclusief betonvoet en koppelklem.","datum":"2026-09-12","kleur":"#b9c0c8"},"P02":{"lev":"L2","art":"hek","naam":"Bouwhek standaard","prijs":3.8,"verz":80,"levertijd":7,"voorraad":600,"afmetingen":"350 × 200 cm, 17 kg","beschrijving":"Klemmen apart te huren.","datum":"2026-05-20","kleur":"#a9b1ba"},"P03":{"lev":"L6","art":"hek","naam":"Bouwhek met doek-optie","prijs":5.1,"verz":90,"levertijd":2,"voorraad":300,"afmetingen":"350 × 200 cm","beschrijving":"Optioneel met bedrukt hekwerkdoek.","datum":"2026-11-03","kleur":"#c9ced4"},"P04":{"lev":"L7","art":"hek","naam":"Bouwhek zwaar","prijs":4.2,"verz":85,"levertijd":4,"voorraad":800,"afmetingen":"350 × 200 cm, 20 kg","beschrijving":"Extra zware buis, geschikt voor wind.","datum":"2026-11-20","kleur":"#9da6b0"},"P05":{"lev":"L10","art":"hek","naam":"Bouwhek (ophalen)","prijs":3.4,"verz":80,"levertijd":1,"voorraad":250,"afmetingen":"350 × 200 cm","beschrijving":"Zelf ophalen, direct beschikbaar.","datum":"2026-10-15","kleur":"#b0b7bf"},"P06":{"lev":"L1","art":"dranghek","naam":"Dranghek gegalvaniseerd","prijs":3.95,"verz":70,"levertijd":3,"voorraad":500,"afmetingen":"250 × 110 cm","beschrijving":"Koppelbaar, platte voeten.","datum":"2026-09-12","kleur":"#c3c8ce"},"P07":{"lev":"L2","art":"dranghek","naam":"Dranghek","prijs":3.2,"verz":65,"levertijd":7,"voorraad":800,"afmetingen":"250 × 110 cm","beschrijving":"","datum":"2026-05-20","kleur":"#b5bbc2"},"P08":{"lev":"L6","art":"dranghek","naam":"Dranghek geel","prijs":4.4,"verz":75,"levertijd":2,"voorraad":200,"afmetingen":"250 × 110 cm","beschrijving":"Gele uitvoering, goed zichtbaar.","datum":"2026-11-03","kleur":"#e3b43a"},"P09":{"lev":"L7","art":"dranghek","naam":"Dranghek","prijs":3.6,"verz":68,"levertijd":4,"voorraad":400,"afmetingen":"250 × 110 cm","beschrijving":"","datum":"2026-11-20","kleur":"#c3c8ce"},"P10":{"lev":"L1","art":"poort","naam":"Toegangspoort dubbel","prijs":45,"verz":650,"levertijd":5,"voorraad":10,"afmetingen":"400 × 200 cm","beschrijving":"Afsluitbaar met hangslot.","datum":"2026-09-12","kleur":"#b9c0c8"},"P11":{"lev":"L2","art":"poort","naam":"Poort","prijs":39,"verz":600,"levertijd":7,"voorraad":6,"afmetingen":"400 × 200 cm","beschrijving":"","datum":"2025-06-02","kleur":"#a9b1ba"},"P12":{"lev":"L6","art":"poort","naam":"Poort met banner","prijs":55,"verz":700,"levertijd":2,"voorraad":4,"afmetingen":"400 × 220 cm","beschrijving":"Inclusief 'Ingang'-banner.","datum":"2026-11-03","kleur":"#c9ced4"},"P13":{"lev":"L7","art":"poort","naam":"Rijpoort","prijs":42,"verz":640,"levertijd":4,"voorraad":8,"afmetingen":"400 × 200 cm","beschrijving":"","datum":"2026-11-20","kleur":"#9da6b0"},"P14":{"lev":"L3","art":"dixie","naam":"Dixie blauw","prijs":65,"verz":1000,"levertijd":5,"voorraad":120,"afmetingen":"110 × 110 × 230 cm","beschrijving":"Met handenwasser.","datum":"2026-08-14","kleur":"#2f6db5"},"P15":{"lev":"L4","art":"dixie","naam":"Dixie groen","prijs":55,"verz":950,"levertijd":10,"voorraad":80,"afmetingen":"110 × 110 × 225 cm","beschrijving":"","datum":"2025-04-22","kleur":"#3d8a4f"},"P16":{"lev":"L6","art":"dixie","naam":"Dixie grijs","prijs":79,"verz":1100,"levertijd":2,"voorraad":40,"afmetingen":"115 × 115 × 230 cm","beschrijving":"Inclusief toiletpapier en zeep.","datum":"2026-11-03","kleur":"#6f7782"},"P17":{"lev":"L8","art":"dixie","naam":"Dixie fris","prijs":62,"verz":1000,"levertijd":4,"voorraad":150,"afmetingen":"110 × 110 × 230 cm","beschrijving":"Met spiegel en handenwasser.","datum":"2026-11-18","kleur":"#2a9a9a"},"P18":{"lev":"L3","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":110,"verz":1800,"levertijd":5,"voorraad":20,"afmetingen":"160 × 160 × 230 cm","beschrijving":"Rolstoeltoegankelijk.","datum":"2026-08-14","kleur":"#2f6db5"},"P19":{"lev":"L4","art":"dixie_mv","naam":"Mindervaliden-toilet","prijs":95,"verz":1700,"levertijd":10,"voorraad":10,"afmetingen":"155 × 155 × 225 cm","beschrijving":"","datum":"2025-04-22","kleur":"#3d8a4f"},"P20":{"lev":"L6","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":120,"verz":1900,"levertijd":2,"voorraad":6,"afmetingen":"160 × 160 × 230 cm","beschrijving":"","datum":"2026-11-03","kleur":"#6f7782"},"P21":{"lev":"L8","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":105,"verz":1800,"levertijd":4,"voorraad":15,"afmetingen":"160 × 160 × 230 cm","beschrijving":"","datum":"2026-11-18","kleur":"#2a9a9a"},"P22":{"lev":"L3","art":"toiletunit","naam":"Toiletwagen 2+2","prijs":395,"verz":14000,"levertijd":10,"voorraad":8,"afmetingen":"600 × 240 cm","beschrijving":"2 dames, 2 heren + urinoir. Stroom nodig.","datum":"2026-08-14","kleur":"#2f6db5"},"P23":{"lev":"L8","art":"toiletunit","naam":"Luxe toiletwagen","prijs":360,"verz":13500,"levertijd":7,"voorraad":5,"afmetingen":"550 × 240 cm","beschrijving":"Met verlichting en muziek.","datum":"2026-11-18","kleur":"#2a9a9a"},"P24":{"lev":"L5","art":"podium64","naam":"Podium 6×4 m","prijs":1150,"verz":16000,"levertijd":6,"voorraad":4,"afmetingen":"600 × 400 cm, hoogte 100 cm","beschrijving":"Inclusief rok en opbouw.","datum":"2026-10-01","kleur":"#2c3038"},"P25":{"lev":"L6","art":"podium64","naam":"Podium 6×4 m","prijs":1450,"verz":18000,"levertijd":4,"voorraad":2,"afmetingen":"600 × 400 cm, hoogte 80–120 cm","beschrijving":"In hoogte verstelbaar.","datum":"2026-11-03","kleur":"#33363e"},"P26":{"lev":"L9","art":"podium64","naam":"Podium 6×4 m","prijs":1050,"verz":15500,"levertijd":8,"voorraad":3,"afmetingen":"600 × 400 cm, hoogte 100 cm","beschrijving":"","datum":"2026-11-25","kleur":"#262a31"},"P27":{"lev":"L5","art":"podium86","naam":"Podium 8×6 m met overkapping","prijs":2100,"verz":28000,"levertijd":6,"voorraad":3,"afmetingen":"800 × 600 cm, hoogte 120 cm","beschrijving":"Inclusief dak en truss.","datum":"2026-10-01","kleur":"#2c3038"},"P28":{"lev":"L9","art":"podium86","naam":"Podium 8×6 m","prijs":1900,"verz":26000,"levertijd":8,"voorraad":2,"afmetingen":"800 × 600 cm","beschrijving":"Dak tegen meerprijs.","datum":"2026-11-25","kleur":"#262a31"},"P29":{"lev":"L5","art":"trap","naam":"Podiumtrap","prijs":75,"verz":850,"levertijd":6,"voorraad":10,"afmetingen":"5 treden, 100 cm hoog","beschrijving":"Met leuning.","datum":"2026-10-01","kleur":"#3a3f48"},"P30":{"lev":"L6","art":"trap","naam":"Trap verstelbaar","prijs":95,"verz":900,"levertijd":4,"voorraad":6,"afmetingen":"4–6 treden","beschrijving":"","datum":"2026-11-03","kleur":"#444a54"},"P31":{"lev":"L9","art":"trap","naam":"Podiumtrap","prijs":70,"verz":800,"levertijd":8,"voorraad":8,"afmetingen":"5 treden","beschrijving":"","datum":"2026-11-25","kleur":"#30353d"}}};
 
-120 x Bouwhek 3,5 meter à € 4,25 per stuk — verzekerde waarde € 85,00 per stuk
-40 x Dranghek 2,5 m à € 3,75 per stuk — verzekerde waarde € 70,00 per stuk
-2 x Toegangspoort 4m à € 44,00 per stuk — verzekerde waarde € 650,00 per stuk
+/* ============================================================
+   STATUS
+   ============================================================ */
+const S = {lev:{}, prod:{}, proj:{}, off:{}, mand:{}, mode:"laden", uid:null};
+const V = {page:"catalogus", cat:null, prod:null, sort:"aanbevolen", fLevering:false, fRecent:false, proj:null};
+let db=null, user=null, sample=null, assets=null, opties=null, extractie=null;
+const COLS = {leveranciers:"lev", producten:"prod", projecten:"proj", offertes:"off"};
 
-Levertijd: 3 werkdagen
-Transport heen en terug: € 350,00`;
-
-/* ================= OPSLAG ================= */
-const KEY = "pt-tool-v1";
-function load(){ try{ const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; }catch(e){ return null; } }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(db)); }catch(e){} }
-let db = load() || JSON.parse(JSON.stringify(DEMO));
-let aanvraag = {hek:100, dixie:50, podium64:1, poort:1};   // voorbeeld uit het gesprek
-let laatsteOpties = null;
-
-/* ================= HULPFUNCTIES ================= */
+/* ============================================================
+   HULPFUNCTIES
+   ============================================================ */
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const eur = n => "€ " + Number(n).toLocaleString("nl-NL",{minimumFractionDigits:2, maximumFractionDigits:2});
-const eur0 = n => "€ " + Math.round(n).toLocaleString("nl-NL");
-const lev = id => db.leveranciers.find(l => l.id === id) || {naam:"?", transport:0, betrouwbaarheid:3};
-const art = id => db.artikelen.find(a => a.id === id) || {naam:id, icon:"📦"};
-const maandenOud = d => (Date.now() - new Date(d).getTime()) / (1000*60*60*24*30.44);
-const isOud = d => maandenOud(d) > 12;
-const fmtDatum = d => new Date(d).toLocaleDateString("nl-NL",{day:"numeric",month:"short",year:"numeric"});
-const sterren = n => "★".repeat(Math.round(n)) + "☆".repeat(5-Math.round(n));
-function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
+const eur = n => "€ " + num(n).toLocaleString("nl-NL",{minimumFractionDigits:2,maximumFractionDigits:2});
+const eur0 = n => "€ " + Math.round(num(n)).toLocaleString("nl-NL");
+const parseD = d => { if(!d) return null; const m = String(d).match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? new Date(+m[1], +m[2]-1, +m[3]) : new Date(d); };
+const fmtD = d => { const x = parseD(d); return x && !isNaN(x) ? x.toLocaleDateString("nl-NL",{day:"numeric",month:"short",year:"numeric"}) : "–"; };
+const vandaag = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+const isOud = d => { const x = parseD(d); return !x || (Date.now() - x.getTime()) > 365*864e5; };
+const sterren = n => n==null ? "" : "★".repeat(Math.round(n)) + "☆".repeat(5-Math.round(n));
+const lev = id => S.lev[id] || {naam:"Onbekende leverancier", transport:0, levering:true, gebruikt:false};
+const wd = n => num(n) + (num(n)===1 ? " werkdag" : " werkdagen");
+const artNaam = a => ART[a]?.naam || a;
+const nieuweId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),2600); }
 function werkdagenTot(datum){
-  if(!datum) return null;
-  const eind = new Date(datum); let d = new Date(); d.setHours(0,0,0,0); let n = 0;
-  while(d < eind){ d.setDate(d.getDate()+1); const w=d.getDay(); if(w!==0 && w!==6) n++; }
+  const eind = parseD(datum); if(!eind) return null;
+  const d = new Date(); d.setHours(0,0,0,0); let n=0;
+  while(d < eind){ d.setDate(d.getDate()+1); const w=d.getDay(); if(w && w!==6) n++; }
   return n;
 }
-
-/* ================= NAVIGATIE ================= */
-$("#nav").addEventListener("click", e => {
-  const b = e.target.closest("button"); if(!b) return;
-  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("active", x===b));
-  ["aanvraag","projecten","catalogus","inlezen"].forEach(v => $("#v-"+v).classList.toggle("hidden", v!==b.dataset.view));
-  if(b.dataset.view==="projecten") renderProjecten();
-  if(b.dataset.view==="catalogus") renderCatalogus();
-  if(b.dataset.view==="aanvraag") renderShop();
-});
-
-/* ================= WEBSHOP / AANVRAAG ================= */
-function renderShop(){
-  const cats = [...new Set(db.artikelen.map(a => a.categorie))];
-  $("#shop").innerHTML = cats.map(c => `
-    <div class="cat-title">${esc(c)}</div>
-    <div class="grid">${db.artikelen.filter(a=>a.categorie===c).map(a => {
-      const of = db.aanbod.filter(o => o.art===a.id);
-      const vanaf = of.length ? Math.min(...of.map(o=>o.prijs)) : null;
-      const q = aanvraag[a.id] || 0;
-      return `<div class="card prod ${q>0?"selected":""}">
-        <div class="icon">${a.icon||"📦"}</div>
-        <div class="name">${esc(a.naam)}</div>
-        <div class="meta">${of.length ? `vanaf ${eur(vanaf)} · ${of.length} leverancier${of.length>1?"s":""}` : "nog geen aanbod"}</div>
-        <div class="qty">
-          <button data-art="${a.id}" data-d="-1" aria-label="minder">−</button>
-          <input type="number" min="0" value="${q}" data-art="${a.id}" aria-label="aantal ${esc(a.naam)}">
-          <button data-art="${a.id}" data-d="1" aria-label="meer">+</button>
-        </div></div>`;
-    }).join("")}</div>`).join("");
-  renderReq();
+function shade(hex, pct){
+  const h = String(hex).replace("#",""); if(h.length!==6) return hex;
+  const f = v => Math.max(0, Math.min(255, Math.round(v + (pct<0 ? v : 255-v) * pct/100)));
+  return "#" + [0,2,4].map(i => f(parseInt(h.slice(i,i+2),16)).toString(16).padStart(2,"0")).join("");
 }
-$("#shop").addEventListener("click", e => {
-  const b = e.target.closest("button[data-art]"); if(!b) return;
-  const id = b.dataset.art, stap = (aanvraag[id]||0) >= 10 ? 10 : 1;
-  aanvraag[id] = Math.max(0, (aanvraag[id]||0) + Number(b.dataset.d)*stap);
-  renderShop();
-});
-$("#shop").addEventListener("change", e => {
-  if(e.target.matches("input[data-art]")){ aanvraag[e.target.dataset.art] = Math.max(0, parseInt(e.target.value)||0); renderShop(); }
-});
-function renderReq(){
-  const items = Object.entries(aanvraag).filter(([,q])=>q>0);
-  $("#req-list").innerHTML = items.length
-    ? items.map(([id,q]) => `<li><span>${esc(art(id).naam)}</span><b>${q}×</b></li>`).join("")
-    : `<li class="empty">Nog niets gekozen.</li>`;
+const veiligeKleur = k => /^#[0-9a-f]{6}$/i.test(k||"") ? k : null;
+
+/* ============================================================
+   ILLUSTRATIES (SVG, in een vak van 200×200, voet op y≈188)
+   ============================================================ */
+let gid = 0;
+const schaduw = (rx=88) => `<ellipse cx="100" cy="189" rx="${rx}" ry="6" fill="#000" opacity=".13"/>`;
+function mesh(x1,x2,y1,y2,c,dx=8,dy=13){ let m=""; for(let x=x1+6;x<x2;x+=dx) m+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>`; for(let y=y1+10;y<y2;y+=dy) m+=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`; return `<g stroke="${c}" stroke-width="1.3" opacity=".85">${m}</g>`; }
+const DRAW = {
+  hek(c){ return `${schaduw(90)}<rect x="12" y="176" width="36" height="13" rx="2" fill="#8a8f96"/><rect x="152" y="176" width="36" height="13" rx="2" fill="#8a8f96"/><rect x="12" y="176" width="36" height="4" fill="#a4a9b0"/><rect x="152" y="176" width="36" height="4" fill="#a4a9b0"/>${mesh(28,172,42,176,shade(c,-12))}<rect x="28" y="40" width="144" height="138" fill="none" stroke="${c}" stroke-width="5"/><rect x="24" y="32" width="8" height="152" rx="2" fill="${c}"/><rect x="168" y="32" width="8" height="152" rx="2" fill="${shade(c,-18)}"/><rect x="24" y="32" width="3" height="152" fill="#fff" opacity=".4"/>`; },
+  dranghek(c){ let b=""; for(let x=22;x<180;x+=11) b+=`<rect x="${x}" y="74" width="3.5" height="90" fill="${shade(c,-8)}"/>`; return `${schaduw(92)}<path d="M26 164 L10 188 M26 164 L42 188 M174 164 L158 188 M174 164 L190 188" stroke="${shade(c,-35)}" stroke-width="6" stroke-linecap="round"/>${b}<rect x="14" y="64" width="172" height="11" rx="5" fill="${c}"/><rect x="14" y="64" width="172" height="4" rx="2" fill="#fff" opacity=".35"/><rect x="14" y="159" width="172" height="8" rx="4" fill="${shade(c,-22)}"/>`; },
+  poort(c){ return `${schaduw(94)}<rect x="6" y="176" width="30" height="13" rx="2" fill="#8a8f96"/><rect x="164" y="176" width="30" height="13" rx="2" fill="#8a8f96"/>${mesh(20,98,52,176,shade(c,-12),8,13)}${mesh(102,180,52,176,shade(c,-12),8,13)}<rect x="20" y="50" width="78" height="128" fill="none" stroke="${c}" stroke-width="4.5"/><rect x="102" y="50" width="78" height="128" fill="none" stroke="${shade(c,-10)}" stroke-width="4.5"/><rect x="14" y="18" width="7" height="166" rx="2" fill="${c}"/><rect x="179" y="18" width="7" height="166" rx="2" fill="${shade(c,-18)}"/><rect x="34" y="14" width="132" height="26" rx="3" fill="#f3615a"/><rect x="34" y="14" width="132" height="5" rx="2" fill="#fff" opacity=".25"/><text x="100" y="32.5" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="14" fill="#fff" letter-spacing="1">INGANG</text><line x1="21" y1="24" x2="34" y2="24" stroke="#777" stroke-width="1.5"/><line x1="166" y1="24" x2="179" y2="24" stroke="#777" stroke-width="1.5"/><rect x="96" y="108" width="8" height="10" rx="1" fill="#555"/>`; },
+  dixie(c){ return `${schaduw(56)}<rect x="56" y="183" width="88" height="7" rx="2" fill="#4b4f55"/><rect x="58" y="50" width="84" height="136" rx="5" fill="${c}"/><rect x="58" y="50" width="11" height="136" fill="#fff" opacity=".2"/><rect x="126" y="50" width="16" height="136" fill="#000" opacity=".14"/><rect x="71" y="66" width="58" height="114" rx="3" fill="#000" opacity=".11"/><g stroke="#000" opacity=".28" stroke-width="2.2"><line x1="80" y1="74" x2="120" y2="74"/><line x1="80" y1="80" x2="120" y2="80"/><line x1="80" y1="86" x2="120" y2="86"/></g><rect x="108" y="108" width="14" height="7" rx="2" fill="#36c26b"/><rect x="118" y="122" width="4" height="16" rx="2" fill="#eceae5"/><path d="M50 55 Q100 20 150 55 Z" fill="#f4f2ee"/><path d="M50 55 Q100 20 150 55" fill="none" stroke="#d6d1c9" stroke-width="2"/><path d="M60 50 Q100 30 120 34" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>`; },
+  dixie_mv(c){ return `${schaduw(76)}<rect x="34" y="183" width="132" height="7" rx="2" fill="#4b4f55"/><rect x="36" y="56" width="128" height="130" rx="5" fill="${c}"/><rect x="36" y="56" width="12" height="130" fill="#fff" opacity=".2"/><rect x="146" y="56" width="18" height="130" fill="#000" opacity=".14"/><rect x="54" y="72" width="80" height="108" rx="3" fill="#000" opacity=".1"/><circle cx="94" cy="122" r="22" fill="#fff" opacity=".95"/><g fill="none" stroke="${shade(c,-10)}" stroke-width="3.2" stroke-linecap="round"><path d="M91 112 v12 h11 l5 11"/><path d="M86 120 a10 10 0 1 0 12 14"/></g><circle cx="91" cy="105" r="3.4" fill="${shade(c,-10)}"/><rect x="122" y="128" width="4" height="16" rx="2" fill="#eceae5"/><path d="M28 61 Q100 30 172 61 Z" fill="#f4f2ee"/><path d="M28 61 Q100 30 172 61" fill="none" stroke="#d6d1c9" stroke-width="2"/>`; },
+  toiletunit(c){ return `${schaduw(96)}<path d="M4 170 L26 158" stroke="#555" stroke-width="5" stroke-linecap="round"/><rect x="22" y="56" width="172" height="108" rx="7" fill="#f6f5f2" stroke="#d3cec6" stroke-width="2"/><rect x="22" y="56" width="172" height="12" rx="6" fill="#e4dfd8"/><rect x="22" y="140" width="172" height="9" fill="${c}"/><rect x="38" y="78" width="36" height="62" rx="3" fill="${c}" opacity=".9"/><rect x="142" y="78" width="36" height="62" rx="3" fill="${c}" opacity=".9"/><rect x="84" y="80" width="48" height="16" rx="3" fill="#cfe2ee"/><rect x="84" y="80" width="48" height="5" fill="#fff" opacity=".6"/><circle cx="56" cy="92" r="5" fill="#fff"/><circle cx="160" cy="92" r="5" fill="#fff"/><rect x="38" y="164" width="36" height="7" fill="#8d9096"/><rect x="142" y="164" width="36" height="7" fill="#8d9096"/><circle cx="96" cy="168" r="13" fill="#2b2d31"/><circle cx="96" cy="168" r="5" fill="#a0a4aa"/><circle cx="126" cy="168" r="13" fill="#2b2d31"/><circle cx="126" cy="168" r="5" fill="#a0a4aa"/>`; },
+  podium64(c){ return podium(c,false); },
+  podium86(c){ return podium(c,true); },
+  trap(c){ return `${schaduw(70)}<path d="M36 188 V166 H66 V144 H96 V122 H126 V100 H156 V188 Z" fill="${c}"/><path d="M36 166 H66 M66 144 H96 M96 122 H126 M126 100 H156" stroke="#fff" stroke-width="3" opacity=".35"/><rect x="146" y="100" width="10" height="88" fill="#000" opacity=".15"/><g stroke="#aeb3ba" stroke-width="3.5" stroke-linecap="round"><line x1="44" y1="166" x2="44" y2="134"/><line x1="104" y1="122" x2="104" y2="92"/><line x1="152" y1="100" x2="152" y2="66"/><line x1="44" y1="134" x2="152" y2="66"/></g>`; }
+};
+function podium(c, groot){
+  const truss = `<g stroke="#9aa1a9" stroke-width="3" fill="none"><rect x="20" y="${groot?30:40}" width="160" height="10"/><path d="M20 ${groot?40:50} ${Array.from({length:16},(_,i)=>`L${30+i*10} ${(groot?30:40)+(i%2?10:0)}`).join(" ")}"/><line x1="23" y1="${groot?30:40}" x2="23" y2="128"/><line x1="177" y1="${groot?30:40}" x2="177" y2="128"/><line x1="29" y1="${groot?40:50}" x2="29" y2="128"/><line x1="171" y1="${groot?40:50}" x2="171" y2="128"/></g>`;
+  const dak = groot ? `<path d="M12 32 Q100 -6 188 32 Z" fill="#3b3f47"/><path d="M12 32 Q100 -6 188 32" fill="none" stroke="#6b7079" stroke-width="2"/>` : "";
+  const y = groot?44:54, spots=[50,82,118,150].map(x=>`<circle cx="${x}" cy="${y}" r="5.5" fill="#ffd166"/><circle cx="${x}" cy="${y}" r="9" fill="#ffd166" opacity=".25"/>`).join("");
+  let rok=""; for(let x=18;x<186;x+=8) rok+=`<line x1="${x}" y1="130" x2="${x}" y2="178"/>`;
+  return `${schaduw(96)}${dak}${truss}${spots}<path d="M8 128 L192 128 L176 110 L24 110 Z" fill="${shade(c,30)}"/><path d="M24 110 L176 110" stroke="#fff" stroke-width="2" opacity=".35"/><rect x="8" y="128" width="184" height="52" fill="${c}"/><g stroke="#000" stroke-width="1.2" opacity=".25">${rok}</g><rect x="8" y="128" width="184" height="5" fill="#fff" opacity=".12"/>`;
 }
-$("#b-leeg").onclick = () => { aanvraag = {}; $("#results").innerHTML=""; renderShop(); };
-$("#b-zoek").onclick = () => zoek();
+function obj(art, kleur){ const f = DRAW[art] || DRAW.hek; return f(veiligeKleur(kleur) || ART[art]?.kleur || "#b9c0c8"); }
+function productSvg(art, kleur){
+  const id = "g"+(++gid);
+  return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(artNaam(art))}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eee6"/><stop offset="1" stop-color="#ebe2d6"/></linearGradient></defs><rect width="200" height="200" fill="url(#${id})"/><rect y="150" width="200" height="50" fill="#e5dbcd"/><g transform="translate(18 14) scale(.82)">${obj(art,kleur)}</g></svg>`;
+}
+function plaats(art, x, y, s, kleur){ return `<g transform="translate(${x-100*s} ${y-188*s}) scale(${s})">${obj(art,kleur)}</g>`; }
+const SCENES = {
+  bouwhekken:{lucht:["#93b1cc","#dfe5e0"], heuvel:"#b9b08a", grond:["#cdb57e","#a68a54"], items:[["hek",690,362,.78],["hek",585,378,.92],["hek",460,402,1.1],["hek",310,436,1.36],["hek",120,480,1.7]]},
+  dranghekken:{lucht:["#a7b3c3","#ebe4da"], heuvel:"#b7b1a8", grond:["#c4bdb3","#a59d92"], items:[["dranghek",620,380,.9,"#e3b43a"],["dranghek",470,392,.95],["dranghek",320,410,1.05],["dranghek",230,470,1.4],["dranghek",520,480,1.45,"#e3b43a"]]},
+  poorten:{lucht:["#eab991","#f6e7d4"], heuvel:"#a9a477", grond:["#93a76c","#6f8550"], items:[["hek",140,430,1.3],["hek",660,430,1.3],["poort",400,470,2.0]]},
+  dixies:{lucht:["#c6d4e2","#f1ebe1"], heuvel:"#9fae82", grond:["#8ea463","#6c8248"], items:[["dixie",690,380,.95,"#2f6db5"],["dixie",610,388,1.0,"#2f6db5"],["dixie",525,398,1.08,"#3d8a4f"],["dixie",430,410,1.16,"#2f6db5"],["dixie_mv",300,436,1.3,"#2f6db5"],["dixie",150,480,1.6,"#2a9a9a"]]},
+  toiletwagens:{lucht:["#b4cce0","#eee9df"], heuvel:"#a2b088", grond:["#93a96c","#728a4f"], items:[["toiletunit",420,470,2.3,"#2f6db5"],["dixie",120,430,1.1,"#2f6db5"],["dixie",705,420,1.0,"#2f6db5"]]},
+  podia:{lucht:["#1f2445","#5e4c7d"], heuvel:"#2d2c45", grond:["#2b2a35","#18181f"], nacht:true, beams:[305,366,434,495], beamY:177, items:[["podium86",400,450,1.9]]},
+  trappen:{lucht:["#e7d2bf","#f5eee5"], heuvel:"#c7b79d", grond:["#b8a68c","#9a876c"], items:[["podium64",470,420,2.2],["trap",190,470,1.5]]}
+};
+function sceneSvg(cat){
+  const s = SCENES[cat] || SCENES.bouwhekken, a="s"+(++gid), b="s"+(++gid);
+  const licht = s.nacht ? `${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*71)%220}" r="${i%3?1:1.6}" fill="#fff" opacity=".7"/>`).join("")}` : `<circle cx="640" cy="110" r="70" fill="#fff" opacity=".35"/>`;
+  return `<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${a}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.lucht[0]}"/><stop offset="1" stop-color="${s.lucht[1]}"/></linearGradient><linearGradient id="${b}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.grond[0]}"/><stop offset="1" stop-color="${s.grond[1]}"/></linearGradient></defs><rect width="800" height="520" fill="url(#${a})"/>${licht}<path d="M0 330 Q120 250 260 300 T520 280 T800 300 V360 H0 Z" fill="${s.heuvel}" opacity=".85"/><rect y="340" width="800" height="180" fill="url(#${b})"/>${s.items.map(i=>plaats(i[0],i[1],i[2],i[3],i[4])).join("")}${(s.beams||[]).map(x=>`<path d="M${x} ${s.beamY} L${x-75} 455 L${x+75} 455 Z" fill="#ffe7a3" opacity=".16"/>`).join("")}</svg>`;
+}
+function beeld(p, groot){
+  if(p.fotoId && /^[A-Za-z0-9_\-.:]+$/.test(p.fotoId)) return `<img src="/_blob/${esc(p.fotoId)}" alt="${esc(p.naam||artNaam(p.art))}" loading="lazy">`;
+  return productSvg(p.art, p.kleur);
+}
 
-/* ================= DE REKENKERN ================= */
-function zoek(){
-  const items = Object.entries(aanvraag).filter(([,q])=>q>0).map(([id,q])=>({id,q}));
-  const budget = parseFloat($("#f-budget").value) || Infinity;
-  const dagen = werkdagenTot($("#f-datum").value);
-  const out = $("#results");
-  if(!items.length){ out.innerHTML = `<div class="warn">Kies eerst minstens één artikel.</div>`; return; }
+/* ============================================================
+   DATA: gedeelde database (of demo)
+   ============================================================ */
+let renderWacht = false;
+function rerender(){
+  const a = document.activeElement;
+  if(a && a.matches("input,textarea,select") && $("#app").contains(a) && a.type!=="file"){ renderWacht = true; return; }
+  render();
+}
+document.addEventListener("focusout", () => setTimeout(() => { if(renderWacht && !(document.activeElement && document.activeElement.matches("input,textarea,select"))){ renderWacht=false; render(); } }, 50));
 
-  // kandidaten per artikel: genoeg voorraad en op tijd leverbaar
-  const ontbreekt = [];
-  items.forEach(it => {
-    it.kand = db.aanbod.filter(o => o.art===it.id && o.voorraad>=it.q && (dagen===null || o.levertijd<=dagen));
-    if(!it.kand.length) ontbreekt.push(it);
-  });
-  if(ontbreekt.length){
-    out.innerHTML = `<div class="warn"><b>Geen enkele bekende leverancier kan dit leveren:</b><br>${ontbreekt.map(it=>{
-      const alle = db.aanbod.filter(o=>o.art===it.id);
-      const reden = !alle.length ? "nog geen aanbod in de catalogus"
-        : alle.every(o=>o.voorraad<it.q) ? `maximaal ${Math.max(...alle.map(o=>o.voorraad))} stuks per leverancier`
-        : "niet op tijd leverbaar voor deze datum";
-      return `• ${it.q}× ${esc(art(it.id).naam)}: ${reden}`; }).join("<br>")}
-      <br><br>Vraag hiervoor een nieuwe offerte aan, of verdeel de aantallen over meerdere leveranciers (komt in een volgende versie).</div>`;
-    return;
+function startDemo(reden){
+  S.mode = "demo";
+  S.lev = JSON.parse(JSON.stringify(DEMO.leveranciers));
+  S.prod = JSON.parse(JSON.stringify(DEMO.producten));
+  for(const k of ["lev","prod"]) for(const id in S[k]) S[k][id].id = id;
+  $("#mode").classList.remove("hidden");
+  $("#modetxt").textContent = reden || "Demo-modus: je bekijkt voorbeelddata. Wijzigingen worden niet gedeeld met collega's.";
+  render();
+}
+async function init(){
+  render();
+  if(!window.claude || !claude.use){ startDemo("Demo-modus: geopend buiten Claude, dus zonder gedeelde database. Wijzigingen worden niet bewaard."); return; }
+  const pak = n => claude.use(n).catch(() => null);
+  [db, user, sample, assets] = await Promise.all([pak("db"), pak("user"), pak("sample"), pak("assets")]);
+  if(!db){ startDemo("Demo-modus: de gedeelde database is niet bereikbaar (ben je ingelogd?). Wijzigingen worden niet bewaard."); return; }
+  S.uid = user ? await user.id().catch(()=>null) : null;
+  S.mode = "live";
+  const timer = setTimeout(() => { if(!S.geladen){ $("#mode").classList.remove("hidden"); $("#modetxt").textContent = "De gedeelde database reageert nog niet. De gegevens kunnen verouderd zijn."; } }, 10000);
+  const binnen = new Set();
+  for(const [col, key] of Object.entries(COLS)){
+    db.collection(col).onSnapshot(snap => {
+      const o = {}; snap.docs.forEach(d => { o[d.id] = {...d.data(), id:d.id}; });
+      S[key] = o; binnen.add(col);
+      if(binnen.size === 4 && !S.geladen){ S.geladen = true; clearTimeout(timer); $("#mode").classList.add("hidden"); }
+      rerender();
+    }, e => { clearTimeout(timer); $("#mode").classList.remove("hidden"); $("#modetxt").textContent = "Kon de gedeelde gegevens niet laden (" + e.code + ")."; });
   }
-
-  // alle combinaties doorrekenen (één leverancier per artikel)
-  const combis = []; const MAX = 200000;
-  (function rec(i, keuze){
-    if(combis.length >= MAX) return;
-    if(i === items.length){ combis.push(bereken(items, keuze)); return; }
-    for(const k of items[i].kand){ keuze.push(k); rec(i+1, keuze); keuze.pop(); }
-  })(0, []);
-
-  const binnen = combis.filter(c => c.totaal <= budget);
-  const overBudget = !binnen.length;
-  const pool = overBudget ? combis : binnen;
-
-  const goedkoopst = [...pool].sort((a,b)=>a.totaal-b.totaal)[0];
-  const snelst = [...pool].sort((a,b)=>a.levertijd-b.levertijd || a.totaal-b.totaal)[0];
-
-  // "beste voorstel": weging van prijs, levertijd, betrouwbaarheid, aantal leveranciers en actualiteit
-  const mn = f => Math.min(...pool.map(f)), mx = f => Math.max(...pool.map(f));
-  const tMin=mn(c=>c.totaal), tMax=mx(c=>c.totaal), lMin=mn(c=>c.levertijd), lMax=mx(c=>c.levertijd), nMax=mx(c=>c.nLev);
-  pool.forEach(c => {
-    const p = tMax>tMin ? (tMax-c.totaal)/(tMax-tMin) : 1;
-    const l = lMax>lMin ? (lMax-c.levertijd)/(lMax-lMin) : 1;
-    const b = (c.betr-1)/4;
-    const n = nMax>1 ? 1-(c.nLev-1)/(nMax-1) : 1;
-    c.score = 0.40*p + 0.20*l + 0.25*b + 0.15*n - 0.35*c.oudFractie;
-  });
-  // liefst een ander voorstel dan de eerste twee, zodat je echt drie keuzes hebt
-  const opScore = [...pool].sort((a,b)=>b.score-a.score);
-  const sleutel = c => c.regels.map(r=>r.lev).join("|");
-  const beste = opScore.find(c => sleutel(c)!==sleutel(goedkoopst) && sleutel(c)!==sleutel(snelst)) || opScore[0];
-
-  laatsteOpties = {goedkoopst, snelst, beste, budget, dagen};
-  out.innerHTML = `
-    <h2>De 3 beste opties <span style="font-weight:400;color:var(--muted);font-size:14px">· ${combis.length.toLocaleString("nl-NL")} combinaties doorgerekend${budget<Infinity?` · ${binnen.length.toLocaleString("nl-NL")} binnen budget`:""}</span></h2>
-    ${overBudget?`<div class="warn"><b>Geen enkele combinatie past binnen ${eur0(budget)}.</b> Hieronder de beste opties zonder budgetgrens.</div>`:""}
-    <div class="info">Prijzen komen uit eerdere offertes. Gebruik dit als shortlist en vraag bij de gekozen leveranciers een actuele offerte op.</div>
-    <div class="options">
-      ${optieKaart("goedkoopst","Goedkoopst","o-goed",goedkoopst,"Laagste totaalprijs, inclusief transport.")}
-      ${optieKaart("snelst","Snelst leverbaar","o-snel",snelst,"Kortste levertijd. De traagste leverancier in de mix bepaalt de levertijd.")}
-      ${optieKaart("beste","Beste voorstel","o-beste",beste,"Beste balans tussen prijs, levertijd, betrouwbaarheid, aantal leveranciers en hoe recent de prijzen zijn (een alternatief naast de andere twee).")}
-    </div>`;
-  out.scrollIntoView({behavior:"smooth", block:"start"});
+  if(S.uid){
+    db.doc("data/users/"+S.uid+"/mand").onSnapshot(d => {
+      if(mandSchrijft) return;
+      S.mand = d.exists ? {...(d.data().items||{})} : {};
+      rerender();
+    }, () => {});
+  }
 }
+async function put(col, id, data){
+  const schoon = {...data}; delete schoon.id;
+  if(db){
+    try{ await db.doc(col+"/"+id).set(schoon); }
+    catch(e){ toast(e.code==="invalid_argument" ? "Je hebt geen rechten om dit op te slaan." : e.code==="quota_exceeded" ? "De database is vol." : "Opslaan mislukt, probeer het opnieuw."); throw e; }
+  } else { S[COLS[col]][id] = {...schoon, id}; render(); }
+}
+async function patch(col, id, data){
+  if(db){
+    try{ await db.doc(col+"/"+id).update(data); }
+    catch(e){ toast("Opslaan mislukt, probeer het opnieuw."); throw e; }
+  } else { const cur = S[COLS[col]][id] || {}; S[COLS[col]][id] = diepMerge(cur, data); render(); }
+}
+function diepMerge(a, b){ const o = {...a}; for(const k in b){ o[k] = (b[k] && typeof b[k]==="object" && !Array.isArray(b[k]) && a[k] && typeof a[k]==="object") ? diepMerge(a[k], b[k]) : b[k]; } return o; }
+async function verwijder(col, id){ if(db){ await db.doc(col+"/"+id).delete(); } else { delete S[COLS[col]][id]; render(); } }
+let mandTimer=null, mandSchrijft=false;
+function bewaarMand(){
+  updateTeller();
+  if(!db || !S.uid) return;
+  clearTimeout(mandTimer);
+  mandTimer = setTimeout(async () => { mandSchrijft = true; try{ await db.doc("data/users/"+S.uid+"/mand").set({items:S.mand}); }catch(e){} finally{ mandSchrijft = false; } }, 500);
+}
+function updateTeller(){ const n = Object.values(S.mand).filter(q=>num(q)>0).length; const b=$("#cartcount"); b.textContent = n; b.classList.toggle("hidden", !n); }
+async function naam(id){ if(!user || !id) return ""; try{ const p = await user.profiles([id]); return p[id]?.name || ""; }catch(e){ return ""; } }
+
+/* ============================================================
+   NAVIGATIE
+   ============================================================ */
+function ga(page, extra={}){ Object.assign(V, {page}, extra); render(); window.scrollTo({top:0, behavior:"instant"}); }
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go],[data-cat],[data-prod],[data-add],[data-proj]");
+  if(!t) return;
+  if(t.dataset.add !== undefined){ e.stopPropagation(); voegToe(t.dataset.add, 1); return; }
+  if(t.dataset.go) return ga(t.dataset.go);
+  if(t.dataset.cat) return ga("cat", {cat:t.dataset.cat});
+  if(t.dataset.prod) return ga("product", {prod:t.dataset.prod});
+  if(t.dataset.proj) return ga("projecten", {proj:t.dataset.proj});
+});
+function voegToe(pid, q){
+  const p = S.prod[pid]; if(!p) return;
+  S.mand[pid] = num(S.mand[pid]) + q; bewaarMand();
+  toast(`${q}× ${p.naam || artNaam(p.art)} van ${lev(p.lev).naam} in je mandje`);
+  if(V.page==="aanvraag" || V.page==="product") render();
+}
+
+function render(){
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.go === (V.page==="cat"||V.page==="product" ? "catalogus" : V.page)));
+  updateTeller();
+  const app = $("#app");
+  if(S.mode==="laden"){ app.innerHTML = `<p class="empty">Gegevens laden…</p>`; return; }
+  const f = {catalogus:rCatalogus, cat:rCategorie, product:rProduct, aanvraag:rAanvraag, projecten:rProjecten, inlezen:rInlezen}[V.page] || rCatalogus;
+  app.innerHTML = f();
+  na[V.page]?.();
+}
+const na = {};
+
+/* ============================================================
+   CATALOGUS (startpagina met grote tegels)
+   ============================================================ */
+const prodsInCat = c => Object.values(S.prod).filter(p => ART[p.art]?.cat === c);
+function rCatalogus(){
+  const leeg = !Object.keys(S.prod).length;
+  return `<h1>Catalogus</h1><p class="sub">Al het materiaal dat leveranciers ooit hebben aangeboden. Kies een categorie, vergelijk leveranciers en leg in je mandje wat je nodig hebt.</p>
+  ${leeg ? `<div class="info">De catalogus is nog leeg. Lees een offerte in via <b>Offerte inlezen</b> om te beginnen.</div>` : ""}
+  <div class="tiles">${CATS.map(c => { const n = prodsInCat(c.id).length; const l = new Set(prodsInCat(c.id).map(p=>p.lev)).size;
+    return `<button class="tile ${c.big?"big":""}" data-cat="${c.id}">${sceneSvg(c.id)}<span class="tlabel">${esc(c.naam)}<small>${n} aanbieding${n===1?"":"en"} · ${l} leverancier${l===1?"":"s"}</small></span></button>`; }).join("")}</div>`;
+}
+
+/* ============================================================
+   CATEGORIE (productgrid met sorteren)
+   ============================================================ */
+const SORT = {
+  aanbevolen:["Aanbevolen", (a,b) => (num(lev(b.lev).beoordeling)-num(lev(a.lev).beoordeling)) || a.prijs-b.prijs],
+  prijsop:["Prijs: laag naar hoog", (a,b) => a.prijs-b.prijs],
+  prijsaf:["Prijs: hoog naar laag", (a,b) => b.prijs-a.prijs],
+  levertijd:["Snelste levertijd", (a,b) => a.levertijd-b.levertijd || a.prijs-b.prijs],
+  beoordeling:["Beste ervaring", (a,b) => num(lev(b.lev).beoordeling)-num(lev(a.lev).beoordeling)],
+  verz:["Laagste verzekeringswaarde", (a,b) => a.verz-b.verz],
+  recent:["Meest recente offerte", (a,b) => String(b.datum).localeCompare(String(a.datum))]
+};
+function kaart(p){
+  const l = lev(p.lev);
+  return `<article class="pcard" data-prod="${esc(p.id)}">
+    <div class="pimg">${beeld(p)}${l.gebruikt ? "" : `<span class="pbadge new">Nieuw</span>`}${isOud(p.datum) ? `<span class="pbadge old">Prijs &gt; 1 jaar</span>` : ""}</div>
+    <div class="pmeta"><div class="plev">${esc(l.naam)}</div><div class="pname">${esc(p.naam || artNaam(p.art))}</div>
+    <div class="pprice">${eur(p.prijs)} <small>/ stuk</small></div>
+    <div class="pfacts">${wd(p.levertijd)} · ${l.levering===false ? "zelf ophalen" : "transport "+eur0(l.transport)}${l.gebruikt && l.beoordeling!=null ? ` · <span class="stars">★</span> ${num(l.beoordeling).toLocaleString("nl-NL")}` : ""}</div></div>
+    <button class="btn ghost sm padd" data-add="${esc(p.id)}">+ In mandje</button>
+  </article>`;
+}
+function rCategorie(){
+  const c = CATS.find(x => x.id === V.cat) || CATS[0];
+  let lijst = prodsInCat(c.id);
+  if(V.fLevering) lijst = lijst.filter(p => lev(p.lev).levering !== false);
+  if(V.fRecent) lijst = lijst.filter(p => !isOud(p.datum));
+  lijst.sort(SORT[V.sort][1]);
+  const oud = lijst.filter(p => lev(p.lev).gebruikt), nieuw = lijst.filter(p => !lev(p.lev).gebruikt);
+  return `<div class="crumb"><button data-go="catalogus">Catalogus</button> / ${esc(c.naam)}</div>
+  <div class="banner">${sceneSvg(c.id)}<div><h1>${esc(c.naam)}</h1><p>${lijst.length} aanbieding${lijst.length===1?"":"en"}</p></div></div>
+  <div class="toolbar">
+    <button class="chip ${V.fLevering?"on":""}" id="f-lev">Bezorging mogelijk</button>
+    <button class="chip ${V.fRecent?"on":""}" id="f-rec">Prijs jonger dan 1 jaar</button>
+    <div class="sortbox"><label for="sort" style="margin:0;font-weight:500">Sorteer op</label><select id="sort">${Object.entries(SORT).map(([k,v]) => `<option value="${k}" ${V.sort===k?"selected":""}>${v[0]}</option>`).join("")}</select></div>
+  </div>
+  <h2 class="sec">Eerder mee gewerkt <span>${oud.length}</span></h2>
+  <p class="sec-sub">Leveranciers die we al kennen, met onze eigen ervaring.</p>
+  ${oud.length ? `<div class="pgrid">${oud.map(kaart).join("")}</div>` : `<p class="empty">Geen bekende leveranciers in deze categorie.</p>`}
+  <h2 class="sec">Nieuwe leveranciers <span>${nieuw.length}</span></h2>
+  <p class="sec-sub">Nog nooit mee gewerkt. Prijzen komen uit offertes die we hebben ontvangen.</p>
+  ${nieuw.length ? `<div class="pgrid">${nieuw.map(kaart).join("")}</div>` : `<p class="empty">Nog geen nieuwe leveranciers in deze categorie.</p>`}`;
+}
+na.cat = () => {
+  $("#sort").onchange = e => { V.sort = e.target.value; render(); };
+  $("#f-lev").onclick = () => { V.fLevering = !V.fLevering; render(); };
+  $("#f-rec").onclick = () => { V.fRecent = !V.fRecent; render(); };
+};
+
+/* ============================================================
+   PRODUCTPAGINA
+   ============================================================ */
+function rProduct(){
+  const p = S.prod[V.prod];
+  if(!p) return `<p class="empty">Dit product bestaat niet meer.</p><button class="btn ghost" data-go="catalogus">Terug naar catalogus</button>`;
+  const l = lev(p.lev), c = CATS.find(x => x.id === ART[p.art]?.cat);
+  const anderen = Object.values(S.prod).filter(x => x.art===p.art && x.id!==p.id).sort((a,b)=>a.prijs-b.prijs);
+  const inMand = num(S.mand[p.id]);
+  return `<div class="crumb"><button data-go="catalogus">Catalogus</button> / ${c?`<button data-cat="${c.id}">${esc(c.naam)}</button> / `:""}${esc(l.naam)}</div>
+  <div class="pp">
+    <div><div class="ppimg">${beeld(p)}</div>
+      ${assets ? `<div class="row noprint" style="margin-top:10px"><button class="btn ghost sm" id="foto">${p.fotoId?"Andere foto uploaden":"Echte productfoto uploaden"}</button>${p.fotoId?`<button class="btn ghost sm" id="fotoweg">Illustratie gebruiken</button>`:""}</div>` : ""}
+    </div>
+    <div>
+      <div class="pplev">${esc(l.naam)} ${l.gebruikt ? `<span class="pill p-mine">Eerder mee gewerkt</span>` : `<span class="pill p-new">Nieuwe leverancier</span>`}</div>
+      <h1 style="margin-top:6px">${esc(p.naam || artNaam(p.art))}</h1>
+      <div class="ppprice">${eur(p.prijs)} <span style="font:500 16px Inter;color:var(--muted)">per stuk</span></div>
+      ${isOud(p.datum) ? `<div class="warn">Deze prijs komt uit een offerte van ${fmtD(p.datum)}. Vraag een actuele prijs op.</div>` : `<div style="color:var(--muted);font-size:14px">Uit offerte van ${fmtD(p.datum)}</div>`}
+      <div class="row" style="margin-top:18px">
+        <div class="qty"><button id="qm" aria-label="minder">−</button><input id="qv" type="number" min="1" value="1" aria-label="aantal"><button id="qp" aria-label="meer">+</button></div>
+        <button class="btn" id="add">In winkelmandje</button>
+      </div>
+      ${inMand ? `<p style="font-size:14px;color:var(--ok);margin:8px 0 0">${inMand}× in je mandje · <button class="crumb" data-go="aanvraag" style="all:unset;cursor:pointer;text-decoration:underline">bekijk aanvraag</button></p>` : ""}
+      <table class="specs">
+        <tr><th>Afmetingen</th><td>${esc(p.afmetingen || "–")}</td></tr>
+        <tr><th>Levering</th><td>${l.levering===false ? "Nee, zelf ophalen" : "Ja, wordt bezorgd"}</td></tr>
+        <tr><th>Transportkosten</th><td>${l.levering===false ? "–" : eur0(l.transport)+" per levering"}</td></tr>
+        <tr><th>Opbouw</th><td>${esc(l.opbouw || "Onbekend")}</td></tr>
+        <tr><th>Levertijd</th><td>${wd(p.levertijd)}</td></tr>
+        <tr><th>Beschikbaar</th><td>max. ${num(p.voorraad)} stuks</td></tr>
+        <tr><th>Verzekeringswaarde</th><td>${eur(p.verz)} per stuk</td></tr>
+        ${p.beschrijving ? `<tr><th>Opmerking</th><td>${esc(p.beschrijving)}</td></tr>` : ""}
+        <tr><th>Contact</th><td>${esc(l.email||"")}${l.telefoon?"<br>"+esc(l.telefoon):""}</td></tr>
+      </table>
+      <div class="review" id="review">
+        <div class="row" style="justify-content:space-between"><h3 style="margin:0">Wat vonden wij van ${esc(l.naam)}?</h3><button class="btn ghost sm noprint" id="rv-edit">Bewerken</button></div>
+        ${l.gebruikt && l.beoordeling!=null ? `<div class="stars" style="font-size:18px;margin-top:6px">${sterren(l.beoordeling)} <span style="color:var(--ink);font-size:15px">${num(l.beoordeling).toLocaleString("nl-NL")} / 5</span></div>` : `<div style="margin-top:6px;color:var(--ink2)">Nog geen ervaring mee.</div>`}
+        ${l.notitie ? `<p>${esc(l.notitie)}</p>` : ""}
+        ${l.laatstGebruikt ? `<p style="font-size:14px;color:var(--muted)">Laatst gebruikt: ${fmtD(l.laatstGebruikt)}</p>` : ""}
+      </div>
+      ${anderen.length ? `<div class="compare"><h3>Vergelijk met andere leveranciers</h3>${anderen.map(x => `<button data-prod="${esc(x.id)}"><span>${esc(lev(x.lev).naam)} ${lev(x.lev).gebruikt?"":`<span class="pill p-new">Nieuw</span>`}</span><span><b>${eur(x.prijs)}</b> · ${num(x.levertijd)} dgn</span></button>`).join("")}</div>` : ""}
+    </div>
+  </div>`;
+}
+na.product = () => {
+  const p = S.prod[V.prod]; if(!p) return;
+  const qv = $("#qv");
+  $("#qm").onclick = () => { qv.value = Math.max(1, num(qv.value) - (num(qv.value)>10?10:1)); };
+  $("#qp").onclick = () => { qv.value = num(qv.value) + (num(qv.value)>=10?10:1); };
+  $("#add").onclick = () => voegToe(p.id, Math.max(1, Math.round(num(qv.value))));
+  $("#rv-edit").onclick = () => {
+    const l = lev(p.lev);
+    $("#review").innerHTML = `<h3 style="margin:0">Ervaring met ${esc(l.naam)}</h3>
+      <label class="check"><input type="checkbox" id="rv-g" ${l.gebruikt?"checked":""}> We hebben met deze leverancier gewerkt</label>
+      <label for="rv-b">Beoordeling</label><select id="rv-b">${[5,4.5,4,3.5,3,2.5,2,1.5,1].map(v=>`<option value="${v}" ${num(l.beoordeling)===v?"selected":""}>${sterren(v)} ${v.toLocaleString("nl-NL")}</option>`).join("")}</select>
+      <label for="rv-n">Notitie</label><textarea id="rv-n">${esc(l.notitie||"")}</textarea>
+      <label for="rv-d">Laatst gebruikt</label><input type="date" id="rv-d" value="${esc(l.laatstGebruikt||"")}">
+      <label for="rv-t">Transportkosten (€)</label><input type="number" id="rv-t" value="${num(l.transport)}">
+      <label for="rv-o">Opbouw</label><input type="text" id="rv-o" value="${esc(l.opbouw||"")}">
+      <div class="row" style="margin-top:14px"><button class="btn" id="rv-save">Opslaan</button><button class="btn ghost" id="rv-cancel">Annuleren</button></div>`;
+    $("#rv-cancel").onclick = () => render();
+    $("#rv-save").onclick = async () => {
+      const g = $("#rv-g").checked;
+      await put("leveranciers", p.lev, {...lev(p.lev), gebruikt:g, beoordeling: g ? num($("#rv-b").value) : null, notitie:$("#rv-n").value.trim(), laatstGebruikt:$("#rv-d").value||null, transport:num($("#rv-t").value), opbouw:$("#rv-o").value.trim()});
+      toast("Ervaring opgeslagen"); render();
+    };
+  };
+  const fb = $("#foto");
+  if(fb) fb.onclick = () => { const i = $("#fotoinput"); i.value=""; i.onchange = async () => {
+    const f = i.files[0]; if(!f) return;
+    fb.disabled = true; fb.textContent = "Uploaden…";
+    try{ const r = await assets.upload(f); await put("producten", p.id, {...p, fotoId:r.id}); toast("Foto opgeslagen"); }
+    catch(e){ toast("Uploaden mislukt"); fb.disabled=false; fb.textContent="Echte productfoto uploaden"; }
+  }; i.click(); };
+  const fw = $("#fotoweg");
+  if(fw) fw.onclick = async () => { const n = {...p}; delete n.fotoId; await put("producten", p.id, n); };
+};
+
+/* ============================================================
+   NIEUWE AANVRAAG (winkelmandje + 3 opties)
+   ============================================================ */
+function mandRegels(){ return Object.entries(S.mand).filter(([id,q]) => num(q)>0 && S.prod[id]).map(([id,q]) => ({p:S.prod[id], q:num(q)})); }
+function rAanvraag(){
+  const regels = mandRegels();
+  const eigen = regels.length ? bereken(regels.map(r => ({art:r.p.art, q:r.q})), regels.map(r => r.p)) : null;
+  return `<h1>Nieuwe aanvraag</h1><p class="sub">Dit is je winkelmandje uit de catalogus. De tool zoekt daarna de goedkoopste, de snelste en de beste combinatie van leveranciers.</p>
+  <div class="two">
+    <div class="card">
+      <h2>Winkelmandje</h2>
+      ${regels.length ? regels.map(({p,q}) => `<div class="cartrow">
+        <div class="th" data-prod="${esc(p.id)}" style="cursor:pointer">${beeld(p)}</div>
+        <div><b>${esc(p.naam||artNaam(p.art))}</b><div style="font-size:14px;color:var(--ink2)">${esc(lev(p.lev).naam)} · ${eur(p.prijs)} p/st</div></div>
+        <div class="qty"><button data-mq="${esc(p.id)}" data-d="-1" aria-label="minder">−</button><input type="number" min="0" value="${q}" data-mi="${esc(p.id)}" aria-label="aantal"><button data-mq="${esc(p.id)}" data-d="1" aria-label="meer">+</button></div>
+        <button class="x" data-mx="${esc(p.id)}" aria-label="verwijderen">×</button>
+      </div>`).join("") : `<p class="empty">Je mandje is leeg. <button class="btn ghost sm" data-go="catalogus">Naar de catalogus</button></p>`}
+      ${eigen ? `<div class="mine" style="margin-top:16px"><span>Jouw selectie: <b>${eur0(eigen.totaal)}</b></span><span>Levertijd <b>${wd(eigen.levertijd)}</b></span><span>Te verzekeren <b>${eur0(eigen.verzekerd)}</b></span></div>` : ""}
+    </div>
+    <div class="card">
+      <h2>Project</h2>
+      <label for="a-naam" style="margin-top:0">Projectnaam</label><input type="text" id="a-naam" value="${esc(V.aNaam||"")}" placeholder="bijv. Hockeytoernooi Amstelveen">
+      <label for="a-datum">Datum evenement</label><input type="date" id="a-datum" value="${esc(V.aDatum||"")}">
+      <label for="a-budget">Budget (€)</label><input type="number" id="a-budget" value="${esc(V.aBudget ?? 30000)}" step="500" min="0">
+      <button class="btn full" id="zoek" style="margin-top:16px" ${regels.length?"":"disabled"}>Zoek de 3 beste opties</button>
+    </div>
+  </div>
+  <div id="res" style="margin-top:30px"></div>`;
+}
+na.aanvraag = () => {
+  const app = $("#app");
+  app.querySelectorAll("[data-mq]").forEach(b => b.onclick = () => { const id=b.dataset.mq, q=num(S.mand[id]); S.mand[id] = Math.max(0, q + num(b.dataset.d)*(q>=10?10:1)); if(!S.mand[id]) delete S.mand[id]; bewaarMand(); render(); });
+  app.querySelectorAll("[data-mi]").forEach(i => i.onchange = () => { const v=Math.max(0,Math.round(num(i.value))); if(v) S.mand[i.dataset.mi]=v; else delete S.mand[i.dataset.mi]; bewaarMand(); render(); });
+  app.querySelectorAll("[data-mx]").forEach(b => b.onclick = () => { delete S.mand[b.dataset.mx]; bewaarMand(); render(); });
+  for(const [id,k] of [["a-naam","aNaam"],["a-datum","aDatum"],["a-budget","aBudget"]]) $("#"+id).oninput = e => { V[k] = e.target.value; };
+  $("#zoek").onclick = zoek;
+  if(opties && opties.sleutel === mandSleutel()) toonOpties();
+};
+const mandSleutel = () => JSON.stringify(S.mand) + "|" + (V.aDatum||"") + "|" + (V.aBudget??"");
 
 function bereken(items, keuze){
-  const regels = items.map((it,i) => {
-    const o = keuze[i];
-    return {art:it.id, q:it.q, lev:o.lev, prijs:o.prijs, verz:o.verz, levertijd:o.levertijd, datum:o.datum,
-            sub:o.prijs*it.q, verzSub:o.verz*it.q};
-  });
-  const levs = [...new Set(regels.map(r=>r.lev))];
-  const transport = levs.reduce((s,l)=>s+lev(l).transport, 0);
-  const artikelkosten = regels.reduce((s,r)=>s+r.sub, 0);
-  const totaal = artikelkosten + transport;
-  const betr = regels.reduce((s,r)=>s+lev(r.lev).betrouwbaarheid*r.sub,0) / (artikelkosten||1);
-  return {regels, levs, nLev:levs.length, transport, artikelkosten, totaal,
-          levertijd: Math.max(...regels.map(r=>r.levertijd)),
-          verzekerd: regels.reduce((s,r)=>s+r.verzSub,0),
-          betr, oudFractie: regels.filter(r=>isOud(r.datum)).length / regels.length};
+  const regels = items.map((it,i) => { const o = keuze[i]; return {art:it.art, q:it.q, pid:o.id, lev:o.lev, naam:o.naam||artNaam(o.art), prijs:num(o.prijs), verz:num(o.verz), levertijd:num(o.levertijd), datum:o.datum, sub:num(o.prijs)*it.q, verzSub:num(o.verz)*it.q}; });
+  const levs = [...new Set(regels.map(r => r.lev))];
+  const transport = levs.reduce((s,l) => s + (lev(l).levering===false ? 0 : num(lev(l).transport)), 0);
+  const artikel = regels.reduce((s,r) => s + r.sub, 0);
+  const betr = regels.reduce((s,r) => s + (lev(r.lev).gebruikt && lev(r.lev).beoordeling!=null ? num(lev(r.lev).beoordeling) : 3) * r.sub, 0) / (artikel || 1);
+  return {regels, levs, nLev:levs.length, transport, artikel, totaal:artikel+transport, levertijd:Math.max(...regels.map(r=>r.levertijd)), verzekerd:regels.reduce((s,r)=>s+r.verzSub,0), betr, oud:regels.filter(r=>isOud(r.datum)).length/regels.length, nieuw:regels.filter(r=>!lev(r.lev).gebruikt).length};
+}
+function zoek(){
+  const regels = mandRegels(); if(!regels.length) return;
+  const budget = num(V.aBudget ?? 30000) || Infinity, dagen = werkdagenTot(V.aDatum);
+  // per standaardartikel: totaal aantal + de leveranciers die je zelf koos
+  const per = {};
+  for(const {p,q} of regels){ (per[p.art] ||= {art:p.art, q:0, voorkeur:new Set()}); per[p.art].q += q; per[p.art].voorkeur.add(p.lev); }
+  const items = Object.values(per);
+  const ontbreekt = [];
+  for(const it of items){
+    it.kand = Object.values(S.prod).filter(o => o.art===it.art && num(o.voorraad) >= it.q && (dagen===null || num(o.levertijd) <= dagen));
+    if(!it.kand.length) ontbreekt.push(it);
+  }
+  if(ontbreekt.length){
+    opties = {fout: ontbreekt.map(it => { const alle = Object.values(S.prod).filter(o=>o.art===it.art); return `${it.q}× ${esc(artNaam(it.art))}: ${!alle.length ? "geen aanbod in de catalogus" : alle.every(o=>num(o.voorraad)<it.q) ? `maximaal ${Math.max(...alle.map(o=>num(o.voorraad)))} stuks per leverancier` : "niemand kan op tijd leveren voor deze datum"}`; }), sleutel:mandSleutel()};
+    return toonOpties();
+  }
+  const combis = []; const MAX = 150000;
+  (function rec(i, k){ if(combis.length>=MAX) return; if(i===items.length){ combis.push(bereken(items, k)); return; } for(const o of items[i].kand){ k.push(o); rec(i+1,k); k.pop(); } })(0, []);
+  const binnen = combis.filter(c => c.totaal <= budget), pool = binnen.length ? binnen : combis;
+  const goedkoopst = [...pool].sort((a,b) => a.totaal-b.totaal || a.levertijd-b.levertijd)[0];
+  const snelst = [...pool].sort((a,b) => a.levertijd-b.levertijd || a.totaal-b.totaal)[0];
+  const mn = f => Math.min(...pool.map(f)), mx = f => Math.max(...pool.map(f));
+  const tMin=mn(c=>c.totaal), tMax=mx(c=>c.totaal), lMin=mn(c=>c.levertijd), lMax=mx(c=>c.levertijd), nMax=mx(c=>c.nLev);
+  for(const c of pool){
+    c.keuze = c.regels.filter(r => per[r.art].voorkeur.has(r.lev)).length / c.regels.length;
+    const p = tMax>tMin ? (tMax-c.totaal)/(tMax-tMin) : 1, l = lMax>lMin ? (lMax-c.levertijd)/(lMax-lMin) : 1;
+    c.score = .30*p + .15*l + .20*(c.betr-1)/4 + .10*(nMax>1 ? 1-(c.nLev-1)/(nMax-1) : 1) + .25*c.keuze - .30*c.oud;
+  }
+  const sl = c => c.regels.map(r=>r.pid).join("|");
+  const opScore = [...pool].sort((a,b) => b.score-a.score);
+  const beste = opScore.find(c => sl(c)!==sl(goedkoopst) && sl(c)!==sl(snelst)) || opScore[0];
+  for(const c of [goedkoopst, snelst, beste]) c.voorkeur = Object.fromEntries(items.map(it => [it.art, [...it.voorkeur]]));
+  opties = {goedkoopst, snelst, beste, n:combis.length, binnen:binnen.length, overBudget:!binnen.length, budget, sleutel:mandSleutel()};
+  toonOpties();
+  $("#res").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function toonOpties(){
+  const el = $("#res"); if(!el || !opties) return;
+  if(opties.fout){ el.innerHTML = `<div class="warn"><b>Niet alles is leverbaar bij bekende leveranciers:</b><br>${opties.fout.join("<br>")}<br><br>Pas aantallen of datum aan, of lees een nieuwe offerte in.</div>`; return; }
+  const o = opties;
+  el.innerHTML = `<h2>De 3 beste opties <span style="font:500 14px Inter;color:var(--muted)">· ${o.n.toLocaleString("nl-NL")} combinaties doorgerekend${o.budget<Infinity?` · ${o.binnen.toLocaleString("nl-NL")} binnen budget`:""}</span></h2>
+  ${o.overBudget ? `<div class="warn"><b>Geen enkele combinatie past binnen ${eur0(o.budget)}.</b> Hieronder de beste opties zonder budgetgrens.</div>` : ""}
+  <div class="info">Prijzen komen uit eerdere offertes. Maak een project van een voorstel, dan staan de offerteaanvragen voor de leveranciers klaar om te controleren.</div>
+  <div class="opts">
+    ${optie("goedkoopst","Goedkoopst","",o.goedkoopst,"Laagste totaalprijs, inclusief transport per leverancier.")}
+    ${optie("snelst","Snelst leverbaar","snel",o.snelst,"Kortste levertijd. De traagste leverancier in de mix bepaalt de levertijd.")}
+    ${optie("beste","Beste voorstel","beste",o.beste,"Blijft zo veel mogelijk bij de leveranciers die jij koos, en weegt prijs, levertijd, onze ervaring en het aantal leveranciers mee.")}
+  </div>`;
+  el.querySelectorAll("[data-mk]").forEach(b => b.onclick = () => maakProject(b.dataset.mk));
+}
+function optie(key, titel, cls, c, uitleg){
+  return `<div class="card opt ${cls}"><span class="tag">${titel}</span><p class="why">${uitleg}</p>
+  <div class="kpis"><div class="kpi"><span>Totaalprijs</span><b>${eur0(c.totaal)}</b></div><div class="kpi"><span>Levertijd</span><b>${wd(c.levertijd)}</b></div>
+  <div class="kpi"><span>Leveranciers</span><b>${c.nLev}</b></div><div class="kpi"><span>Onze ervaring</span><b class="stars">${sterren(c.betr)}</b></div>
+  <div class="kpi verz"><span>Te verzekeren waarde</span><b>${eur0(c.verzekerd)}</b></div></div>
+  <div class="scroll"><table class="t"><thead><tr><th>Artikel</th><th>Leverancier</th><th class="n">Prijs</th></tr></thead><tbody>
+  ${c.regels.map(r => `<tr><td>${r.q}× ${esc(artNaam(r.art))}</td><td>${esc(lev(r.lev).naam)}<br>${c.voorkeur?.[r.art]?.includes(r.lev) ? `<span class="pill p-mine">Jouw keuze</span> ` : ""}${lev(r.lev).gebruikt ? "" : `<span class="pill p-new">Nieuw</span> `}${isOud(r.datum) ? `<span class="pill p-old">Prijs ${fmtD(r.datum)}</span>` : ""}</td><td class="n">${eur0(r.sub)}</td></tr>`).join("")}
+  ${c.levs.map(l => `<tr><td colspan="2" style="color:var(--muted)">${lev(l).levering===false ? "Zelf ophalen bij" : "Transport"} ${esc(lev(l).naam)}</td><td class="n">${eur0(lev(l).levering===false?0:lev(l).transport)}</td></tr>`).join("")}
+  </tbody></table></div>
+  <button class="btn full" style="margin-top:14px" data-mk="${key}">Maak project van dit voorstel</button></div>`;
 }
 
-function optieKaart(key, titel, cls, c, uitleg){
-  const oud = c.regels.filter(r=>isOud(r.datum));
-  return `<div class="card opt ${cls}">
-    <span class="tag">${titel}</span>
-    <p class="why">${uitleg}</p>
-    <div class="kpis">
-      <div class="kpi"><span>Totaalprijs</span><b>${eur0(c.totaal)}</b></div>
-      <div class="kpi"><span>Levertijd</span><b>${c.levertijd} werkdagen</b></div>
-      <div class="kpi"><span>Leveranciers</span><b>${c.nLev}</b></div>
-      <div class="kpi"><span>Betrouwbaarheid</span><b class="stars">${sterren(c.betr)}</b></div>
-      <div class="kpi verz"><span>Te verzekeren waarde</span><b>${eur0(c.verzekerd)}</b></div>
+/* ============================================================
+   PROJECTEN + OFFERTEAANVRAAG-MAILS
+   ============================================================ */
+function mailTekst(l, regels, p, afzender){
+  return `Beste ${l.naam},
+
+Voor ons project "${p.naam}"${p.datum ? ` op ${fmtD(p.datum)}` : ""} ontvangen we graag een offerte voor:
+
+${regels.map(r => `- ${r.q}× ${artNaam(r.art)}${r.naam && r.naam!==artNaam(r.art) ? ` (${r.naam})` : ""}`).join("\n")}
+
+Kunt u in de offerte ook vermelden:
+- de actuele prijs per stuk en de transportkosten
+- de verzekeringswaarde per stuk
+- de levertijd en of levering${p.datum ? ` op ${fmtD(p.datum)}` : ""} mogelijk is
+
+Alvast bedankt, we horen graag van u.
+
+Met vriendelijke groet,
+
+${afzender || "[naam]"}
+Productietijgers
+085-0048312 · info@productietijgers.nl`;
+}
+async function maakProject(key){
+  const c = opties[key]; if(!c) return;
+  const id = nieuweId("PR"), afzender = await naam(S.uid);
+  const p = {naam:(V.aNaam||"").trim() || "Project "+fmtD(vandaag()), datum:V.aDatum||null, budget:opties.budget<Infinity?opties.budget:null, type:key, aangemaakt:new Date().toISOString(), door:S.uid||null,
+    regels:c.regels.map(r => ({art:r.art,q:r.q,pid:r.pid,lev:r.lev,naam:r.naam,prijs:r.prijs,verz:r.verz,levertijd:r.levertijd,datum:r.datum||null})),
+    levs:c.levs, transport:c.transport, totaal:c.totaal, verzekerd:c.verzekerd, levertijd:c.levertijd, mails:{}};
+  for(const l of c.levs){ const L = lev(l); p.mails[l] = {aan:L.email||"", onderwerp:`Offerteaanvraag ${p.naam}${p.datum?" – "+fmtD(p.datum):""}`, tekst:mailTekst(L, p.regels.filter(r=>r.lev===l), p, afzender), status:"concept"}; }
+  await put("projecten", id, p);
+  S.mand = {}; bewaarMand(); opties = null;
+  toast("Project aangemaakt. Controleer de offerteaanvragen.");
+  ga("projecten", {proj:id});
+}
+function rProjecten(){
+  const lijst = Object.values(S.proj).sort((a,b) => String(b.aangemaakt).localeCompare(String(a.aangemaakt)));
+  if(!lijst.length) return `<h1>Projecten</h1><p class="sub">Maak een project vanuit een voorstel op de pagina Nieuwe aanvraag.</p><div class="card empty">Nog geen projecten.</div>`;
+  if(!S.proj[V.proj]) V.proj = lijst[0].id;
+  const p = S.proj[V.proj];
+  const st = m => m.status==="verzonden" ? "verzonden" : m.status==="goedgekeurd" ? "goedgekeurd" : "concept";
+  const telling = Object.values(p.mails||{}).reduce((t,m) => (t[st(m)]++, t), {concept:0, goedgekeurd:0, verzonden:0});
+  const perLev = (p.levs||[]).map(l => { const r = (p.regels||[]).filter(x=>x.lev===l); return {l, r, verz:r.reduce((s,x)=>s+num(x.verz)*num(x.q),0)}; });
+  return `<h1>Projecten</h1><p class="sub">Elk project heeft een verzekeringsoverzicht en offerteaanvragen die eerst gecontroleerd en goedgekeurd worden.</p>
+  <div class="two" style="grid-template-columns:300px minmax(0,1fr)">
+    <div class="plist">${lijst.map(x => { const ms = Object.values(x.mails||{}); const v = ms.filter(m=>m.status==="verzonden").length;
+      return `<div class="card ${x.id===p.id?"on":""}" data-proj="${esc(x.id)}"><b>${esc(x.naam)}</b><div style="font-size:14px;color:var(--ink2)">${x.datum?fmtD(x.datum)+" · ":""}${eur0(x.totaal)}</div><div style="font-size:13px;color:var(--muted)">${v}/${ms.length} aanvragen verstuurd</div></div>`; }).join("")}</div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(p.naam)}</h2><div class="row noprint"><button class="btn ghost sm" id="print">Afdrukken</button><button class="btn ghost sm" id="pdel">Verwijderen</button></div></div>
+      <p style="color:var(--ink2);margin:4px 0 0;font-size:14px">${p.datum?"Evenement "+fmtD(p.datum)+" · ":""}Aangemaakt ${fmtD(p.aangemaakt)}<span id="door"></span>${p.budget?" · Budget "+eur0(p.budget):""}</p>
+      <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><span>Totaalprijs</span><b>${eur0(p.totaal)}</b></div><div class="kpi"><span>Levertijd</span><b>${wd(p.levertijd)}</b></div><div class="kpi" style="background:var(--ink);color:#fff"><span style="color:#c8ccd4">Te verzekeren</span><b>${eur0(p.verzekerd)}</b></div></div>
+      <h3 style="margin-top:20px">Verzekeringsoverzicht</h3>
+      <div class="scroll"><table class="t"><thead><tr><th>Leverancier / artikel</th><th class="n">Aantal</th><th class="n">Waarde p/st</th><th class="n">Verzekerd</th></tr></thead><tbody>
+      ${perLev.map(g => `<tr><td colspan="3"><b>${esc(lev(g.l).naam)}</b></td><td class="n"><b>${eur0(g.verz)}</b></td></tr>${g.r.map(r=>`<tr><td style="padding-left:18px">${esc(artNaam(r.art))}</td><td class="n">${num(r.q)}</td><td class="n">${eur(r.verz)}</td><td class="n">${eur0(num(r.verz)*num(r.q))}</td></tr>`).join("")}`).join("")}
+      <tr><td colspan="3"><b>Totaal</b></td><td class="n"><b>${eur0(p.verzekerd)}</b></td></tr></tbody></table></div>
+      <h3 style="margin-top:26px">Offerteaanvragen <span style="font:500 14px Inter;color:var(--muted)">· ${telling.concept} te controleren · ${telling.goedgekeurd} goedgekeurd · ${telling.verzonden} verstuurd</span></h3>
+      <div class="info noprint">Controleer elke mail, vink aan dat je hem hebt gecontroleerd en keur hem goed. Daarna kun je hem versturen. Automatisch versturen werkt zodra Gmail of Outlook aan Claude is gekoppeld.</div>
+      ${(p.levs||[]).map(l => mailKaart(p, l, (p.mails||{})[l] || {})).join("")}
     </div>
-    <table><thead><tr><th>Artikel</th><th>Leverancier</th><th class="n">Prijs</th></tr></thead><tbody>
-      ${c.regels.map(r=>`<tr><td>${r.q}× ${esc(art(r.art).naam)}</td>
-        <td>${esc(lev(r.lev).naam)}${isOud(r.datum)?`<br><span class="badge-old">⚠ prijs van ${fmtDatum(r.datum)}</span>`:""}</td>
-        <td class="n">${eur0(r.sub)}</td></tr>`).join("")}
-      ${c.levs.map(l=>`<tr><td colspan="2" style="color:var(--muted)">Transport ${esc(lev(l).naam)}</td><td class="n">${eur0(lev(l).transport)}</td></tr>`).join("")}
-    </tbody></table>
-    ${oud.length?`<div class="warn">${oud.length} ${oud.length>1?"prijzen zijn":"prijs is"} ouder dan 12 maanden. Vraag een nieuwe offerte op.</div>`:""}
-    <button class="btn full" onclick="maakProject('${key}')">Maak project van dit voorstel</button>
   </div>`;
 }
-
-/* ================= PROJECTEN ================= */
-function maakProject(key){
-  const c = laatsteOpties[key];
-  const naam = $("#f-naam").value.trim() || ("Project " + new Date().toLocaleDateString("nl-NL"));
-  const p = {id:"P"+Date.now(), naam, aangemaakt:new Date().toISOString(), datum:$("#f-datum").value||null,
-             budget: laatsteOpties.budget<Infinity?laatsteOpties.budget:null, type:key,
-             regels:c.regels, levs:c.levs, transport:c.transport, totaal:c.totaal, verzekerd:c.verzekerd, levertijd:c.levertijd};
-  db.projecten.unshift(p); save();
-  toast("Project “"+naam+"” aangemaakt");
-  document.querySelector('#nav button[data-view="projecten"]').click();
-  toonProject(p.id);
-}
-function renderProjecten(){
-  const el = $("#proj-list");
-  if(!db.projecten.length){ el.innerHTML = `<div class="card empty">Nog geen projecten. Maak er een aan vanuit <b>Nieuwe aanvraag</b>.</div>`; $("#proj-detail").innerHTML=""; return; }
-  el.innerHTML = db.projecten.map(p=>`<div class="card proj-item" style="margin-bottom:10px" onclick="toonProject('${p.id}')">
-      <div class="row" style="justify-content:space-between"><b>${esc(p.naam)}</b><span class="tag">${{goedkoopst:"Goedkoopst",snelst:"Snelst",beste:"Beste voorstel"}[p.type]}</span></div>
-      <div style="color:var(--muted);font-size:13px;margin-top:4px">${p.datum?"Evenement "+fmtDatum(p.datum)+" · ":""}${eur0(p.totaal)} · verzekerd ${eur0(p.verzekerd)}</div>
-    </div>`).join("");
-}
-function toonProject(id){
-  const p = db.projecten.find(x=>x.id===id); if(!p) return;
-  const perLev = p.levs.map(l => {
-    const r = p.regels.filter(x=>x.lev===l);
-    return {l, regels:r, verz:r.reduce((s,x)=>s+x.verzSub,0), kosten:r.reduce((s,x)=>s+x.sub,0)+lev(l).transport};
-  });
-  $("#proj-detail").innerHTML = `<div class="card">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(p.naam)}</h2>
-      <div class="row no-print"><button class="btn ghost sm" onclick="window.print()">Afdrukken</button>
-      <button class="btn ghost sm" onclick="verwijderProject('${p.id}')">Verwijderen</button></div></div>
-    <p class="sub" style="margin:4px 0 14px">${p.datum?"Evenement: "+fmtDatum(p.datum)+" · ":""}Aangemaakt ${fmtDatum(p.aangemaakt)}${p.budget?" · Budget "+eur0(p.budget):""}</p>
-    <div class="kpis">
-      <div class="kpi"><span>Totaalprijs</span><b>${eur0(p.totaal)}</b></div>
-      <div class="kpi"><span>Levertijd</span><b>${p.levertijd} werkdagen</b></div>
-      <div class="kpi verz"><span>Totaal te verzekeren</span><b>${eur0(p.verzekerd)}</b></div>
-    </div>
-    <h3 style="margin-top:16px">Verzekeringsoverzicht per leverancier</h3>
-    <table><thead><tr><th>Leverancier / artikel</th><th class="n">Aantal</th><th class="n">Waarde p/st</th><th class="n">Verzekerd</th></tr></thead><tbody>
-    ${perLev.map(g=>`<tr><td colspan="3"><b>${esc(lev(g.l).naam)}</b></td><td class="n"><b>${eur0(g.verz)}</b></td></tr>
-      ${g.regels.map(r=>`<tr><td style="padding-left:18px">${esc(art(r.art).naam)}</td><td class="n">${r.q}</td><td class="n">${eur(r.verz)}</td><td class="n">${eur0(r.verzSub)}</td></tr>`).join("")}`).join("")}
-      <tr><td colspan="3"><b>Totaal</b></td><td class="n"><b>${eur0(p.verzekerd)}</b></td></tr>
-    </tbody></table>
-    <h3 style="margin-top:18px">Offertes opvragen bij</h3>
-    <table><tbody>${perLev.map(g=>`<tr><td>${esc(lev(g.l).naam)}</td><td>${esc(lev(g.l).contact||"")}</td><td class="n">${eur0(g.kosten)}</td></tr>`).join("")}</tbody></table>
+function mailKaart(p, l, m){
+  const s = m.status || "concept", L = lev(l), dis = s!=="concept" ? "disabled" : "";
+  const href = "mailto:" + encodeURIComponent(m.aan||"") + "?subject=" + encodeURIComponent(m.onderwerp||"") + "&body=" + encodeURIComponent(m.tekst||"");
+  return `<div class="mail" data-ml="${esc(l)}">
+    <div class="row" style="justify-content:space-between"><b>${esc(L.naam)}</b><span class="pill st-${s}">${s==="concept"?"Te controleren":s==="goedgekeurd"?"Goedgekeurd":"Verstuurd"}</span></div>
+    <label>Aan</label><input type="email" class="m-aan" value="${esc(m.aan)}" ${dis}>
+    <label>Onderwerp</label><input type="text" class="m-ond" value="${esc(m.onderwerp)}" ${dis}>
+    <label>Bericht</label><textarea class="m-txt" ${dis}>${esc(m.tekst)}</textarea>
+    ${s==="concept" ? `<label class="check"><input type="checkbox" class="m-ok"> Ik heb deze mail gecontroleerd</label>
+      <div class="row"><button class="btn m-goed" disabled>Goedkeuren</button><button class="btn ghost m-bewaar">Wijzigingen opslaan</button></div>`
+    : `<p style="font-size:14px;color:var(--ink2)" class="m-wie">Goedgekeurd${m.goedgekeurdOp?" op "+fmtD(m.goedgekeurdOp):""}${s==="verzonden"&&m.verzondenOp?" · verstuurd op "+fmtD(m.verzondenOp):""}</p>
+      <div class="row noprint">${s==="goedgekeurd" ? `<a class="btn" href="${esc(href)}" target="_blank" rel="noopener">Open in mailprogramma</a><button class="btn ghost m-kopie">Kopieer tekst</button><button class="btn dark m-verz">Markeer als verstuurd</button>` : `<button class="btn ghost m-kopie">Kopieer tekst</button>`}<button class="btn ghost m-terug">Terug naar concept</button></div>`}
   </div>`;
 }
-function verwijderProject(id){ db.projecten = db.projecten.filter(p=>p.id!==id); save(); renderProjecten(); $("#proj-detail").innerHTML=""; }
-
-/* ================= CATALOGUS ================= */
-function renderCatalogus(){
-  const q = ($("#f-zoekcat").value||"").toLowerCase();
-  $("#tbl-lev").innerHTML = `<table><thead><tr><th>Leverancier</th><th>Contact</th><th class="n">Transport</th><th>Betrouwbaarheid</th><th class="n">Artikelen</th></tr></thead><tbody>
-    ${db.leveranciers.filter(l=>!q||l.naam.toLowerCase().includes(q)).map(l=>`<tr><td><b>${esc(l.naam)}</b></td><td>${esc(l.contact||"")}</td>
-      <td class="n">${eur0(l.transport)}</td><td class="stars">${sterren(l.betrouwbaarheid)}</td><td class="n">${db.aanbod.filter(o=>o.lev===l.id).length}</td></tr>`).join("")}
-  </tbody></table>`;
-  const rows = db.aanbod.filter(o => !q || art(o.art).naam.toLowerCase().includes(q) || lev(o.lev).naam.toLowerCase().includes(q))
-    .sort((a,b)=>art(a.art).naam.localeCompare(art(b.art).naam) || a.prijs-b.prijs);
-  $("#tbl-aanbod").innerHTML = `<table><thead><tr><th>Artikel</th><th>Leverancier</th><th class="n">Prijs p/st</th><th class="n">Verzekeringswaarde p/st</th><th class="n">Levertijd</th><th class="n">Max. voorraad</th><th>Offertedatum</th></tr></thead><tbody>
-    ${rows.map(o=>`<tr><td>${esc(art(o.art).naam)}</td><td>${esc(lev(o.lev).naam)}</td><td class="n">${eur(o.prijs)}</td><td class="n">${eur(o.verz)}</td>
-      <td class="n">${o.levertijd} dgn</td><td class="n">${o.voorraad}</td><td>${fmtDatum(o.datum)} ${isOud(o.datum)?'<span class="badge-old">⚠ ouder dan 12 mnd</span>':""}</td></tr>`).join("")}
-  </tbody></table>`;
-}
-$("#f-zoekcat").addEventListener("input", renderCatalogus);
-$("#b-reset").onclick = () => { const pr = db.projecten; db = JSON.parse(JSON.stringify(DEMO)); db.projecten = pr; save(); renderCatalogus(); renderShop(); toast("Voorbeelddata hersteld"); };
-$("#b-csv").onclick = () => {
-  const kop = ["Artikel","Categorie","Leverancier","Prijs per stuk","Verzekeringswaarde per stuk","Levertijd (werkdagen)","Max voorraad","Offertedatum","Transportkosten leverancier","Contact"];
-  const rijen = db.aanbod.map(o=>[art(o.art).naam, art(o.art).categorie, lev(o.lev).naam, o.prijs, o.verz, o.levertijd, o.voorraad, o.datum, lev(o.lev).transport, lev(o.lev).contact||""]);
-  const csv = [kop, ...rijen].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(";")).join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));
-  a.download = "productietijgers-catalogus.csv"; a.click();
+na.projecten = () => {
+  const p = S.proj[V.proj]; if(!p) return;
+  $("#print").onclick = () => { try{ window.print(); }catch(e){ toast("Afdrukken kan niet in deze weergave"); } };
+  $("#pdel").onclick = async (e) => { const b = e.currentTarget; if(b.dataset.zeker){ await verwijder("projecten", p.id); V.proj=null; render(); } else { b.dataset.zeker="1"; b.textContent="Zeker weten?"; } };
+  if(p.door) naam(p.door).then(n => { const d=$("#door"); if(d && n) d.textContent = " door " + n; });
+  document.querySelectorAll("[data-ml]").forEach(box => {
+    const l = box.dataset.ml, m = (p.mails||{})[l] || {};
+    const vals = () => ({aan:box.querySelector(".m-aan").value.trim(), onderwerp:box.querySelector(".m-ond").value, tekst:box.querySelector(".m-txt").value});
+    const ok = box.querySelector(".m-ok"), goed = box.querySelector(".m-goed");
+    if(ok) ok.onchange = () => { goed.disabled = !ok.checked; };
+    const bew = box.querySelector(".m-bewaar");
+    if(bew) bew.onclick = async () => { await patch("projecten", p.id, {mails:{[l]:{...m, ...vals()}}}); toast("Opgeslagen"); };
+    if(goed) goed.onclick = async () => {
+      const v = vals(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.aan)){ toast("Vul een geldig e-mailadres in"); return; }
+      await patch("projecten", p.id, {mails:{[l]:{...m, ...v, status:"goedgekeurd", goedgekeurdDoor:S.uid||null, goedgekeurdOp:vandaag()}}});
+      toast("Goedgekeurd: klaar om te versturen");
+    };
+    const kop = box.querySelector(".m-kopie");
+    if(kop) kop.onclick = async () => { try{ await navigator.clipboard.writeText(`Aan: ${m.aan}\nOnderwerp: ${m.onderwerp}\n\n${m.tekst}`); toast("Mail gekopieerd"); }catch(e){ toast("Kopiëren lukt niet in deze weergave; selecteer de tekst handmatig"); } };
+    const vz = box.querySelector(".m-verz");
+    if(vz) vz.onclick = async () => { await patch("projecten", p.id, {mails:{[l]:{...m, status:"verzonden", verzondenOp:vandaag(), verzondenDoor:S.uid||null}}}); toast("Gemarkeerd als verstuurd"); };
+    const tr = box.querySelector(".m-terug");
+    if(tr) tr.onclick = async () => { await patch("projecten", p.id, {mails:{[l]:{...m, status:"concept"}}}); };
+    if(m.goedgekeurdDoor) naam(m.goedgekeurdDoor).then(n => { const w = box.querySelector(".m-wie"); if(w && n) w.textContent = w.textContent.replace("Goedgekeurd", "Goedgekeurd door " + n); });
+  });
 };
 
-/* ================= OFFERTE INLEZEN (simulatie van AI-uitlezing) ================= */
-$("#f-offerte").value = VOORBEELD_OFFERTE;
-const getal = s => parseFloat(String(s).replace(/\./g,"").replace(",", "."));
-function vindArtikel(tekst){
-  const t = tekst.toLowerCase();
-  let best = null, lengte = 0;
-  db.artikelen.forEach(a => [a.naam.toLowerCase(), ...(a.syn||[])].forEach(s => { if(t.includes(s) && s.length>lengte){ best=a.id; lengte=s.length; } }));
-  return best;
+/* ============================================================
+   OFFERTE INLEZEN (AI)
+   ============================================================ */
+function rInlezen(){
+  const recent = Object.values(S.off).sort((a,b)=>String(b.ingelezen).localeCompare(String(a.ingelezen))).slice(0,8);
+  return `<h1>Offerte inlezen</h1><p class="sub">Upload een offerte (PDF of foto) of plak de tekst. ${sample ? "Claude haalt de leverancier, artikelen, prijzen en verzekeringswaardes eruit" : "De tool herkent de regels"}. Jij controleert alles voordat het in de catalogus komt.</p>
+  <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)">
+    <div class="card">
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Offerte uploaden"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f3615a" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><div style="font-weight:700;margin-top:6px">Sleep een offerte hierheen of klik om te kiezen</div><div style="font-size:14px;color:var(--muted)">PDF, JPG of PNG</div><div id="bestand" style="margin-top:8px;font-weight:600"></div></div>
+      <input type="file" id="file" accept="application/pdf,image/*" class="hidden">
+      <label for="plak">Of plak de offertetekst</label><textarea id="plak" placeholder="Bijv. 120 x Bouwhek 3,5 m à € 4,25 – verzekerde waarde € 85 per stuk"></textarea>
+      <button class="btn full" id="lees" style="margin-top:14px">${sample ? "Lees uit met AI" : "Offerte uitlezen"}</button>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="card" id="review-box"><p class="empty">Hier verschijnt wat er in de offerte staat. Je kunt alles aanpassen voordat je het opslaat.</p></div>
+  </div>
+  ${recent.length ? `<h2 class="sec">Recent ingelezen</h2><div class="card scroll"><table class="t"><thead><tr><th>Leverancier</th><th>Offertedatum</th><th class="n">Regels</th><th>Bestand</th><th>Ingelezen</th></tr></thead><tbody>${recent.map(o => `<tr><td>${esc(lev(o.lev).naam)}</td><td>${fmtD(o.datum)}</td><td class="n">${num(o.regels)}</td><td>${o.bestandId && /^[A-Za-z0-9_\-.:]+$/.test(o.bestandId) ? `<a href="/_blob/${esc(o.bestandId)}" target="_blank" rel="noopener">${esc(o.bestandsnaam||"bekijken")}</a>` : "–"}</td><td>${fmtD(o.ingelezen)}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
 }
-let geparsed = null;
-$("#b-lees").onclick = () => {
-  const tekst = $("#f-offerte").value;
-  const levMatch = db.leveranciers.find(l => tekst.toLowerCase().includes(l.naam.toLowerCase()));
-  const dm = tekst.match(/datum:\s*(\d{1,2})-(\d{1,2})-(\d{4})/i);
-  const datum = dm ? `${dm[3]}-${dm[2].padStart(2,"0")}-${dm[1].padStart(2,"0")}` : new Date().toISOString().slice(0,10);
-  const lt = tekst.match(/levertijd:\s*(\d+)/i);
-  const tr = tekst.match(/transport[^€\n]*€\s*([\d.,]+)/i);
+let gekozen = null;
+na.inlezen = () => {
+  const drop = $("#drop"), file = $("#file");
+  const kies = f => { gekozen = f; $("#bestand").textContent = f ? f.name : ""; };
+  drop.onclick = () => file.click();
+  drop.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); file.click(); } };
+  file.onchange = () => kies(file.files[0]);
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); kies(e.dataTransfer.files[0]); };
+  if(gekozen) $("#bestand").textContent = gekozen.name;
+  $("#lees").onclick = leesOfferte;
+  if(extractie) toonExtractie();
+};
+const status = t => { const s=$("#status"); if(s) s.textContent = t; };
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+function laadScript(src){ return new Promise((ok,nee) => { const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=()=>nee(new Error("script")); document.head.appendChild(s); }); }
+async function pdfLib(){ if(!window.pdfjsLib) await laadScript(PDFJS+"pdf.min.js"); if(!window.pdfjsWorker) await laadScript(PDFJS+"pdf.worker.min.js"); return window.pdfjsLib; }
+async function pdfNaarTekst(f){
+  const lib = await pdfLib();
+  const pdf = await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()), isEvalSupported:false}).promise;
+  let tekst = ""; const n = Math.min(pdf.numPages, 12);
+  for(let i=1;i<=n;i++){ const pg = await pdf.getPage(i); const tc = await pg.getTextContent(); tekst += tc.items.map(it => it.str + (it.hasEOL ? "\n" : " ")).join("") + "\n\n"; }
+  return {tekst, pdf};
+}
+async function pdfNaarBeelden(pdf){
+  const out = [];
+  for(let i=1;i<=Math.min(pdf.numPages,3);i++){ const pg = await pdf.getPage(i); const vp = pg.getViewport({scale:1.6}); const cv = document.createElement("canvas"); cv.width=vp.width; cv.height=vp.height; await pg.render({canvasContext:cv.getContext("2d"), viewport:vp}).promise; out.push(await new Promise(r => cv.toBlob(r, "image/png"))); }
+  return out;
+}
+const PROMPT = (tekst, n) => `Je leest een offerte van een verhuurbedrijf voor evenementmateriaal (Nederland). Haal de gegevens eruit.
+
+Standaardartikelen (gebruik de code bij "artikel", of null als het niet past):
+${Object.entries(ART).map(([k,v]) => `- ${k}: ${v.naam}`).join("\n")}
+
+Bekende leveranciers: ${Object.values(S.lev).map(l=>l.naam).join(", ") || "geen"}.
+
+Antwoord met alleen JSON in precies deze vorm:
+{"leverancier":{"naam":"","email":"","telefoon":""},"offertedatum":"YYYY-MM-DD of null","levertijd_werkdagen":getal of null,"transportkosten":getal of null,"levering":true/false/null,"opbouw":"korte tekst of null","regels":[{"omschrijving":"","artikel":"code of null","aantal":getal of null,"prijs_per_stuk":getal,"verzekeringswaarde_per_stuk":getal of null,"afmetingen":"tekst of null"}]}
+
+Regels: bedragen als getal in euro zonder valutateken (4,25 wordt 4.25). Prijs per stuk exclusief btw als dat te zien is. Neem transport, opbouw en borg niet op als regel maar in de velden erboven. Verzin niets: onbekend is null.
+${tekst ? `\nOfferte:\n"""\n${tekst.slice(0, 60000)}\n"""` : `\nDe offerte staat op de ${n} bijgevoegde afbeelding(en).`}`;
+async function leesOfferte(){
+  const knop = $("#lees"); knop.disabled = true;
+  try{
+    let tekst = $("#plak").value.trim(), beelden = [], bestand = gekozen;
+    if(bestand){
+      if(bestand.type === "application/pdf" || /\.pdf$/i.test(bestand.name)){
+        status("PDF lezen…");
+        try{ const r = await pdfNaarTekst(bestand); tekst = (r.tekst.trim().length > 40 ? r.tekst : "") || tekst;
+          if(!tekst && sample){ status("Gescande PDF: pagina's omzetten naar afbeeldingen…"); beelden = await pdfNaarBeelden(r.pdf); } }
+        catch(e){ status("De PDF kon niet gelezen worden. Plak de tekst in het tekstvak."); return; }
+      } else if(bestand.type.startsWith("image/")) beelden = [bestand];
+    }
+    if(!tekst && !beelden.length){ status("Kies een bestand of plak de offertetekst."); return; }
+    let r;
+    if(sample){
+      if(beelden.length){ const lim = await sample.limits().catch(()=>null); if(!lim?.images){ status("Afbeeldingen kunnen hier niet naar Claude. Plak de tekst in het tekstvak."); return; } beelden = beelden.slice(0, lim.images.maxCount); }
+      status("Claude leest de offerte… (dit kan een halve minuut duren)");
+      try{ r = await sample.json(PROMPT(tekst, beelden.length), beelden.length ? {images:beelden} : {}); }
+      catch(e){ status(e.code==="not_granted"||e.code==="sampling_disabled" ? "Claude mag hier niet gebruikt worden. De eenvoudige herkenning wordt gebruikt." : e.code==="rate_limited" ? "Even te veel verzoeken. Probeer het over een minuut opnieuw." : e.code==="invalid_json" ? "Het antwoord was onleesbaar. Probeer het opnieuw." : "Uitlezen mislukt. Probeer het opnieuw.");
+        if(!(e.code==="not_granted"||e.code==="sampling_disabled") || !tekst) return; r = simpelParse(tekst); }
+    } else {
+      if(!tekst){ status("Zonder AI kan alleen geplakte of digitale tekst gelezen worden."); return; }
+      r = simpelParse(tekst);
+    }
+    extractie = normaliseer(r, bestand); status(extractie.regels.length ? "" : "Er zijn geen regels gevonden."); toonExtractie();
+  } finally { const k=$("#lees"); if(k) k.disabled = false; }
+}
+function simpelParse(t){
+  const naamL = Object.values(S.lev).find(l => t.toLowerCase().includes(String(l.naam).toLowerCase()));
+  const dm = t.match(/datum:?\s*(\d{1,2})-(\d{1,2})-(\d{4})/i), lt = t.match(/levertijd:?\s*(\d+)/i), tr = t.match(/transport[^€\n]*€\s*([\d.,]+)/i);
+  const g = s => parseFloat(String(s).replace(/\./g,"").replace(",","."));
   const regels = [];
-  tekst.split("\n").forEach(r => {
-    const m = r.match(/(\d+)\s*x\s*(.+?)\s*(?:à|a|@)\s*€\s*([\d.,]+).*?waarde\s*€\s*([\d.,]+)/i);
-    if(m) regels.push({q:parseInt(m[1]), omschrijving:m[2].trim(), art:vindArtikel(m[2]), prijs:getal(m[3]), verz:getal(m[4])});
-  });
-  geparsed = {lev:levMatch?levMatch.id:"", datum, levertijd:lt?parseInt(lt[1]):5, transport:tr?getal(tr[1]):null, regels};
-  const opt = (lijst, gekozen, leeg) => `<option value="">${leeg}</option>` + lijst.map(x=>`<option value="${x.id}" ${x.id===gekozen?"selected":""}>${esc(x.naam)}</option>`).join("");
-  $("#parse-out").innerHTML = regels.length ? `
-    <h2>Herkend: ${regels.length} regel${regels.length>1?"s":""}</h2>
-    <div class="two" style="gap:10px">
-      <div><label>Leverancier</label><select id="p-lev">${opt(db.leveranciers, geparsed.lev, "— kies —")}</select></div>
-      <div><label>Offertedatum</label><input type="date" id="p-datum" value="${datum}"></div>
-      <div><label>Levertijd (werkdagen)</label><input type="number" id="p-lt" value="${geparsed.levertijd}"></div>
-      <div><label>Transportkosten</label><input type="number" id="p-tr" value="${geparsed.transport??""}"></div>
-    </div>
-    <table style="margin-top:14px"><thead><tr><th>Op offerte</th><th>Koppelen aan artikel</th><th class="n">Prijs</th><th class="n">Verz.waarde</th></tr></thead><tbody>
-      ${regels.map((r,i)=>`<tr><td>${r.q}× ${esc(r.omschrijving)}</td><td><select data-i="${i}" class="p-art">${opt(db.artikelen, r.art, "— niet koppelen —")}</select></td>
-        <td class="n">${eur(r.prijs)}</td><td class="n">${eur(r.verz)}</td></tr>`).join("")}
-    </tbody></table>
-    <button class="btn full" id="b-opslaan">Controleer en sla op in catalogus</button>`
-    : `<div class="warn">Geen regels herkend. Verwacht formaat: <code>120 x Bouwhek à € 4,25 — verzekerde waarde € 85</code>. De AI in de echte versie kan elk formaat aan.</div>`;
-  const b = $("#b-opslaan");
-  if(b) b.onclick = opslaanOfferte;
-};
-function opslaanOfferte(){
-  const levId = $("#p-lev").value;
+  t.split("\n").forEach(r => { const m = r.match(/(\d+)\s*x\s*(.+?)\s*(?:à|a|@)\s*€\s*([\d.,]+)(?:.*?waarde\s*€\s*([\d.,]+))?/i); if(m) regels.push({omschrijving:m[2].trim(), artikel:null, aantal:+m[1], prijs_per_stuk:g(m[3]), verzekeringswaarde_per_stuk:m[4]?g(m[4]):null}); });
+  return {leverancier:{naam:naamL?naamL.naam:""}, offertedatum:dm?`${dm[3]}-${dm[2].padStart(2,"0")}-${dm[1].padStart(2,"0")}`:null, levertijd_werkdagen:lt?+lt[1]:null, transportkosten:tr?g(tr[1]):null, regels};
+}
+function raadArtikel(t){
+  t = String(t||"").toLowerCase();
+  const syn = {hek:["bouwhek","heras","hek 3"], dranghek:["dranghek","nadar"], poort:["poort","toegangshek"], dixie_mv:["mindervalide","invalide","rolstoel"], dixie:["dixie","dixi","toiletcabine","mobiel toilet"], toiletunit:["toiletwagen","toiletunit","toilet unit"], podium86:["8x6","8 x 6","8 × 6"], podium64:["6x4","6 x 4","6 × 4"], trap:["trap"]};
+  for(const [k,arr] of Object.entries(syn)) if(arr.some(s => t.includes(s))) return k;
+  return "";
+}
+function normaliseer(r, bestand){
+  r = r && typeof r === "object" ? r : {};
+  const L = r.leverancier || {}, naamTxt = String(L.naam||"").trim();
+  const bekend = Object.values(S.lev).find(l => naamTxt && String(l.naam).toLowerCase() === naamTxt.toLowerCase()) || Object.values(S.lev).find(l => naamTxt && (String(l.naam).toLowerCase().includes(naamTxt.toLowerCase()) || naamTxt.toLowerCase().includes(String(l.naam).toLowerCase())));
+  const d = String(r.offertedatum||"");
+  return {levId: bekend ? bekend.id : (naamTxt ? "nieuw" : ""), nieuwNaam:naamTxt, email:String(L.email||""), telefoon:String(L.telefoon||""),
+    datum:/^\d{4}-\d{2}-\d{2}$/.test(d) ? d : vandaag(), levertijd:r.levertijd_werkdagen!=null ? num(r.levertijd_werkdagen) : "", transport:r.transportkosten!=null ? num(r.transportkosten) : "",
+    levering:r.levering===false ? "nee" : "ja", opbouw:String(r.opbouw||""), bestand,
+    regels:(Array.isArray(r.regels)?r.regels:[]).filter(x => x && x.prijs_per_stuk!=null).map(x => ({omschrijving:String(x.omschrijving||""), art: ART[x.artikel] ? x.artikel : raadArtikel(x.omschrijving), aantal:x.aantal!=null?num(x.aantal):"", prijs:num(x.prijs_per_stuk), verz:x.verzekeringswaarde_per_stuk!=null?num(x.verzekeringswaarde_per_stuk):"", afm:String(x.afmetingen||"")}))};
+}
+function toonExtractie(){
+  const e = extractie, box = $("#review-box"); if(!box || !e) return;
+  const levOpts = `<option value="">— kies —</option>${e.nieuwNaam && e.levId==="nieuw" ? `<option value="nieuw" ${e.levId==="nieuw"?"selected":""}>+ Nieuwe leverancier: ${esc(e.nieuwNaam)}</option>` : `<option value="nieuw" ${e.levId==="nieuw"?"selected":""}>+ Nieuwe leverancier</option>`}${Object.values(S.lev).sort((a,b)=>String(a.naam).localeCompare(String(b.naam))).map(l=>`<option value="${esc(l.id)}" ${e.levId===l.id?"selected":""}>${esc(l.naam)}</option>`).join("")}`;
+  box.innerHTML = `<h2>Controleer de offerte</h2>
+  <label for="x-lev" style="margin-top:0">Leverancier</label><select id="x-lev">${levOpts}</select>
+  <div id="x-nieuw" class="${e.levId==="nieuw"?"":"hidden"}"><label for="x-nn">Naam nieuwe leverancier</label><input type="text" id="x-nn" value="${esc(e.nieuwNaam)}"><label for="x-em">E-mail</label><input type="email" id="x-em" value="${esc(e.email)}"><label for="x-tel">Telefoon</label><input type="text" id="x-tel" value="${esc(e.telefoon)}"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px">
+    <div><label for="x-d">Offertedatum</label><input type="date" id="x-d" value="${esc(e.datum)}"></div>
+    <div><label for="x-lt">Levertijd (werkdagen)</label><input type="number" id="x-lt" value="${esc(e.levertijd)}"></div>
+    <div><label for="x-tr">Transport (€)</label><input type="number" id="x-tr" value="${esc(e.transport)}"></div>
+    <div><label for="x-lv">Levering</label><select id="x-lv"><option value="ja" ${e.levering==="ja"?"selected":""}>Bezorgd</option><option value="nee" ${e.levering==="nee"?"selected":""}>Zelf ophalen</option></select></div>
+  </div>
+  <h3 style="margin-top:18px">Regels (${e.regels.length})</h3>
+  ${e.regels.length ? `<div class="scroll"><table class="t"><thead><tr><th>Op offerte</th><th>Artikel</th><th class="n">Prijs p/st</th><th class="n">Verz.waarde</th><th>Afmetingen</th></tr></thead><tbody>
+  ${e.regels.map((r,i) => `<tr><td style="min-width:150px">${r.aantal!==""?esc(r.aantal)+"× ":""}${esc(r.omschrijving)}</td>
+    <td style="min-width:170px"><select data-xi="${i}" data-xf="art"><option value="">— niet opslaan —</option>${Object.entries(ART).map(([k,v])=>`<option value="${k}" ${r.art===k?"selected":""}>${esc(v.naam)}</option>`).join("")}</select></td>
+    <td style="min-width:100px"><input type="number" step="0.01" data-xi="${i}" data-xf="prijs" value="${esc(r.prijs)}"></td>
+    <td style="min-width:110px"><input type="number" step="0.01" data-xi="${i}" data-xf="verz" value="${esc(r.verz)}"></td>
+    <td style="min-width:130px"><input type="text" data-xi="${i}" data-xf="afm" value="${esc(r.afm)}"></td></tr>`).join("")}
+  </tbody></table></div>` : `<p class="empty">Geen regels gevonden.</p>`}
+  <button class="btn full" id="x-save" style="margin-top:16px" ${e.regels.length?"":"disabled"}>Opslaan in catalogus</button>`;
+  $("#x-lev").onchange = ev => { e.levId = ev.target.value; $("#x-nieuw").classList.toggle("hidden", e.levId!=="nieuw"); };
+  box.querySelectorAll("[data-xi]").forEach(inp => inp.onchange = () => { e.regels[inp.dataset.xi][inp.dataset.xf] = inp.value; });
+  $("#x-save").onclick = bewaarExtractie;
+}
+async function bewaarExtractie(){
+  const e = extractie, knop = $("#x-save");
+  let levId = $("#x-lev").value;
   if(!levId){ toast("Kies eerst een leverancier"); return; }
-  const l = lev(levId);
-  const tr = parseFloat($("#p-tr").value); if(!isNaN(tr)) l.transport = tr;
-  let n = 0;
-  document.querySelectorAll(".p-art").forEach(s => {
-    const r = geparsed.regels[s.dataset.i]; if(!s.value) return;
-    const bestaand = db.aanbod.find(o => o.lev===levId && o.art===s.value);
-    const nieuw = {lev:levId, art:s.value, prijs:r.prijs, verz:r.verz, levertijd:parseInt($("#p-lt").value)||5,
-                   voorraad: Math.max(r.q, bestaand?bestaand.voorraad:0), datum:$("#p-datum").value};
-    if(bestaand) Object.assign(bestaand, nieuw); else db.aanbod.push(nieuw);
-    n++;
-  });
-  save();
-  toast(`${n} regel${n!==1?"s":""} opgeslagen voor ${l.naam}`);
-  $("#parse-out").innerHTML = `<h2>Opgeslagen ✓</h2><p>${n} regel${n!==1?"s":""} van <b>${esc(l.naam)}</b> zijn bijgewerkt in de catalogus. Bestaande prijzen zijn vervangen door de nieuwe, met de nieuwe offertedatum.</p>
-    <button class="btn ghost" onclick="document.querySelector('#nav button[data-view=catalogus]').click()">Bekijk catalogus</button>`;
+  const regels = e.regels.filter(r => r.art);
+  if(!regels.length){ toast("Koppel minstens één regel aan een artikel"); return; }
+  if(regels.some(r => r.verz==="" || r.verz==null)){ if(!knop.dataset.zeker){ knop.dataset.zeker="1"; knop.textContent="Er ontbreken verzekeringswaardes. Toch opslaan?"; return; } }
+  knop.disabled = true; knop.textContent = "Opslaan…";
+  try{
+    const datum = $("#x-d").value || vandaag(), lt = $("#x-lt").value, tr = $("#x-tr").value, levering = $("#x-lv").value !== "nee";
+    if(levId === "nieuw"){
+      levId = nieuweId("L");
+      await put("leveranciers", levId, {naam:$("#x-nn").value.trim() || "Nieuwe leverancier", email:$("#x-em").value.trim(), telefoon:$("#x-tel").value.trim(), transport:num(tr), levering, opbouw:e.opbouw||"", gebruikt:false, beoordeling:null, notitie:"Nieuw via ingelezen offerte van "+fmtD(datum)+".", laatstGebruikt:null});
+    } else {
+      const L = lev(levId), upd = {...L};
+      if(tr !== "") upd.transport = num(tr); upd.levering = levering; if(e.opbouw && !L.opbouw) upd.opbouw = e.opbouw;
+      await put("leveranciers", levId, upd);
+    }
+    let bestandId = null;
+    if(e.bestand && assets){ try{ bestandId = (await assets.upload(e.bestand)).id; }catch(x){} }
+    for(const r of regels){
+      const bestaand = Object.values(S.prod).find(p => p.lev===levId && p.art===r.art);
+      const pid = bestaand ? bestaand.id : nieuweId("P");
+      await put("producten", pid, {...(bestaand||{}), lev:levId, art:r.art, naam:bestaand?.naam || r.omschrijving || artNaam(r.art), prijs:num(r.prijs), verz:r.verz===""?num(bestaand?.verz):num(r.verz), levertijd: lt!=="" ? num(lt) : num(bestaand?.levertijd||5), voorraad:Math.max(num(r.aantal), num(bestaand?.voorraad)), afmetingen:r.afm || bestaand?.afmetingen || "", beschrijving:bestaand?.beschrijving || "", datum, kleur:bestaand?.kleur || ART[r.art].kleur, ...(bestaand?.fotoId ? {fotoId:bestaand.fotoId} : {}), ...(bestandId ? {offerteId:bestandId} : {})});
+    }
+    await put("offertes", nieuweId("O"), {lev:levId, datum, regels:regels.length, bestandId, bestandsnaam:e.bestand?.name || null, ingelezen:new Date().toISOString(), door:S.uid||null});
+    toast(`${regels.length} regel${regels.length===1?"":"s"} opgeslagen in de catalogus`);
+    extractie = null; gekozen = null; render();
+  } catch(x){ knop.disabled = false; knop.textContent = "Opslaan in catalogus"; }
 }
 
-/* ================= START ================= */
-renderShop();
+init();
+}
 </script>
 </body>
 </html>
