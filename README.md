@@ -1,4 +1,4 @@
-# Productietijgers – Leveranciersbank (prototype v2)
+# Isabeltijgers – Leveranciersbank (prototype v2)
 
 Een interne webshop voor evenementmateriaal. Hier staan alle leveranciers, hun prijzen en verzekeringswaardes bij elkaar, en vanuit de tool vraag je ook offertes aan.
 
