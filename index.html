@@ -127,6 +127,8 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
 .x{background:none;border:0;color:var(--muted);cursor:pointer;width:44px;height:44px;border-radius:10px;font-size:20px}
 .x:hover{background:var(--sand);color:var(--ink)}
 @media(max-width:600px){.cartrow{grid-template-columns:56px minmax(0,1fr) auto}.cartrow .th{width:56px;height:56px}.cartrow .qty{grid-column:2/4}}
+.cat-mini{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 0;text-transform:none}
+.snelrow{grid-template-columns:56px minmax(0,1fr) auto 0;padding:8px 0}.snelrow .th{width:56px;height:56px}.snelrow.on b{color:var(--coral-d)}
 .mine{display:flex;flex-wrap:wrap;gap:8px 24px;background:var(--sand);border-radius:12px;padding:12px 16px;margin:6px 0 16px;font-size:15px}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 @media(max-width:1050px){.opts{grid-template-columns:1fr}}
@@ -225,7 +227,7 @@ const DEMO = {"leveranciers":{"L1":{"naam":"Hekwerk Holland","email":"planning@h
 /* ============================================================
    STATUS
    ============================================================ */
-const S = {lev:{}, prod:{}, proj:{}, off:{}, mand:{}, mode:"laden", uid:null};
+const S = {lev:{}, prod:{}, proj:{}, off:{}, mand:{}, snel:{}, mode:"laden", uid:null};
 const V = {page:"catalogus", cat:null, prod:null, sort:"aanbevolen", fLevering:false, fRecent:false, proj:null};
 let db=null, user=null, sample=null, assets=null, opties=null, extractie=null;
 const COLS = {leveranciers:"lev", producten:"prod", projecten:"proj", offertes:"off"};
@@ -351,7 +353,7 @@ async function init(){
   if(S.uid){
     db.doc("data/users/"+S.uid+"/mand").onSnapshot(d => {
       if(mandSchrijft) return;
-      S.mand = d.exists ? {...(d.data().items||{})} : {};
+      S.mand = d.exists ? {...(d.data().items||{})} : {}; S.snel = d.exists ? {...(d.data().snel||{})} : {};
       rerender();
     }, () => {});
   }
@@ -376,9 +378,9 @@ function bewaarMand(){
   updateTeller();
   if(!db || !S.uid) return;
   clearTimeout(mandTimer);
-  mandTimer = setTimeout(async () => { mandSchrijft = true; try{ await db.doc("data/users/"+S.uid+"/mand").set({items:S.mand}); }catch(e){} finally{ mandSchrijft = false; } }, 500);
+  mandTimer = setTimeout(async () => { mandSchrijft = true; try{ await db.doc("data/users/"+S.uid+"/mand").set({items:S.mand, snel:S.snel}); }catch(e){} finally{ mandSchrijft = false; } }, 500);
 }
-function updateTeller(){ const n = Object.values(S.mand).filter(q=>num(q)>0).length; const b=$("#cartcount"); b.textContent = n; b.classList.toggle("hidden", !n); }
+function updateTeller(){ const n = Object.values(S.mand).filter(q=>num(q)>0).length + Object.values(S.snel).filter(q=>num(q)>0).length; const b=$("#cartcount"); b.textContent = n; b.classList.toggle("hidden", !n); }
 async function naam(id){ if(!user || !id) return ""; try{ const p = await user.profiles([id]); return p[id]?.name || ""; }catch(e){ return ""; } }
 
 /* ============================================================
@@ -559,24 +561,35 @@ function mandRegels(){ return Object.entries(S.mand).filter(([id,q]) => num(q)>0
 function rAanvraag(){
   const regels = mandRegels();
   const eigen = regels.length ? bereken(regels.map(r => ({art:r.p.art, q:r.q})), regels.map(r => r.p)) : null;
-  return `<h1>Nieuwe aanvraag</h1><p class="sub">Dit is je winkelmandje uit de catalogus. De tool zoekt daarna de goedkoopste, de snelste en de beste combinatie van leveranciers.</p>
+  const snelN = Object.values(S.snel).filter(q=>num(q)>0).length, iets = regels.length || snelN;
+  const cats = CATS.map(c => ({c, arts:Object.keys(ART).filter(a => ART[a].cat===c.id)}));
+  return `<h1>Nieuwe aanvraag</h1><p class="sub">Vul in hoeveel je van elk artikel nodig hebt, of gebruik je winkelmandje uit de catalogus. De tool zoekt daarna de goedkoopste, de snelste en de beste combinatie van leveranciers.</p>
   <div class="two">
+    <div>
+    <div class="card" style="margin-bottom:18px">
+      <h2>Aantallen opgeven</h2>
+      <p style="margin:-6px 0 6px;color:var(--ink2);font-size:14px">Geen tijd om te shoppen? Vul alleen aantallen in, dan kiest de tool zelf de leveranciers.</p>
+      ${cats.map(({c,arts}) => `<div class="cat-mini">${esc(c.naam)}</div>${arts.map(a => { const q = num(S.snel[a]); const n = Object.values(S.prod).filter(p=>p.art===a).length;
+        return `<div class="cartrow snelrow${q?" on":""}"><div class="th">${productSvg(a)}</div><div><b>${esc(artNaam(a))}</b><div style="font-size:14px;color:var(--ink2)">${n} leverancier${n===1?"":"s"}${n?` · vanaf ${eur(Math.min(...Object.values(S.prod).filter(p=>p.art===a).map(p=>num(p.prijs))))}`:""}</div></div>
+        <div class="qty"><button data-sq="${a}" data-d="-1" aria-label="minder ${esc(artNaam(a))}">−</button><input type="number" min="0" value="${q}" data-si="${a}" aria-label="aantal ${esc(artNaam(a))}"><button data-sq="${a}" data-d="1" aria-label="meer ${esc(artNaam(a))}">+</button></div><span></span></div>`; }).join("")}`).join("")}
+    </div>
     <div class="card">
-      <h2>Winkelmandje</h2>
+      <h2>Uit de catalogus <span style="font:500 14px Inter;color:var(--muted)">· jouw voorkeursleveranciers</span></h2>
       ${regels.length ? regels.map(({p,q}) => `<div class="cartrow">
         <div class="th" data-prod="${esc(p.id)}" style="cursor:pointer">${beeld(p)}</div>
         <div><b>${esc(p.naam||artNaam(p.art))}</b><div style="font-size:14px;color:var(--ink2)">${esc(lev(p.lev).naam)} · ${eur(p.prijs)} p/st</div></div>
         <div class="qty"><button data-mq="${esc(p.id)}" data-d="-1" aria-label="minder">−</button><input type="number" min="0" value="${q}" data-mi="${esc(p.id)}" aria-label="aantal"><button data-mq="${esc(p.id)}" data-d="1" aria-label="meer">+</button></div>
         <button class="x" data-mx="${esc(p.id)}" aria-label="verwijderen">×</button>
-      </div>`).join("") : `<p class="empty">Je mandje is leeg. <button class="btn ghost sm" data-go="catalogus">Naar de catalogus</button></p>`}
-      ${eigen ? `<div class="mine" style="margin-top:16px"><span>Jouw selectie: <b>${eur0(eigen.totaal)}</b></span><span>Levertijd <b>${wd(eigen.levertijd)}</b></span><span>Te verzekeren <b>${eur0(eigen.verzekerd)}</b></span></div>` : ""}
+      </div>`).join("") : `<p class="empty">Nog niets uit de catalogus gekozen. <button class="btn ghost sm" data-go="catalogus">Naar de catalogus</button></p>`}
+      ${eigen && !snelN ? `<div class="mine" style="margin-top:16px"><span>Jouw selectie: <b>${eur0(eigen.totaal)}</b></span><span>Levertijd <b>${wd(eigen.levertijd)}</b></span><span>Te verzekeren <b>${eur0(eigen.verzekerd)}</b></span></div>` : ""}
+    </div>
     </div>
     <div class="card">
       <h2>Project</h2>
       <label for="a-naam" style="margin-top:0">Projectnaam</label><input type="text" id="a-naam" value="${esc(V.aNaam||"")}" placeholder="bijv. Hockeytoernooi Amstelveen">
       <label for="a-datum">Datum evenement</label><input type="date" id="a-datum" value="${esc(V.aDatum||"")}">
       <label for="a-budget">Budget (€)</label><input type="number" id="a-budget" value="${esc(V.aBudget ?? 30000)}" step="500" min="0">
-      <button class="btn full" id="zoek" style="margin-top:16px" ${regels.length?"":"disabled"}>Zoek de 3 beste opties</button>
+      <button class="btn full" id="zoek" style="margin-top:16px" ${iets?"":"disabled"}>Zoek de 3 beste opties</button>
     </div>
   </div>
   <div id="res" style="margin-top:30px"></div>`;
@@ -586,11 +599,13 @@ na.aanvraag = () => {
   app.querySelectorAll("[data-mq]").forEach(b => b.onclick = () => { const id=b.dataset.mq, q=num(S.mand[id]); S.mand[id] = Math.max(0, q + num(b.dataset.d)*(q>=10?10:1)); if(!S.mand[id]) delete S.mand[id]; bewaarMand(); render(); });
   app.querySelectorAll("[data-mi]").forEach(i => i.onchange = () => { const v=Math.max(0,Math.round(num(i.value))); if(v) S.mand[i.dataset.mi]=v; else delete S.mand[i.dataset.mi]; bewaarMand(); render(); });
   app.querySelectorAll("[data-mx]").forEach(b => b.onclick = () => { delete S.mand[b.dataset.mx]; bewaarMand(); render(); });
+  app.querySelectorAll("[data-sq]").forEach(b => b.onclick = () => { const a=b.dataset.sq, q=num(S.snel[a]); const v = Math.max(0, q + num(b.dataset.d)*(q>=10?10:1)); if(v) S.snel[a]=v; else delete S.snel[a]; bewaarMand(); render(); });
+  app.querySelectorAll("[data-si]").forEach(i => i.onchange = () => { const v=Math.max(0,Math.round(num(i.value))); if(v) S.snel[i.dataset.si]=v; else delete S.snel[i.dataset.si]; bewaarMand(); render(); });
   for(const [id,k] of [["a-naam","aNaam"],["a-datum","aDatum"],["a-budget","aBudget"]]) $("#"+id).oninput = e => { V[k] = e.target.value; };
   $("#zoek").onclick = zoek;
   if(opties && opties.sleutel === mandSleutel()) toonOpties();
 };
-const mandSleutel = () => JSON.stringify(S.mand) + "|" + (V.aDatum||"") + "|" + (V.aBudget??"");
+const mandSleutel = () => JSON.stringify(S.mand) + JSON.stringify(S.snel) + "|" + (V.aDatum||"") + "|" + (V.aBudget??"");
 
 function bereken(items, keuze){
   const regels = items.map((it,i) => { const o = keuze[i]; return {art:it.art, q:it.q, pid:o.id, lev:o.lev, naam:o.naam||artNaam(o.art), prijs:num(o.prijs), verz:num(o.verz), levertijd:num(o.levertijd), datum:o.datum, sub:num(o.prijs)*it.q, verzSub:num(o.verz)*it.q}; });
@@ -601,11 +616,13 @@ function bereken(items, keuze){
   return {regels, levs, nLev:levs.length, transport, artikel, totaal:artikel+transport, levertijd:Math.max(...regels.map(r=>r.levertijd)), verzekerd:regels.reduce((s,r)=>s+r.verzSub,0), betr, oud:regels.filter(r=>isOud(r.datum)).length/regels.length, nieuw:regels.filter(r=>!lev(r.lev).gebruikt).length};
 }
 function zoek(){
-  const regels = mandRegels(); if(!regels.length) return;
+  const regels = mandRegels(); const snel = Object.entries(S.snel).filter(([a,q]) => num(q)>0 && ART[a]);
+  if(!regels.length && !snel.length) return;
   const budget = num(V.aBudget ?? 30000) || Infinity, dagen = werkdagenTot(V.aDatum);
   // per standaardartikel: totaal aantal + de leveranciers die je zelf koos
   const per = {};
   for(const {p,q} of regels){ (per[p.art] ||= {art:p.art, q:0, voorkeur:new Set()}); per[p.art].q += q; per[p.art].voorkeur.add(p.lev); }
+  for(const [a,q] of snel){ (per[a] ||= {art:a, q:0, voorkeur:new Set()}); per[a].q += num(q); }
   const items = Object.values(per);
   const ontbreekt = [];
   for(const it of items){
@@ -624,7 +641,7 @@ function zoek(){
   const mn = f => Math.min(...pool.map(f)), mx = f => Math.max(...pool.map(f));
   const tMin=mn(c=>c.totaal), tMax=mx(c=>c.totaal), lMin=mn(c=>c.levertijd), lMax=mx(c=>c.levertijd), nMax=mx(c=>c.nLev);
   for(const c of pool){
-    c.keuze = c.regels.filter(r => per[r.art].voorkeur.has(r.lev)).length / c.regels.length;
+    const metVoorkeur = c.regels.filter(r => per[r.art].voorkeur.size); c.keuze = metVoorkeur.length ? metVoorkeur.filter(r => per[r.art].voorkeur.has(r.lev)).length / metVoorkeur.length : 0;
     const p = tMax>tMin ? (tMax-c.totaal)/(tMax-tMin) : 1, l = lMax>lMin ? (lMax-c.levertijd)/(lMax-lMin) : 1;
     c.score = .30*p + .15*l + .20*(c.betr-1)/4 + .10*(nMax>1 ? 1-(c.nLev-1)/(nMax-1) : 1) + .25*c.keuze - .30*c.oud;
   }
@@ -646,7 +663,7 @@ function toonOpties(){
   <div class="opts">
     ${optie("goedkoopst","Goedkoopst","",o.goedkoopst,"Laagste totaalprijs, inclusief transport per leverancier.")}
     ${optie("snelst","Snelst leverbaar","snel",o.snelst,"Kortste levertijd. De traagste leverancier in de mix bepaalt de levertijd.")}
-    ${optie("beste","Beste voorstel","beste",o.beste,"Blijft zo veel mogelijk bij de leveranciers die jij koos, en weegt prijs, levertijd, onze ervaring en het aantal leveranciers mee.")}
+    ${optie("beste","Beste voorstel","beste",o.beste,"Blijft zo veel mogelijk bij de leveranciers die jij in de catalogus koos, en weegt prijs, levertijd, onze ervaring en het aantal leveranciers mee.")}
   </div>`;
   el.querySelectorAll("[data-mk]").forEach(b => b.onclick = () => maakProject(b.dataset.mk));
 }
@@ -692,7 +709,7 @@ async function maakProject(key){
     levs:c.levs, transport:c.transport, totaal:c.totaal, verzekerd:c.verzekerd, levertijd:c.levertijd, mails:{}};
   for(const l of c.levs){ const L = lev(l); p.mails[l] = {aan:L.email||"", onderwerp:`Offerteaanvraag ${p.naam}${p.datum?" – "+fmtD(p.datum):""}`, tekst:mailTekst(L, p.regels.filter(r=>r.lev===l), p, afzender), status:"concept"}; }
   await put("projecten", id, p);
-  S.mand = {}; bewaarMand(); opties = null;
+  S.mand = {}; S.snel = {}; bewaarMand(); opties = null;
   toast("Project aangemaakt. Controleer de offerteaanvragen.");
   ga("projecten", {proj:id});
 }
