@@ -64,7 +64,7 @@ main{padding:28px 0 80px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:40px}
 .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .sortbox{margin-left:auto;white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
-.sortbox select{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font-size:15px}
+.sortbox select{width:auto;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font-size:15px}
 .sec{display:flex;align-items:baseline;gap:10px;margin:30px 0 4px}
 .sec span{color:var(--muted);font:500 15px Inter,sans-serif}
 .sec-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
@@ -127,6 +127,48 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
 .x{background:none;border:0;color:var(--muted);cursor:pointer;width:44px;height:44px;border-radius:10px;font-size:20px}
 .x:hover{background:var(--sand);color:var(--ink)}
 @media(max-width:600px){.cartrow{grid-template-columns:56px minmax(0,1fr) auto}.cartrow .th{width:56px;height:56px}.cartrow .qty{grid-column:2/4}}
+.side{position:sticky;top:88px;align-self:start}
+@media(max-width:900px){.side{position:static}}
+.subs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;margin-bottom:4px}
+.subc{flex:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.subc span{color:var(--muted);font-weight:500;margin-left:2px}
+.subc.on{background:var(--coral);border-color:var(--coral);color:#fff}.subc.on span{color:#fff;opacity:.85}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.pk{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+.pk:hover{border-color:var(--coral);background:var(--coral-l)}
+.pk b{display:block;font-size:15px}.pk span{font-size:13px;color:var(--muted)}
+.zoekbalk{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;color:var(--muted)}
+.zoekbalk:focus-within{border-color:var(--coral)}
+.zoekbalk input{border:0;outline:0;min-height:48px;font-size:16px;width:100%;background:none;color:var(--ink)}
+.vaak{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 8px}
+.vaak>span{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+.vaak .chip{min-height:36px;padding:6px 12px}
+details.grp{border-top:1px solid var(--line)}
+details.grp summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:14px 2px;font:700 17px Archivo,Inter,sans-serif;list-style:none;min-height:48px}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary::before{content:"";width:9px;height:9px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(-45deg);margin-right:12px;transition:transform .2s}
+details.grp[open] summary::before{transform:rotate(45deg)}
+details.grp summary span:first-child{flex:1}
+.cnt{font:500 13px Inter,sans-serif;color:var(--muted);background:var(--sand);border-radius:99px;padding:3px 10px}
+.cnt.on{background:var(--coral-l);color:var(--coral-d);font-weight:700}
+.arow{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0 7px 4px;border-bottom:1px solid #f2ede7}
+.arow:last-child{border-bottom:0;margin-bottom:8px}
+.arow .th{width:48px;height:48px;border-radius:9px;overflow:hidden;background:var(--sand)}
+.arow .th svg{width:100%;height:100%;display:block}
+.anaam b{display:block;font-weight:600;font-size:15px}.anaam span{font-size:13px;color:var(--ink2)}
+.arow.on .anaam b{color:var(--coral-d)}
+.arow.on .qty{border-color:var(--coral)}
+.qty.sm button{width:38px;height:38px;font-size:18px}.qty.sm input{width:58px;height:38px;font-size:15px}
+.grp-plat{margin-top:6px}
+.sumlist{max-height:42vh;overflow:auto;margin:-4px 0 0}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 72px 40px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f2ede7}
+.srow b{display:block;font-size:14px;font-weight:600}.srow small{font-size:12px;color:var(--muted)}
+.srow input{min-height:38px;padding:4px 8px;text-align:center}
+.srow .x{width:40px;height:40px}
+.est{display:flex;flex-direction:column;gap:2px;background:var(--sand);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:14px}
+.est small{color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0 0;font-size:14px}
+@media(max-width:600px){.arow{grid-template-columns:40px minmax(0,1fr) auto}.arow .th{width:40px;height:40px}.qty.sm input{width:48px}}
 .cat-mini{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 0;text-transform:none}
 .snelrow{grid-template-columns:56px minmax(0,1fr) auto 0;padding:8px 0}.snelrow .th{width:56px;height:56px}.snelrow.on b{color:var(--coral-d)}
 .mine{display:flex;flex-wrap:wrap;gap:8px 24px;background:var(--sand);border-radius:12px;padding:12px 16px;margin:6px 0 16px;font-size:15px}
@@ -201,28 +243,48 @@ table.t td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:to
    VASTE INDELING: categorieën en standaardartikelen
    ============================================================ */
 const ART = {
-  hek:        {naam:"Bouwhek 3,5 m",           cat:"bouwhekken",   kleur:"#b9c0c8"},
-  dranghek:   {naam:"Dranghek 2,5 m",          cat:"dranghekken",  kleur:"#c3c8ce"},
-  poort:      {naam:"Poort / toegangshek 4 m", cat:"poorten",      kleur:"#b9c0c8"},
-  dixie:      {naam:"Dixie standaard",         cat:"dixies",       kleur:"#2f6db5"},
-  dixie_mv:   {naam:"Dixie mindervaliden",     cat:"dixies",       kleur:"#2f6db5"},
-  toiletunit: {naam:"Toiletwagen luxe",        cat:"toiletwagens", kleur:"#2f6db5"},
-  podium64:   {naam:"Podium 6 × 4 m",          cat:"podia",        kleur:"#2c3038"},
-  podium86:   {naam:"Podium 8 × 6 m",          cat:"podia",        kleur:"#2c3038"},
-  trap:       {naam:"Podiumtrap met leuning",  cat:"trappen",      kleur:"#3a3f48"}
+  hek:        {naam:"Bouwhek 3,5 m",           mv:"Bouwhekken",        cat:"afzetting",  kleur:"#b9c0c8"},
+  dranghek:   {naam:"Dranghek 2,5 m",          mv:"Dranghekken",       cat:"afzetting",  kleur:"#c3c8ce"},
+  poort:      {naam:"Poort / toegangshek 4 m", mv:"Poorten",           cat:"afzetting",  kleur:"#b9c0c8"},
+  hekdoek:    {naam:"Hekwerkdoek",             mv:"Hekwerkdoek",       cat:"afzetting",  kleur:"#1f2430"},
+  dixie:      {naam:"Dixie standaard",         mv:"Dixies",            cat:"sanitair",   kleur:"#2f6db5"},
+  dixie_mv:   {naam:"Dixie mindervaliden",     mv:"Mindervalidentoiletten", cat:"sanitair", kleur:"#2f6db5"},
+  toiletunit: {naam:"Toiletwagen luxe",        mv:"Toiletwagens",      cat:"sanitair",   kleur:"#2f6db5"},
+  handenwas:  {naam:"Handenwasunit",           mv:"Handenwasunits",    cat:"sanitair",   kleur:"#2f6db5"},
+  podium64:   {naam:"Podium 6 × 4 m",          mv:"Podia 6 × 4",       cat:"podium",     kleur:"#2c3038"},
+  podium86:   {naam:"Podium 8 × 6 m",          mv:"Podia 8 × 6",       cat:"podium",     kleur:"#2c3038"},
+  trap:       {naam:"Podiumtrap met leuning",  mv:"Trappen",           cat:"podium",     kleur:"#3a3f48"},
+  truss:      {naam:"Truss 3 m (vierkant)",    mv:"Trussen",           cat:"podium",     kleur:"#aeb4bb"},
+  spot:       {naam:"LED-spot op statief",     mv:"Spots",             cat:"licht",      kleur:"#2b2d31"},
+  lichtsnoer: {naam:"Prikkabel 50 m",          mv:"Prikkabels",        cat:"licht",      kleur:"#ffd166"},
+  aggregaat:  {naam:"Aggregaat 20 kVA",        mv:"Aggregaten",        cat:"licht",      kleur:"#3d8a4f"},
+  statafel:   {naam:"Statafel met hoes",       mv:"Statafels",         cat:"meubilair",  kleur:"#1f2430"},
+  bank:       {naam:"Biergarnituur",           mv:"Biergarnituren",    cat:"meubilair",  kleur:"#b07a45"},
+  lounge:     {naam:"Loungeset",               mv:"Loungesets",        cat:"meubilair",  kleur:"#c9b79c"},
+  bar:        {naam:"Bar-element",             mv:"Bars",              cat:"meubilair",  kleur:"#8a6a48"},
+  partytent:  {naam:"Partytent 3 × 6 m",       mv:"Partytenten",       cat:"tenten",     kleur:"#f4f2ee"},
+  stretchtent:{naam:"Stretchtent 10 × 15 m",   mv:"Stretchtenten",     cat:"tenten",     kleur:"#d9cbb3"},
+  parasol:    {naam:"Parasol 3 m",             mv:"Parasols",          cat:"tenten",     kleur:"#f3615a"},
+  vloerkleed: {naam:"Vloerkleed 3 × 4 m",      mv:"Vloerkleden",       cat:"aankleding", kleur:"#a4553a"},
+  plant:      {naam:"Plant / boom in pot",     mv:"Planten",           cat:"aankleding", kleur:"#6f8a4a"}
 };
 const CATS = [
-  {id:"bouwhekken",   naam:"Bouwhekken",   big:true},
-  {id:"dixies",       naam:"Dixies",       big:true},
-  {id:"dranghekken",  naam:"Dranghekken"},
-  {id:"poorten",      naam:"Poorten"},
-  {id:"podia",        naam:"Podia"},
-  {id:"toiletwagens", naam:"Toiletwagens", big:true},
-  {id:"trappen",      naam:"Trappen",      big:true}
+  {id:"afzetting",  naam:"Afzetting & toegang",   big:true},
+  {id:"sanitair",   naam:"Sanitair",              big:true},
+  {id:"podium",     naam:"Podium & constructie"},
+  {id:"licht",      naam:"Licht & techniek"},
+  {id:"meubilair",  naam:"Meubilair"},
+  {id:"tenten",     naam:"Tenten & overkapping",  big:true},
+  {id:"aankleding", naam:"Aankleding",            big:true}
+];
+const PAKKETTEN = [
+  {naam:"Festival · 1.000 bezoekers", items:{hek:200, dranghek:60, poort:2, hekdoek:40, dixie:20, dixie_mv:2, handenwas:4, podium86:1, trap:2, truss:6, spot:24, aggregaat:2, bank:20, bar:4}},
+  {naam:"Bedrijfsborrel · 150 personen", items:{statafel:20, bar:2, lounge:3, vloerkleed:4, plant:8, lichtsnoer:3, spot:8, toiletunit:1}},
+  {naam:"Buitenbruiloft · 120 gasten", items:{stretchtent:1, bank:15, vloerkleed:6, lichtsnoer:6, plant:10, toiletunit:1, aggregaat:1, bar:2}}
 ];
 
 /* Voorbeelddata voor als de gedeelde database niet beschikbaar is (bijv. buiten Claude geopend). */
-const DEMO = {"leveranciers":{"L1":{"naam":"Hekwerk Holland","email":"planning@hekwerkholland.example","telefoon":"020 123 4501","transport":350,"levering":true,"opbouw":"Ja, inbegrepen","gebruikt":true,"beoordeling":4.5,"notitie":"Altijd op tijd en de chauffeur hielp mee met plaatsen. Last-minute bestellingen zijn wel duurder.","laatstGebruikt":"2026-09-20"},"L2":{"naam":"Dranghek Direct","email":"verhuur@dranghekdirect.example","telefoon":"030 765 4321","transport":250,"levering":true,"opbouw":"Nee","gebruikt":true,"beoordeling":3.5,"notitie":"Goedkoop, maar bij Koningsdag waren twee hekken beschadigd bij levering.","laatstGebruikt":"2026-04-27"},"L3":{"naam":"Sanitair Events","email":"info@sanitairevents.example","telefoon":"010 555 1200","transport":300,"levering":true,"opbouw":"Ja, inclusief schoonmaakservice","gebruikt":true,"beoordeling":4.3,"notitie":"Schoonmaakservice tijdens het evenement was top. Plaats op tijd reserveren in de zomer.","laatstGebruikt":"2026-08-30"},"L4":{"naam":"Toiletverhuur Noord","email":"orders@toiletnoord.example","telefoon":"050 444 8800","transport":200,"levering":true,"opbouw":"Nee","gebruikt":true,"beoordeling":3,"notitie":"Goedkoop, maar te laat geleverd bij het festival in Zwolle. Alleen gebruiken met ruime marge.","laatstGebruikt":"2025-05-10"},"L5":{"naam":"PodiumPro Verhuur","email":"sales@podiumpro.example","telefoon":"040 222 9090","transport":600,"levering":true,"opbouw":"Ja, eigen opbouwploeg + keuringsrapport","gebruikt":true,"beoordeling":4.8,"notitie":"Zeer professioneel. Keuringsrapport werd vooraf gemaild, opbouw ging vlekkeloos.","laatstGebruikt":"2026-10-12"},"L6":{"naam":"EventRent Totaal","email":"offerte@eventrent.example","telefoon":"020 987 6543","transport":450,"levering":true,"opbouw":"Tegen meerprijs","gebruikt":true,"beoordeling":4,"notitie":"Alles bij één partij, makkelijk schakelen. Iets duurder per stuk.","laatstGebruikt":"2026-11-08"},"L7":{"naam":"Hekkenland Utrecht","email":"info@hekkenland.example","telefoon":"030 300 3030","transport":300,"levering":true,"opbouw":"Ja, tegen meerprijs","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Offerte opgevraagd in november 2026.","laatstGebruikt":null},"L8":{"naam":"Fris Sanitair","email":"verhuur@frissanitair.example","telefoon":"070 360 3600","transport":275,"levering":true,"opbouw":"Ja","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Aangeraden door een collega-bureau.","laatstGebruikt":null},"L9":{"naam":"StageCraft BV","email":"hallo@stagecraft.example","telefoon":"024 240 2400","transport":550,"levering":true,"opbouw":"Ja, inclusief keuring","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Nieuw bedrijf, scherpe prijzen.","laatstGebruikt":null},"L10":{"naam":"Ophaal Verhuur Amsterdam","email":"balie@ophaalverhuur.example","telefoon":"020 600 6000","transport":0,"levering":false,"opbouw":"Nee, zelf ophalen in Amsterdam-Noord","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Alleen zelf ophalen, wel direct beschikbaar.","laatstGebruikt":null}},"producten":{"P01":{"lev":"L1","art":"hek","naam":"Bouwhek 3,5 m verzinkt","prijs":4.5,"verz":85,"levertijd":3,"voorraad":1000,"afmetingen":"350 × 200 cm, 18 kg","beschrijving":"Inclusief betonvoet en koppelklem.","datum":"2026-09-12","kleur":"#b9c0c8"},"P02":{"lev":"L2","art":"hek","naam":"Bouwhek standaard","prijs":3.8,"verz":80,"levertijd":7,"voorraad":600,"afmetingen":"350 × 200 cm, 17 kg","beschrijving":"Klemmen apart te huren.","datum":"2026-05-20","kleur":"#a9b1ba"},"P03":{"lev":"L6","art":"hek","naam":"Bouwhek met doek-optie","prijs":5.1,"verz":90,"levertijd":2,"voorraad":300,"afmetingen":"350 × 200 cm","beschrijving":"Optioneel met bedrukt hekwerkdoek.","datum":"2026-11-03","kleur":"#c9ced4"},"P04":{"lev":"L7","art":"hek","naam":"Bouwhek zwaar","prijs":4.2,"verz":85,"levertijd":4,"voorraad":800,"afmetingen":"350 × 200 cm, 20 kg","beschrijving":"Extra zware buis, geschikt voor wind.","datum":"2026-11-20","kleur":"#9da6b0"},"P05":{"lev":"L10","art":"hek","naam":"Bouwhek (ophalen)","prijs":3.4,"verz":80,"levertijd":1,"voorraad":250,"afmetingen":"350 × 200 cm","beschrijving":"Zelf ophalen, direct beschikbaar.","datum":"2026-10-15","kleur":"#b0b7bf"},"P06":{"lev":"L1","art":"dranghek","naam":"Dranghek gegalvaniseerd","prijs":3.95,"verz":70,"levertijd":3,"voorraad":500,"afmetingen":"250 × 110 cm","beschrijving":"Koppelbaar, platte voeten.","datum":"2026-09-12","kleur":"#c3c8ce"},"P07":{"lev":"L2","art":"dranghek","naam":"Dranghek","prijs":3.2,"verz":65,"levertijd":7,"voorraad":800,"afmetingen":"250 × 110 cm","beschrijving":"","datum":"2026-05-20","kleur":"#b5bbc2"},"P08":{"lev":"L6","art":"dranghek","naam":"Dranghek geel","prijs":4.4,"verz":75,"levertijd":2,"voorraad":200,"afmetingen":"250 × 110 cm","beschrijving":"Gele uitvoering, goed zichtbaar.","datum":"2026-11-03","kleur":"#e3b43a"},"P09":{"lev":"L7","art":"dranghek","naam":"Dranghek","prijs":3.6,"verz":68,"levertijd":4,"voorraad":400,"afmetingen":"250 × 110 cm","beschrijving":"","datum":"2026-11-20","kleur":"#c3c8ce"},"P10":{"lev":"L1","art":"poort","naam":"Toegangspoort dubbel","prijs":45,"verz":650,"levertijd":5,"voorraad":10,"afmetingen":"400 × 200 cm","beschrijving":"Afsluitbaar met hangslot.","datum":"2026-09-12","kleur":"#b9c0c8"},"P11":{"lev":"L2","art":"poort","naam":"Poort","prijs":39,"verz":600,"levertijd":7,"voorraad":6,"afmetingen":"400 × 200 cm","beschrijving":"","datum":"2025-06-02","kleur":"#a9b1ba"},"P12":{"lev":"L6","art":"poort","naam":"Poort met banner","prijs":55,"verz":700,"levertijd":2,"voorraad":4,"afmetingen":"400 × 220 cm","beschrijving":"Inclusief 'Ingang'-banner.","datum":"2026-11-03","kleur":"#c9ced4"},"P13":{"lev":"L7","art":"poort","naam":"Rijpoort","prijs":42,"verz":640,"levertijd":4,"voorraad":8,"afmetingen":"400 × 200 cm","beschrijving":"","datum":"2026-11-20","kleur":"#9da6b0"},"P14":{"lev":"L3","art":"dixie","naam":"Dixie blauw","prijs":65,"verz":1000,"levertijd":5,"voorraad":120,"afmetingen":"110 × 110 × 230 cm","beschrijving":"Met handenwasser.","datum":"2026-08-14","kleur":"#2f6db5"},"P15":{"lev":"L4","art":"dixie","naam":"Dixie groen","prijs":55,"verz":950,"levertijd":10,"voorraad":80,"afmetingen":"110 × 110 × 225 cm","beschrijving":"","datum":"2025-04-22","kleur":"#3d8a4f"},"P16":{"lev":"L6","art":"dixie","naam":"Dixie grijs","prijs":79,"verz":1100,"levertijd":2,"voorraad":40,"afmetingen":"115 × 115 × 230 cm","beschrijving":"Inclusief toiletpapier en zeep.","datum":"2026-11-03","kleur":"#6f7782"},"P17":{"lev":"L8","art":"dixie","naam":"Dixie fris","prijs":62,"verz":1000,"levertijd":4,"voorraad":150,"afmetingen":"110 × 110 × 230 cm","beschrijving":"Met spiegel en handenwasser.","datum":"2026-11-18","kleur":"#2a9a9a"},"P18":{"lev":"L3","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":110,"verz":1800,"levertijd":5,"voorraad":20,"afmetingen":"160 × 160 × 230 cm","beschrijving":"Rolstoeltoegankelijk.","datum":"2026-08-14","kleur":"#2f6db5"},"P19":{"lev":"L4","art":"dixie_mv","naam":"Mindervaliden-toilet","prijs":95,"verz":1700,"levertijd":10,"voorraad":10,"afmetingen":"155 × 155 × 225 cm","beschrijving":"","datum":"2025-04-22","kleur":"#3d8a4f"},"P20":{"lev":"L6","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":120,"verz":1900,"levertijd":2,"voorraad":6,"afmetingen":"160 × 160 × 230 cm","beschrijving":"","datum":"2026-11-03","kleur":"#6f7782"},"P21":{"lev":"L8","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":105,"verz":1800,"levertijd":4,"voorraad":15,"afmetingen":"160 × 160 × 230 cm","beschrijving":"","datum":"2026-11-18","kleur":"#2a9a9a"},"P22":{"lev":"L3","art":"toiletunit","naam":"Toiletwagen 2+2","prijs":395,"verz":14000,"levertijd":10,"voorraad":8,"afmetingen":"600 × 240 cm","beschrijving":"2 dames, 2 heren + urinoir. Stroom nodig.","datum":"2026-08-14","kleur":"#2f6db5"},"P23":{"lev":"L8","art":"toiletunit","naam":"Luxe toiletwagen","prijs":360,"verz":13500,"levertijd":7,"voorraad":5,"afmetingen":"550 × 240 cm","beschrijving":"Met verlichting en muziek.","datum":"2026-11-18","kleur":"#2a9a9a"},"P24":{"lev":"L5","art":"podium64","naam":"Podium 6×4 m","prijs":1150,"verz":16000,"levertijd":6,"voorraad":4,"afmetingen":"600 × 400 cm, hoogte 100 cm","beschrijving":"Inclusief rok en opbouw.","datum":"2026-10-01","kleur":"#2c3038"},"P25":{"lev":"L6","art":"podium64","naam":"Podium 6×4 m","prijs":1450,"verz":18000,"levertijd":4,"voorraad":2,"afmetingen":"600 × 400 cm, hoogte 80–120 cm","beschrijving":"In hoogte verstelbaar.","datum":"2026-11-03","kleur":"#33363e"},"P26":{"lev":"L9","art":"podium64","naam":"Podium 6×4 m","prijs":1050,"verz":15500,"levertijd":8,"voorraad":3,"afmetingen":"600 × 400 cm, hoogte 100 cm","beschrijving":"","datum":"2026-11-25","kleur":"#262a31"},"P27":{"lev":"L5","art":"podium86","naam":"Podium 8×6 m met overkapping","prijs":2100,"verz":28000,"levertijd":6,"voorraad":3,"afmetingen":"800 × 600 cm, hoogte 120 cm","beschrijving":"Inclusief dak en truss.","datum":"2026-10-01","kleur":"#2c3038"},"P28":{"lev":"L9","art":"podium86","naam":"Podium 8×6 m","prijs":1900,"verz":26000,"levertijd":8,"voorraad":2,"afmetingen":"800 × 600 cm","beschrijving":"Dak tegen meerprijs.","datum":"2026-11-25","kleur":"#262a31"},"P29":{"lev":"L5","art":"trap","naam":"Podiumtrap","prijs":75,"verz":850,"levertijd":6,"voorraad":10,"afmetingen":"5 treden, 100 cm hoog","beschrijving":"Met leuning.","datum":"2026-10-01","kleur":"#3a3f48"},"P30":{"lev":"L6","art":"trap","naam":"Trap verstelbaar","prijs":95,"verz":900,"levertijd":4,"voorraad":6,"afmetingen":"4–6 treden","beschrijving":"","datum":"2026-11-03","kleur":"#444a54"},"P31":{"lev":"L9","art":"trap","naam":"Podiumtrap","prijs":70,"verz":800,"levertijd":8,"voorraad":8,"afmetingen":"5 treden","beschrijving":"","datum":"2026-11-25","kleur":"#30353d"}}};
+const DEMO = {"leveranciers":{"L1":{"naam":"Hekwerk Holland","email":"planning@hekwerkholland.example","telefoon":"020 123 4501","transport":350,"levering":true,"opbouw":"Ja, inbegrepen","gebruikt":true,"beoordeling":4.5,"notitie":"Altijd op tijd en de chauffeur hielp mee met plaatsen. Last-minute bestellingen zijn wel duurder.","laatstGebruikt":"2026-09-20"},"L2":{"naam":"Dranghek Direct","email":"verhuur@dranghekdirect.example","telefoon":"030 765 4321","transport":250,"levering":true,"opbouw":"Nee","gebruikt":true,"beoordeling":3.5,"notitie":"Goedkoop, maar bij Koningsdag waren twee hekken beschadigd bij levering.","laatstGebruikt":"2026-04-27"},"L3":{"naam":"Sanitair Events","email":"info@sanitairevents.example","telefoon":"010 555 1200","transport":300,"levering":true,"opbouw":"Ja, inclusief schoonmaakservice","gebruikt":true,"beoordeling":4.3,"notitie":"Schoonmaakservice tijdens het evenement was top. Plaats op tijd reserveren in de zomer.","laatstGebruikt":"2026-08-30"},"L4":{"naam":"Toiletverhuur Noord","email":"orders@toiletnoord.example","telefoon":"050 444 8800","transport":200,"levering":true,"opbouw":"Nee","gebruikt":true,"beoordeling":3,"notitie":"Goedkoop, maar te laat geleverd bij het festival in Zwolle. Alleen gebruiken met ruime marge.","laatstGebruikt":"2025-05-10"},"L5":{"naam":"PodiumPro Verhuur","email":"sales@podiumpro.example","telefoon":"040 222 9090","transport":600,"levering":true,"opbouw":"Ja, eigen opbouwploeg + keuringsrapport","gebruikt":true,"beoordeling":4.8,"notitie":"Zeer professioneel. Keuringsrapport werd vooraf gemaild, opbouw ging vlekkeloos.","laatstGebruikt":"2026-10-12"},"L6":{"naam":"EventRent Totaal","email":"offerte@eventrent.example","telefoon":"020 987 6543","transport":450,"levering":true,"opbouw":"Tegen meerprijs","gebruikt":true,"beoordeling":4,"notitie":"Alles bij één partij, makkelijk schakelen. Iets duurder per stuk.","laatstGebruikt":"2026-11-08"},"L7":{"naam":"Hekkenland Utrecht","email":"info@hekkenland.example","telefoon":"030 300 3030","transport":300,"levering":true,"opbouw":"Ja, tegen meerprijs","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Offerte opgevraagd in november 2026.","laatstGebruikt":null},"L8":{"naam":"Fris Sanitair","email":"verhuur@frissanitair.example","telefoon":"070 360 3600","transport":275,"levering":true,"opbouw":"Ja","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Aangeraden door een collega-bureau.","laatstGebruikt":null},"L9":{"naam":"StageCraft BV","email":"hallo@stagecraft.example","telefoon":"024 240 2400","transport":550,"levering":true,"opbouw":"Ja, inclusief keuring","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Nieuw bedrijf, scherpe prijzen.","laatstGebruikt":null},"L10":{"naam":"Ophaal Verhuur Amsterdam","email":"balie@ophaalverhuur.example","telefoon":"020 600 6000","transport":0,"levering":false,"opbouw":"Nee, zelf ophalen in Amsterdam-Noord","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Alleen zelf ophalen, wel direct beschikbaar.","laatstGebruikt":null},"L11":{"naam":"Licht & Truss Verhuur","email":"planning@lichtentruss.example","telefoon":"020 711 7100","transport":275,"levering":true,"opbouw":"Ja, met technicus (meerprijs)","gebruikt":true,"beoordeling":4.4,"notitie":"Snelle levering, de technicus dacht goed mee over de stroomverdeling.","laatstGebruikt":"2026-10-25"},"L12":{"naam":"Meubelverhuur De Stal","email":"info@destalverhuur.example","telefoon":"023 512 1200","transport":225,"levering":true,"opbouw":"Ja, inclusief neerzetten","gebruikt":true,"beoordeling":4.6,"notitie":"Mooie, verzorgde spullen. Eén keer een beschadigde loungebank, die werd direct vervangen.","laatstGebruikt":"2026-11-14"},"L13":{"naam":"Tentenverhuur Holland","email":"verhuur@tentenholland.example","telefoon":"0252 41 4100","transport":350,"levering":true,"opbouw":"Ja, eigen opbouwploeg","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Offerte opgevraagd voor het bruiloftseizoen 2027.","laatstGebruikt":null},"L14":{"naam":"Groen & Sfeer","email":"hallo@groenensfeer.example","telefoon":"06 1234 5678","transport":150,"levering":true,"opbouw":"Ja, styling op locatie mogelijk","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Gevonden via Instagram.","laatstGebruikt":null}},"producten":{"P01":{"lev":"L1","art":"hek","naam":"Bouwhek 3,5 m verzinkt","prijs":4.5,"verz":85,"levertijd":3,"voorraad":1000,"afmetingen":"350 × 200 cm, 18 kg","beschrijving":"Inclusief betonvoet en koppelklem.","datum":"2026-09-12","kleur":"#b9c0c8"},"P02":{"lev":"L2","art":"hek","naam":"Bouwhek standaard","prijs":3.8,"verz":80,"levertijd":7,"voorraad":600,"afmetingen":"350 × 200 cm, 17 kg","beschrijving":"Klemmen apart te huren.","datum":"2026-05-20","kleur":"#a9b1ba"},"P03":{"lev":"L6","art":"hek","naam":"Bouwhek met doek-optie","prijs":5.1,"verz":90,"levertijd":2,"voorraad":300,"afmetingen":"350 × 200 cm","beschrijving":"Optioneel met bedrukt hekwerkdoek.","datum":"2026-11-03","kleur":"#c9ced4"},"P04":{"lev":"L7","art":"hek","naam":"Bouwhek zwaar","prijs":4.2,"verz":85,"levertijd":4,"voorraad":800,"afmetingen":"350 × 200 cm, 20 kg","beschrijving":"Extra zware buis, geschikt voor wind.","datum":"2026-11-20","kleur":"#9da6b0"},"P05":{"lev":"L10","art":"hek","naam":"Bouwhek (ophalen)","prijs":3.4,"verz":80,"levertijd":1,"voorraad":250,"afmetingen":"350 × 200 cm","beschrijving":"Zelf ophalen, direct beschikbaar.","datum":"2026-10-15","kleur":"#b0b7bf"},"P06":{"lev":"L1","art":"dranghek","naam":"Dranghek gegalvaniseerd","prijs":3.95,"verz":70,"levertijd":3,"voorraad":500,"afmetingen":"250 × 110 cm","beschrijving":"Koppelbaar, platte voeten.","datum":"2026-09-12","kleur":"#c3c8ce"},"P07":{"lev":"L2","art":"dranghek","naam":"Dranghek","prijs":3.2,"verz":65,"levertijd":7,"voorraad":800,"afmetingen":"250 × 110 cm","beschrijving":"","datum":"2026-05-20","kleur":"#b5bbc2"},"P08":{"lev":"L6","art":"dranghek","naam":"Dranghek geel","prijs":4.4,"verz":75,"levertijd":2,"voorraad":200,"afmetingen":"250 × 110 cm","beschrijving":"Gele uitvoering, goed zichtbaar.","datum":"2026-11-03","kleur":"#e3b43a"},"P09":{"lev":"L7","art":"dranghek","naam":"Dranghek","prijs":3.6,"verz":68,"levertijd":4,"voorraad":400,"afmetingen":"250 × 110 cm","beschrijving":"","datum":"2026-11-20","kleur":"#c3c8ce"},"P10":{"lev":"L1","art":"poort","naam":"Toegangspoort dubbel","prijs":45,"verz":650,"levertijd":5,"voorraad":10,"afmetingen":"400 × 200 cm","beschrijving":"Afsluitbaar met hangslot.","datum":"2026-09-12","kleur":"#b9c0c8"},"P11":{"lev":"L2","art":"poort","naam":"Poort","prijs":39,"verz":600,"levertijd":7,"voorraad":6,"afmetingen":"400 × 200 cm","beschrijving":"","datum":"2025-06-02","kleur":"#a9b1ba"},"P12":{"lev":"L6","art":"poort","naam":"Poort met banner","prijs":55,"verz":700,"levertijd":2,"voorraad":4,"afmetingen":"400 × 220 cm","beschrijving":"Inclusief 'Ingang'-banner.","datum":"2026-11-03","kleur":"#c9ced4"},"P13":{"lev":"L7","art":"poort","naam":"Rijpoort","prijs":42,"verz":640,"levertijd":4,"voorraad":8,"afmetingen":"400 × 200 cm","beschrijving":"","datum":"2026-11-20","kleur":"#9da6b0"},"P14":{"lev":"L3","art":"dixie","naam":"Dixie blauw","prijs":65,"verz":1000,"levertijd":5,"voorraad":120,"afmetingen":"110 × 110 × 230 cm","beschrijving":"Met handenwasser.","datum":"2026-08-14","kleur":"#2f6db5"},"P15":{"lev":"L4","art":"dixie","naam":"Dixie groen","prijs":55,"verz":950,"levertijd":10,"voorraad":80,"afmetingen":"110 × 110 × 225 cm","beschrijving":"","datum":"2025-04-22","kleur":"#3d8a4f"},"P16":{"lev":"L6","art":"dixie","naam":"Dixie grijs","prijs":79,"verz":1100,"levertijd":2,"voorraad":40,"afmetingen":"115 × 115 × 230 cm","beschrijving":"Inclusief toiletpapier en zeep.","datum":"2026-11-03","kleur":"#6f7782"},"P17":{"lev":"L8","art":"dixie","naam":"Dixie fris","prijs":62,"verz":1000,"levertijd":4,"voorraad":150,"afmetingen":"110 × 110 × 230 cm","beschrijving":"Met spiegel en handenwasser.","datum":"2026-11-18","kleur":"#2a9a9a"},"P18":{"lev":"L3","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":110,"verz":1800,"levertijd":5,"voorraad":20,"afmetingen":"160 × 160 × 230 cm","beschrijving":"Rolstoeltoegankelijk.","datum":"2026-08-14","kleur":"#2f6db5"},"P19":{"lev":"L4","art":"dixie_mv","naam":"Mindervaliden-toilet","prijs":95,"verz":1700,"levertijd":10,"voorraad":10,"afmetingen":"155 × 155 × 225 cm","beschrijving":"","datum":"2025-04-22","kleur":"#3d8a4f"},"P20":{"lev":"L6","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":120,"verz":1900,"levertijd":2,"voorraad":6,"afmetingen":"160 × 160 × 230 cm","beschrijving":"","datum":"2026-11-03","kleur":"#6f7782"},"P21":{"lev":"L8","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":105,"verz":1800,"levertijd":4,"voorraad":15,"afmetingen":"160 × 160 × 230 cm","beschrijving":"","datum":"2026-11-18","kleur":"#2a9a9a"},"P22":{"lev":"L3","art":"toiletunit","naam":"Toiletwagen 2+2","prijs":395,"verz":14000,"levertijd":10,"voorraad":8,"afmetingen":"600 × 240 cm","beschrijving":"2 dames, 2 heren + urinoir. Stroom nodig.","datum":"2026-08-14","kleur":"#2f6db5"},"P23":{"lev":"L8","art":"toiletunit","naam":"Luxe toiletwagen","prijs":360,"verz":13500,"levertijd":7,"voorraad":5,"afmetingen":"550 × 240 cm","beschrijving":"Met verlichting en muziek.","datum":"2026-11-18","kleur":"#2a9a9a"},"P24":{"lev":"L5","art":"podium64","naam":"Podium 6×4 m","prijs":1150,"verz":16000,"levertijd":6,"voorraad":4,"afmetingen":"600 × 400 cm, hoogte 100 cm","beschrijving":"Inclusief rok en opbouw.","datum":"2026-10-01","kleur":"#2c3038"},"P25":{"lev":"L6","art":"podium64","naam":"Podium 6×4 m","prijs":1450,"verz":18000,"levertijd":4,"voorraad":2,"afmetingen":"600 × 400 cm, hoogte 80–120 cm","beschrijving":"In hoogte verstelbaar.","datum":"2026-11-03","kleur":"#33363e"},"P26":{"lev":"L9","art":"podium64","naam":"Podium 6×4 m","prijs":1050,"verz":15500,"levertijd":8,"voorraad":3,"afmetingen":"600 × 400 cm, hoogte 100 cm","beschrijving":"","datum":"2026-11-25","kleur":"#262a31"},"P27":{"lev":"L5","art":"podium86","naam":"Podium 8×6 m met overkapping","prijs":2100,"verz":28000,"levertijd":6,"voorraad":3,"afmetingen":"800 × 600 cm, hoogte 120 cm","beschrijving":"Inclusief dak en truss.","datum":"2026-10-01","kleur":"#2c3038"},"P28":{"lev":"L9","art":"podium86","naam":"Podium 8×6 m","prijs":1900,"verz":26000,"levertijd":8,"voorraad":2,"afmetingen":"800 × 600 cm","beschrijving":"Dak tegen meerprijs.","datum":"2026-11-25","kleur":"#262a31"},"P29":{"lev":"L5","art":"trap","naam":"Podiumtrap","prijs":75,"verz":850,"levertijd":6,"voorraad":10,"afmetingen":"5 treden, 100 cm hoog","beschrijving":"Met leuning.","datum":"2026-10-01","kleur":"#3a3f48"},"P30":{"lev":"L6","art":"trap","naam":"Trap verstelbaar","prijs":95,"verz":900,"levertijd":4,"voorraad":6,"afmetingen":"4–6 treden","beschrijving":"","datum":"2026-11-03","kleur":"#444a54"},"P31":{"lev":"L9","art":"trap","naam":"Podiumtrap","prijs":70,"verz":800,"levertijd":8,"voorraad":8,"afmetingen":"5 treden","beschrijving":"","datum":"2026-11-25","kleur":"#30353d"},"P32":{"lev":"L1","art":"hekdoek","naam":"Hekwerkdoek met eigen print","prijs":6.5,"verz":45,"levertijd":10,"voorraad":400,"afmetingen":"340 × 175 cm","beschrijving":"Bedrukken duurt ongeveer 8 werkdagen.","datum":"2026-09-12","kleur":"#1f2430"},"P33":{"lev":"L6","art":"hekdoek","naam":"Hekwerkdoek zwart","prijs":4.0,"verz":30,"levertijd":2,"voorraad":300,"afmetingen":"340 × 175 cm","beschrijving":"Effen zwart, zonder print.","datum":"2026-11-03","kleur":"#2c3038"},"P34":{"lev":"L3","art":"handenwas","naam":"Handenwasunit","prijs":85,"verz":1200,"levertijd":5,"voorraad":30,"afmetingen":"60 × 60 × 140 cm","beschrijving":"2 kranen, inclusief zeep en papier.","datum":"2026-08-14","kleur":"#2f6db5"},"P35":{"lev":"L8","art":"handenwas","naam":"Handenwasunit","prijs":79,"verz":1150,"levertijd":4,"voorraad":25,"afmetingen":"60 × 60 × 140 cm","beschrijving":"","datum":"2026-11-18","kleur":"#2a9a9a"},"P36":{"lev":"L5","art":"truss","naam":"Vierkant truss 3 m (F34)","prijs":25,"verz":600,"levertijd":6,"voorraad":80,"afmetingen":"300 × 29 × 29 cm","beschrijving":"Inclusief koppelstukken.","datum":"2026-10-01","kleur":"#aeb4bb"},"P37":{"lev":"L11","art":"truss","naam":"Truss 3 m","prijs":22,"verz":580,"levertijd":3,"voorraad":120,"afmetingen":"300 × 29 × 29 cm","beschrijving":"","datum":"2026-11-10","kleur":"#b9c0c8"},"P38":{"lev":"L9","art":"truss","naam":"Truss 3 m","prijs":20,"verz":550,"levertijd":8,"voorraad":60,"afmetingen":"300 × 29 × 29 cm","beschrijving":"","datum":"2026-11-25","kleur":"#a3a9b0"},"P39":{"lev":"L11","art":"spot","naam":"LED-spot RGBW op statief","prijs":18,"verz":450,"levertijd":3,"voorraad":150,"afmetingen":"statief tot 3 m","beschrijving":"DMX-aansturing mogelijk.","datum":"2026-11-10","kleur":"#2b2d31"},"P40":{"lev":"L6","art":"spot","naam":"LED-spot op statief","prijs":22,"verz":480,"levertijd":2,"voorraad":60,"afmetingen":"statief tot 2,5 m","beschrijving":"","datum":"2026-11-03","kleur":"#33363e"},"P41":{"lev":"L11","art":"lichtsnoer","naam":"Prikkabel 50 m warm wit","prijs":45,"verz":350,"levertijd":3,"voorraad":40,"afmetingen":"50 m, 50 lampjes","beschrijving":"Buitengeschikt (IP65).","datum":"2026-11-10","kleur":"#ffd166"},"P42":{"lev":"L12","art":"lichtsnoer","naam":"Prikkabel 25 m","prijs":30,"verz":220,"levertijd":4,"voorraad":30,"afmetingen":"25 m, 25 lampjes","beschrijving":"","datum":"2026-10-20","kleur":"#ffe08a"},"P43":{"lev":"L11","art":"aggregaat","naam":"Aggregaat 20 kVA stil","prijs":195,"verz":9000,"levertijd":3,"voorraad":6,"afmetingen":"180 × 90 × 120 cm","beschrijving":"Inclusief verdeelkast, exclusief diesel.","datum":"2026-11-10","kleur":"#3d8a4f"},"P44":{"lev":"L6","art":"aggregaat","naam":"Aggregaat 20 kVA","prijs":220,"verz":9500,"levertijd":2,"voorraad":4,"afmetingen":"180 × 90 × 120 cm","beschrijving":"","datum":"2026-11-03","kleur":"#e0a31a"},"P45":{"lev":"L12","art":"statafel","naam":"Statafel met stretchhoes","prijs":9.5,"verz":120,"levertijd":4,"voorraad":300,"afmetingen":"Ø 80 cm, hoogte 110 cm","beschrijving":"Hoes in zwart of wit.","datum":"2026-10-20","kleur":"#1f2430"},"P46":{"lev":"L6","art":"statafel","naam":"Statafel wit","prijs":11,"verz":130,"levertijd":2,"voorraad":150,"afmetingen":"Ø 80 cm, hoogte 110 cm","beschrijving":"","datum":"2026-11-03","kleur":"#f1efea"},"P47":{"lev":"L13","art":"statafel","naam":"Statafel met hoes","prijs":8.75,"verz":110,"levertijd":5,"voorraad":200,"afmetingen":"Ø 80 cm","beschrijving":"","datum":"2026-11-22","kleur":"#1f2430"},"P48":{"lev":"L12","art":"bank","naam":"Biergarnituur (tafel + 2 banken)","prijs":14,"verz":180,"levertijd":4,"voorraad":200,"afmetingen":"220 × 70 cm","beschrijving":"Zitplaats voor 8 personen.","datum":"2026-10-20","kleur":"#b07a45"},"P49":{"lev":"L13","art":"bank","naam":"Biergarnituur","prijs":12.5,"verz":170,"levertijd":5,"voorraad":300,"afmetingen":"220 × 50 cm","beschrijving":"","datum":"2026-11-22","kleur":"#a06c3c"},"P50":{"lev":"L12","art":"lounge","naam":"Loungeset steigerhout","prijs":85,"verz":1500,"levertijd":4,"voorraad":20,"afmetingen":"bank + 2 stoelen + tafel","beschrijving":"Inclusief kussens.","datum":"2026-10-20","kleur":"#c9b79c"},"P51":{"lev":"L14","art":"lounge","naam":"Loungeset rotan","prijs":95,"verz":1700,"levertijd":6,"voorraad":12,"afmetingen":"bank + 2 stoelen + tafel","beschrijving":"","datum":"2026-11-28","kleur":"#b89b72"},"P52":{"lev":"L12","art":"bar","naam":"Bar-element steigerhout","prijs":65,"verz":900,"levertijd":4,"voorraad":15,"afmetingen":"200 × 60 × 110 cm","beschrijving":"Koppelbaar.","datum":"2026-10-20","kleur":"#8a6a48"},"P53":{"lev":"L6","art":"bar","naam":"Bar-element LED","prijs":85,"verz":1300,"levertijd":2,"voorraad":10,"afmetingen":"200 × 60 × 110 cm","beschrijving":"Verlichte voorkant.","datum":"2026-11-03","kleur":"#2c3038"},"P54":{"lev":"L12","art":"vloerkleed","naam":"Vloerkleed vintage","prijs":45,"verz":600,"levertijd":4,"voorraad":25,"afmetingen":"300 × 400 cm","beschrijving":"","datum":"2026-10-20","kleur":"#a4553a"},"P55":{"lev":"L14","art":"vloerkleed","naam":"Jute vloerkleed","prijs":35,"verz":450,"levertijd":6,"voorraad":40,"afmetingen":"300 × 400 cm","beschrijving":"","datum":"2026-11-28","kleur":"#c8a97a"},"P56":{"lev":"L14","art":"plant","naam":"Olijfboom in pot (2 m)","prijs":35,"verz":400,"levertijd":6,"voorraad":60,"afmetingen":"hoogte 200 cm","beschrijving":"Inclusief sierpot.","datum":"2026-11-28","kleur":"#6f8a4a"},"P57":{"lev":"L12","art":"plant","naam":"Kentia palm","prijs":25,"verz":300,"levertijd":4,"voorraad":30,"afmetingen":"hoogte 180 cm","beschrijving":"","datum":"2026-10-20","kleur":"#4f7a3a"},"P58":{"lev":"L13","art":"partytent","naam":"Partytent 3 × 6 m","prijs":120,"verz":1800,"levertijd":5,"voorraad":25,"afmetingen":"300 × 600 cm","beschrijving":"Inclusief zijwanden en verzwaring.","datum":"2026-11-22","kleur":"#f4f2ee"},"P59":{"lev":"L6","art":"partytent","naam":"Partytent 3 × 6 m","prijs":145,"verz":2000,"levertijd":2,"voorraad":10,"afmetingen":"300 × 600 cm","beschrijving":"","datum":"2026-11-03","kleur":"#f4f2ee"},"P60":{"lev":"L10","art":"partytent","naam":"Partytent (ophalen)","prijs":85,"verz":1600,"levertijd":1,"voorraad":15,"afmetingen":"300 × 600 cm","beschrijving":"Zelf ophalen.","datum":"2026-10-15","kleur":"#eceae5"},"P61":{"lev":"L13","art":"stretchtent","naam":"Stretchtent 10 × 15 m","prijs":750,"verz":12000,"levertijd":8,"voorraad":4,"afmetingen":"1000 × 1500 cm","beschrijving":"Inclusief opbouw.","datum":"2026-11-22","kleur":"#d9cbb3"},"P62":{"lev":"L6","art":"stretchtent","naam":"Stretchtent 10 × 15 m","prijs":890,"verz":13000,"levertijd":4,"voorraad":2,"afmetingen":"1000 × 1500 cm","beschrijving":"","datum":"2026-11-03","kleur":"#cfc2ad"},"P63":{"lev":"L13","art":"parasol","naam":"Parasol 3 m","prijs":40,"verz":500,"levertijd":5,"voorraad":30,"afmetingen":"Ø 300 cm","beschrijving":"Inclusief voet.","datum":"2026-11-22","kleur":"#f3615a"},"P64":{"lev":"L12","art":"parasol","naam":"Parasol 3,5 m naturel","prijs":45,"verz":550,"levertijd":4,"voorraad":20,"afmetingen":"Ø 350 cm","beschrijving":"","datum":"2026-10-20","kleur":"#e9dcc3"}}};
 
 /* ============================================================
    STATUS
@@ -277,6 +339,21 @@ const DRAW = {
   dixie_mv(c){ return `${schaduw(76)}<rect x="34" y="183" width="132" height="7" rx="2" fill="#4b4f55"/><rect x="36" y="56" width="128" height="130" rx="5" fill="${c}"/><rect x="36" y="56" width="12" height="130" fill="#fff" opacity=".2"/><rect x="146" y="56" width="18" height="130" fill="#000" opacity=".14"/><rect x="54" y="72" width="80" height="108" rx="3" fill="#000" opacity=".1"/><circle cx="94" cy="122" r="22" fill="#fff" opacity=".95"/><g fill="none" stroke="${shade(c,-10)}" stroke-width="3.2" stroke-linecap="round"><path d="M91 112 v12 h11 l5 11"/><path d="M86 120 a10 10 0 1 0 12 14"/></g><circle cx="91" cy="105" r="3.4" fill="${shade(c,-10)}"/><rect x="122" y="128" width="4" height="16" rx="2" fill="#eceae5"/><path d="M28 61 Q100 30 172 61 Z" fill="#f4f2ee"/><path d="M28 61 Q100 30 172 61" fill="none" stroke="#d6d1c9" stroke-width="2"/>`; },
   toiletunit(c){ return `${schaduw(96)}<path d="M4 170 L26 158" stroke="#555" stroke-width="5" stroke-linecap="round"/><rect x="22" y="56" width="172" height="108" rx="7" fill="#f6f5f2" stroke="#d3cec6" stroke-width="2"/><rect x="22" y="56" width="172" height="12" rx="6" fill="#e4dfd8"/><rect x="22" y="140" width="172" height="9" fill="${c}"/><rect x="38" y="78" width="36" height="62" rx="3" fill="${c}" opacity=".9"/><rect x="142" y="78" width="36" height="62" rx="3" fill="${c}" opacity=".9"/><rect x="84" y="80" width="48" height="16" rx="3" fill="#cfe2ee"/><rect x="84" y="80" width="48" height="5" fill="#fff" opacity=".6"/><circle cx="56" cy="92" r="5" fill="#fff"/><circle cx="160" cy="92" r="5" fill="#fff"/><rect x="38" y="164" width="36" height="7" fill="#8d9096"/><rect x="142" y="164" width="36" height="7" fill="#8d9096"/><circle cx="96" cy="168" r="13" fill="#2b2d31"/><circle cx="96" cy="168" r="5" fill="#a0a4aa"/><circle cx="126" cy="168" r="13" fill="#2b2d31"/><circle cx="126" cy="168" r="5" fill="#a0a4aa"/>`; },
   podium64(c){ return podium(c,false); },
+  hekdoek(c){ return `${DRAW.hek("#b9c0c8")}<rect x="30" y="46" width="140" height="100" fill="${c}"/><rect x="30" y="46" width="140" height="5" fill="#fff" opacity=".18"/><rect x="30" y="128" width="140" height="8" fill="#f3615a"/><text x="100" y="102" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="19" fill="#fff" letter-spacing="1">EVENT</text>`; },
+  handenwas(c){ return `${schaduw(50)}<g stroke="#6b7079" stroke-width="5" stroke-linecap="round"><line x1="68" y1="160" x2="62" y2="188"/><line x1="132" y1="160" x2="138" y2="188"/></g><rect x="60" y="74" width="80" height="90" rx="5" fill="${c}"/><rect x="60" y="74" width="9" height="90" fill="#fff" opacity=".2"/><rect x="126" y="74" width="14" height="90" fill="#000" opacity=".13"/><rect x="52" y="64" width="96" height="16" rx="5" fill="#eceae5"/><path d="M60 66 Q100 82 140 66" fill="#cfd8de"/><g fill="#a0a6ad"><rect x="78" y="44" width="5" height="22"/><rect x="78" y="44" width="14" height="5" rx="2"/><rect x="116" y="44" width="5" height="22"/><rect x="116" y="44" width="14" height="5" rx="2"/></g><rect x="86" y="100" width="28" height="18" rx="3" fill="#fff" opacity=".85"/>`; },
+  truss(c){ const v=(x)=>`<rect x="${x}" y="40" width="20" height="146" fill="none" stroke="${c}" stroke-width="3"/>${Array.from({length:9},(_,i)=>`<line x1="${x}" y1="${40+i*16}" x2="${x+20}" y2="${56+i*16}" stroke="${c}" stroke-width="2"/>`).join("")}`; return `${schaduw(90)}${v(22)}${v(158)}<rect x="22" y="30" width="156" height="20" fill="none" stroke="${shade(c,-15)}" stroke-width="3"/>${Array.from({length:10},(_,i)=>`<line x1="${22+i*15.6}" y1="${i%2?30:50}" x2="${37.6+i*15.6}" y2="${i%2?50:30}" stroke="${shade(c,-15)}" stroke-width="2"/>`).join("")}<rect x="14" y="184" width="36" height="5" fill="#6b7079"/><rect x="150" y="184" width="36" height="5" fill="#6b7079"/>`; },
+  spot(c){ return `${schaduw(46)}<path d="M100 120 L66 188 M100 120 L134 188 M100 120 L100 188" stroke="#55595f" stroke-width="4" stroke-linecap="round"/><rect x="97" y="74" width="6" height="50" fill="#55595f"/><path d="M78 62 L100 70 L122 62" fill="none" stroke="#55595f" stroke-width="4"/><g transform="rotate(-18 100 56)"><rect x="76" y="40" width="48" height="34" rx="8" fill="${c}"/><rect x="76" y="40" width="48" height="8" rx="4" fill="#fff" opacity=".15"/><circle cx="100" cy="57" r="11" fill="#ffd166"/><circle cx="100" cy="57" r="6" fill="#fff6d6"/></g>`; },
+  lichtsnoer(c){ const pts=[.08,.2,.32,.44,.56,.68,.8,.92].map(t=>[(1-t)*(1-t)*24+2*(1-t)*t*100+t*t*176,(1-t)*(1-t)*48+2*(1-t)*t*130+t*t*48]); return `<ellipse cx="100" cy="189" rx="86" ry="5" fill="#000" opacity=".1"/><rect x="20" y="36" width="7" height="152" rx="2" fill="#8a6a48"/><rect x="173" y="36" width="7" height="152" rx="2" fill="#7a5c3c"/><path d="M24 48 Q100 130 176 48" fill="none" stroke="#333" stroke-width="2"/>${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${(p[1]+7).toFixed(1)}" r="12" fill="${c}" opacity=".22"/><circle cx="${p[0].toFixed(1)}" cy="${(p[1]+7).toFixed(1)}" r="5.5" fill="${c}"/>`).join("")}`; },
+  aggregaat(c){ let g=""; for(let x=46;x<110;x+=8) g+=`<line x1="${x}" y1="104" x2="${x}" y2="150"/>`; return `${schaduw(80)}<rect x="28" y="88" width="144" height="80" rx="6" fill="${c}"/><rect x="28" y="88" width="144" height="8" rx="4" fill="#fff" opacity=".18"/><rect x="150" y="88" width="22" height="80" fill="#000" opacity=".14"/><g stroke="#000" opacity=".3" stroke-width="3">${g}</g><rect x="120" y="104" width="24" height="30" rx="3" fill="#2b2d31"/><circle cx="127" cy="113" r="3" fill="#36c26b"/><circle cx="137" cy="113" r="3" fill="#f3615a"/><rect x="150" y="70" width="8" height="20" fill="#55595f"/><circle cx="52" cy="174" r="12" fill="#2b2d31"/><circle cx="52" cy="174" r="5" fill="#a0a4aa"/><circle cx="148" cy="174" r="12" fill="#2b2d31"/><circle cx="148" cy="174" r="5" fill="#a0a4aa"/>`; },
+  statafel(c){ return `${schaduw(40)}<path d="M58 80 Q98 116 95 136 Q92 162 66 186 H134 Q108 162 105 136 Q102 116 142 80 Z" fill="${c}"/><path d="M58 80 Q80 100 92 120" fill="none" stroke="#fff" stroke-width="2.5" opacity=".2"/><ellipse cx="100" cy="80" rx="42" ry="9" fill="${shade(c,18)}"/><ellipse cx="100" cy="80" rx="42" ry="9" fill="none" stroke="#000" opacity=".12"/>`; },
+  bank(c){ const d=shade(c,-18); return `${schaduw(92)}<rect x="22" y="92" width="156" height="11" rx="2" fill="${c}"/><rect x="22" y="92" width="156" height="3" fill="#fff" opacity=".25"/><g stroke="#55595f" stroke-width="3.5"><line x1="44" y1="103" x2="34" y2="150"/><line x1="44" y1="103" x2="56" y2="150"/><line x1="156" y1="103" x2="146" y2="150"/><line x1="156" y1="103" x2="168" y2="150"/><line x1="40" y1="156" x2="32" y2="186"/><line x1="40" y1="156" x2="50" y2="186"/><line x1="160" y1="156" x2="150" y2="186"/><line x1="160" y1="156" x2="170" y2="186"/></g><rect x="14" y="148" width="172" height="10" rx="2" fill="${d}"/><rect x="14" y="148" width="172" height="3" fill="#fff" opacity=".2"/>`; },
+  lounge(c){ const d=shade(c,-12); return `${schaduw(90)}<rect x="30" y="74" width="140" height="56" rx="16" fill="${d}"/><rect x="22" y="116" width="156" height="48" rx="12" fill="${c}"/><rect x="14" y="100" width="28" height="66" rx="12" fill="${d}"/><rect x="158" y="100" width="28" height="66" rx="12" fill="${d}"/><line x1="100" y1="120" x2="100" y2="160" stroke="#000" opacity=".12" stroke-width="2"/><rect x="48" y="88" width="34" height="28" rx="9" fill="#f3615a" opacity=".85"/><rect x="118" y="90" width="32" height="26" rx="9" fill="#f4f2ee"/><g fill="#6b4f33"><rect x="30" y="164" width="7" height="22"/><rect x="163" y="164" width="7" height="22"/></g>`; },
+  bar(c){ return `${schaduw(86)}<rect x="26" y="82" width="148" height="104" fill="${c}"/><rect x="26" y="82" width="12" height="104" fill="#fff" opacity=".12"/><g stroke="#000" opacity=".15" stroke-width="1.5"><line x1="26" y1="116" x2="174" y2="116"/><line x1="26" y1="150" x2="174" y2="150"/></g><rect x="18" y="70" width="164" height="14" rx="2" fill="#e8e2d8"/><text x="100" y="140" text-anchor="middle" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="22" fill="#fff" opacity=".9" letter-spacing="3">BAR</text><g fill="#cfe2ee" opacity=".9"><rect x="52" y="52" width="8" height="18" rx="2"/><rect x="68" y="56" width="8" height="14" rx="2"/><rect x="132" y="50" width="9" height="20" rx="2"/></g>`; },
+  partytent(c){ return `${schaduw(96)}<g stroke="#9aa1a9" stroke-width="4"><line x1="24" y1="84" x2="24" y2="188"/><line x1="176" y1="84" x2="176" y2="188"/><line x1="100" y1="92" x2="100" y2="188" opacity=".5"/></g><path d="M14 84 L100 34 L186 84 Z" fill="${c}" stroke="#d3cec6" stroke-width="2"/><path d="M100 34 L186 84 L150 84 Z" fill="#000" opacity=".06"/><path d="M14 84 H186 V98 Q172 92 158 98 Q144 92 130 98 Q116 92 100 98 Q86 92 72 98 Q58 92 44 98 Q30 92 14 98 Z" fill="${c}" stroke="#d3cec6" stroke-width="2"/><rect x="14" y="84" width="172" height="4" fill="#f3615a" opacity=".8"/>`; },
+  stretchtent(c){ return `<ellipse cx="100" cy="189" rx="96" ry="6" fill="#000" opacity=".13"/><g stroke="#7a6a55" stroke-width="3"><line x1="62" y1="50" x2="62" y2="160"/><line x1="138" y1="62" x2="138" y2="160"/></g><path d="M6 186 L30 120 Q46 70 62 48 Q100 82 138 60 Q160 96 172 122 L194 186 Q160 150 120 158 Q100 140 80 158 Q40 150 6 186 Z" fill="${c}"/><path d="M62 48 Q100 82 138 60 Q120 100 100 140 Q80 100 62 48 Z" fill="#fff" opacity=".18"/><g stroke="#7a6a55" stroke-width="1.2" opacity=".7"><line x1="62" y1="48" x2="8" y2="120"/><line x1="138" y1="60" x2="196" y2="118"/></g>`; },
+  parasol(c){ return `${schaduw(60)}<rect x="98" y="58" width="5" height="124" fill="#8a6a48"/><path d="M76 186 L124 186 L116 178 L84 178 Z" fill="#55595f"/><path d="M16 92 Q100 14 184 92 Q163 84 142 92 Q121 84 100 92 Q79 84 58 92 Q37 84 16 92 Z" fill="${c}"/><path d="M100 40 Q80 60 58 92 M100 40 Q120 60 142 92" stroke="#000" opacity=".12" stroke-width="2" fill="none"/><path d="M16 92 Q60 40 100 36" fill="none" stroke="#fff" opacity=".3" stroke-width="3"/><circle cx="100" cy="38" r="4" fill="#8a6a48"/>`; },
+  vloerkleed(c){ return `<path d="M24 172 L176 172 L154 116 L46 116 Z" fill="${c}"/><path d="M38 164 L162 164 L146 124 L54 124 Z" fill="none" stroke="#f1e6d6" stroke-width="3" opacity=".8"/><path d="M100 128 L124 144 L100 160 L76 144 Z" fill="#f1e6d6" opacity=".7"/><path d="M100 136 L112 144 L100 152 L88 144 Z" fill="${shade(c,-25)}"/><g stroke="#e8dccb" stroke-width="1.5">${Array.from({length:20},(_,i)=>`<line x1="${28+i*7.6}" y1="172" x2="${27+i*7.6}" y2="180"/>`).join("")}</g>`; },
+  plant(c){ return `${schaduw(36)}<rect x="96" y="96" width="8" height="48" fill="#6b4f33"/><circle cx="78" cy="78" r="26" fill="${shade(c,-15)}"/><circle cx="122" cy="74" r="28" fill="${shade(c,-8)}"/><circle cx="100" cy="52" r="30" fill="${c}"/><circle cx="90" cy="44" r="12" fill="#fff" opacity=".12"/><path d="M68 140 L132 140 L124 188 L76 188 Z" fill="#b9673f"/><rect x="64" y="134" width="72" height="10" rx="3" fill="#a35a36"/>`; },
   podium86(c){ return podium(c,true); },
   trap(c){ return `${schaduw(70)}<path d="M36 188 V166 H66 V144 H96 V122 H126 V100 H156 V188 Z" fill="${c}"/><path d="M36 166 H66 M66 144 H96 M96 122 H126 M126 100 H156" stroke="#fff" stroke-width="3" opacity=".35"/><rect x="146" y="100" width="10" height="88" fill="#000" opacity=".15"/><g stroke="#aeb3ba" stroke-width="3.5" stroke-linecap="round"><line x1="44" y1="166" x2="44" y2="134"/><line x1="104" y1="122" x2="104" y2="92"/><line x1="152" y1="100" x2="152" y2="66"/><line x1="44" y1="134" x2="152" y2="66"/></g>`; }
 };
@@ -294,17 +371,17 @@ function productSvg(art, kleur){
 }
 function plaats(art, x, y, s, kleur){ return `<g transform="translate(${x-100*s} ${y-188*s}) scale(${s})">${obj(art,kleur)}</g>`; }
 const SCENES = {
-  bouwhekken:{lucht:["#93b1cc","#dfe5e0"], heuvel:"#b9b08a", grond:["#cdb57e","#a68a54"], items:[["hek",690,362,.78],["hek",585,378,.92],["hek",460,402,1.1],["hek",310,436,1.36],["hek",120,480,1.7]]},
-  dranghekken:{lucht:["#a7b3c3","#ebe4da"], heuvel:"#b7b1a8", grond:["#c4bdb3","#a59d92"], items:[["dranghek",620,380,.9,"#e3b43a"],["dranghek",470,392,.95],["dranghek",320,410,1.05],["dranghek",230,470,1.4],["dranghek",520,480,1.45,"#e3b43a"]]},
-  poorten:{lucht:["#eab991","#f6e7d4"], heuvel:"#a9a477", grond:["#93a76c","#6f8550"], items:[["hek",140,430,1.3],["hek",660,430,1.3],["poort",400,470,2.0]]},
-  dixies:{lucht:["#c6d4e2","#f1ebe1"], heuvel:"#9fae82", grond:["#8ea463","#6c8248"], items:[["dixie",690,380,.95,"#2f6db5"],["dixie",610,388,1.0,"#2f6db5"],["dixie",525,398,1.08,"#3d8a4f"],["dixie",430,410,1.16,"#2f6db5"],["dixie_mv",300,436,1.3,"#2f6db5"],["dixie",150,480,1.6,"#2a9a9a"]]},
-  toiletwagens:{lucht:["#b4cce0","#eee9df"], heuvel:"#a2b088", grond:["#93a96c","#728a4f"], items:[["toiletunit",420,470,2.3,"#2f6db5"],["dixie",120,430,1.1,"#2f6db5"],["dixie",705,420,1.0,"#2f6db5"]]},
-  podia:{lucht:["#1f2445","#5e4c7d"], heuvel:"#2d2c45", grond:["#2b2a35","#18181f"], nacht:true, beams:[305,366,434,495], beamY:177, items:[["podium86",400,450,1.9]]},
-  trappen:{lucht:["#e7d2bf","#f5eee5"], heuvel:"#c7b79d", grond:["#b8a68c","#9a876c"], items:[["podium64",470,420,2.2],["trap",190,470,1.5]]}
+  afzetting:{lucht:["#93b1cc","#dfe5e0"], heuvel:"#b9b08a", grond:["#cdb57e","#a68a54"], items:[["hek",700,362,.78],["hek",600,378,.92],["poort",480,410,1.1],["hek",130,440,1.36],["hekdoek",300,478,1.45,"#1f2430"]]},
+  sanitair:{lucht:["#c6d4e2","#f1ebe1"], heuvel:"#9fae82", grond:["#8ea463","#6c8248"], items:[["dixie",700,380,.95,"#2f6db5"],["dixie",620,388,1.0,"#2f6db5"],["dixie",535,398,1.08,"#3d8a4f"],["handenwas",440,410,1.0,"#2f6db5"],["dixie_mv",300,436,1.3,"#2f6db5"],["dixie",150,480,1.6,"#2a9a9a"]]},
+  podium:{lucht:["#1f2445","#5e4c7d"], heuvel:"#2d2c45", grond:["#2b2a35","#18181f"], nacht:true, beams:[305,366,434,495], beamY:177, items:[["podium86",400,450,1.9],["trap",250,476,1.0,"#3a3f48"]]},
+  licht:{lucht:["#1c2340","#4a3f66"], heuvel:"#2a2a44", grond:["#2b2a35","#18181f"], nacht:true, items:[["lichtsnoer",270,372,1.5,"#ffd166"],["lichtsnoer",530,372,1.5,"#ffd166"],["spot",230,476,1.15],["spot",575,476,1.15],["aggregaat",400,486,1.4,"#3d8a4f"]]},
+  meubilair:{lucht:["#cfdcea","#f3ede4"], heuvel:"#a7b58e", grond:["#93a96c","#728a4f"], items:[["bar",560,398,1.0,"#8a6a48"],["statafel",455,408,.95,"#1f2430"],["statafel",525,430,1.05,"#1f2430"],["lounge",290,450,1.3,"#c9b79c"],["bank",420,490,1.45,"#b07a45"]]},
+  tenten:{lucht:["#b4cce0","#eee9df"], heuvel:"#a2b088", grond:["#93a96c","#728a4f"], items:[["stretchtent",520,385,2.2,"#d9cbb3"],["partytent",170,430,1.5],["parasol",690,478,1.25,"#f3615a"]]},
+  aankleding:{lucht:["#e8d6c3","#f4ebdf"], heuvel:"#e3d1bd", grond:["#c9a982","#a98a64"], binnen:true, items:[["vloerkleed",420,505,2.3,"#a4553a"],["plant",120,430,1.45,"#6f8a4a"],["lounge",420,440,1.7,"#c9b79c"],["plant",700,425,1.3,"#4f7a3a"]]}
 };
 function sceneSvg(cat){
-  const s = SCENES[cat] || SCENES.bouwhekken, a="s"+(++gid), b="s"+(++gid);
-  const licht = s.nacht ? `${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*71)%220}" r="${i%3?1:1.6}" fill="#fff" opacity=".7"/>`).join("")}` : `<circle cx="640" cy="110" r="70" fill="#fff" opacity=".35"/>`;
+  const s = SCENES[cat] || SCENES.afzetting, a="s"+(++gid), b="s"+(++gid);
+  const licht = s.nacht ? `${Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%800}" cy="${(i*71)%220}" r="${i%3?1:1.6}" fill="#fff" opacity=".7"/>`).join("")}` : s.binnen ? `<rect x="560" y="60" width="150" height="190" rx="6" fill="#fff" opacity=".35"/><line x1="635" y1="60" x2="635" y2="250" stroke="#e8d6c3" stroke-width="6"/>` : `<circle cx="640" cy="110" r="70" fill="#fff" opacity=".35"/>`;
   return `<svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${a}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.lucht[0]}"/><stop offset="1" stop-color="${s.lucht[1]}"/></linearGradient><linearGradient id="${b}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.grond[0]}"/><stop offset="1" stop-color="${s.grond[1]}"/></linearGradient></defs><rect width="800" height="520" fill="url(#${a})"/>${licht}<path d="M0 330 Q120 250 260 300 T520 280 T800 300 V360 H0 Z" fill="${s.heuvel}" opacity=".85"/><rect y="340" width="800" height="180" fill="url(#${b})"/>${s.items.map(i=>plaats(i[0],i[1],i[2],i[3],i[4])).join("")}${(s.beams||[]).map(x=>`<path d="M${x} ${s.beamY} L${x-75} 455 L${x+75} 455 Z" fill="#ffe7a3" opacity=".16"/>`).join("")}</svg>`;
 }
 function beeld(p, groot){
@@ -392,7 +469,7 @@ document.addEventListener("click", e => {
   if(!t) return;
   if(t.dataset.add !== undefined){ e.stopPropagation(); voegToe(t.dataset.add, 1); return; }
   if(t.dataset.go) return ga(t.dataset.go);
-  if(t.dataset.cat) return ga("cat", {cat:t.dataset.cat});
+  if(t.dataset.cat) return ga("cat", {cat:t.dataset.cat, sub:t.dataset.sub2 || null});
   if(t.dataset.prod) return ga("product", {prod:t.dataset.prod});
   if(t.dataset.proj) return ga("projecten", {proj:t.dataset.proj});
 });
@@ -409,6 +486,7 @@ function render(){
   const app = $("#app");
   if(S.mode==="laden"){ app.innerHTML = `<p class="empty">Gegevens laden…</p>`; return; }
   const f = {catalogus:rCatalogus, cat:rCategorie, product:rProduct, aanvraag:rAanvraag, projecten:rProjecten, inlezen:rInlezen}[V.page] || rCatalogus;
+  app.onclick = null; app.onchange = null;
   app.innerHTML = f();
   na[V.page]?.();
 }
@@ -450,13 +528,17 @@ function kaart(p){
 }
 function rCategorie(){
   const c = CATS.find(x => x.id === V.cat) || CATS[0];
+  const subs = Object.keys(ART).filter(a => ART[a].cat === c.id);
+  if(V.sub && !subs.includes(V.sub)) V.sub = null;
   let lijst = prodsInCat(c.id);
+  if(V.sub) lijst = lijst.filter(p => p.art === V.sub);
   if(V.fLevering) lijst = lijst.filter(p => lev(p.lev).levering !== false);
   if(V.fRecent) lijst = lijst.filter(p => !isOud(p.datum));
   lijst.sort(SORT[V.sort][1]);
   const oud = lijst.filter(p => lev(p.lev).gebruikt), nieuw = lijst.filter(p => !lev(p.lev).gebruikt);
   return `<div class="crumb"><button data-go="catalogus">Catalogus</button> / ${esc(c.naam)}</div>
-  <div class="banner">${sceneSvg(c.id)}<div><h1>${esc(c.naam)}</h1><p>${lijst.length} aanbieding${lijst.length===1?"":"en"}</p></div></div>
+  <div class="banner">${sceneSvg(c.id)}<div><h1>${esc(c.naam)}</h1><p>${lijst.length} aanbieding${lijst.length===1?"":"en"}${V.sub?" · "+esc(ART[V.sub].mv):""}</p></div></div>
+  <div class="subs" role="tablist"><button class="subc ${V.sub?"":"on"}" data-sub="">Alles</button>${subs.map(a => `<button class="subc ${V.sub===a?"on":""}" data-sub="${a}">${esc(ART[a].mv)} <span>${prodsInCat(c.id).filter(p=>p.art===a).length}</span></button>`).join("")}</div>
   <div class="toolbar">
     <button class="chip ${V.fLevering?"on":""}" id="f-lev">Bezorging mogelijk</button>
     <button class="chip ${V.fRecent?"on":""}" id="f-rec">Prijs jonger dan 1 jaar</button>
@@ -470,6 +552,7 @@ function rCategorie(){
   ${nieuw.length ? `<div class="pgrid">${nieuw.map(kaart).join("")}</div>` : `<p class="empty">Nog geen nieuwe leveranciers in deze categorie.</p>`}`;
 }
 na.cat = () => {
+  document.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => { V.sub = b.dataset.sub || null; render(); });
   $("#sort").onchange = e => { V.sort = e.target.value; render(); };
   $("#f-lev").onclick = () => { V.fLevering = !V.fLevering; render(); };
   $("#f-rec").onclick = () => { V.fRecent = !V.fRecent; render(); };
@@ -484,7 +567,7 @@ function rProduct(){
   const l = lev(p.lev), c = CATS.find(x => x.id === ART[p.art]?.cat);
   const anderen = Object.values(S.prod).filter(x => x.art===p.art && x.id!==p.id).sort((a,b)=>a.prijs-b.prijs);
   const inMand = num(S.mand[p.id]);
-  return `<div class="crumb"><button data-go="catalogus">Catalogus</button> / ${c?`<button data-cat="${c.id}">${esc(c.naam)}</button> / `:""}${esc(l.naam)}</div>
+  return `<div class="crumb"><button data-go="catalogus">Catalogus</button> / ${c?`<button data-cat="${c.id}">${esc(c.naam)}</button> / <button data-cat="${c.id}" data-sub2="${esc(p.art)}">${esc(ART[p.art]?.mv||"")}</button> / `:""}${esc(l.naam)}</div>
   <div class="pp">
     <div><div class="ppimg">${beeld(p)}</div>
       ${assets ? `<div class="row noprint" style="margin-top:10px"><button class="btn ghost sm" id="foto">${p.fotoId?"Andere foto uploaden":"Echte productfoto uploaden"}</button>${p.fotoId?`<button class="btn ghost sm" id="fotoweg">Illustratie gebruiken</button>`:""}</div>` : ""}
@@ -558,51 +641,104 @@ na.product = () => {
    NIEUWE AANVRAAG (winkelmandje + 3 opties)
    ============================================================ */
 function mandRegels(){ return Object.entries(S.mand).filter(([id,q]) => num(q)>0 && S.prod[id]).map(([id,q]) => ({p:S.prod[id], q:num(q)})); }
+const aanbodVan = a => Object.values(S.prod).filter(p => p.art === a);
+const minPrijs = a => { const o = aanbodVan(a); return o.length ? Math.min(...o.map(p => num(p.prijs))) : 0; };
+const gemVerz = a => { const o = aanbodVan(a); return o.length ? o.reduce((t,p) => t + num(p.verz), 0) / o.length : 0; };
+function vaakGebruikt(){
+  const t = {};
+  Object.values(S.proj).forEach(p => (p.regels||[]).forEach(r => { t[r.art] = (t[r.art]||0) + 1; }));
+  const lijst = Object.keys(t).filter(a => ART[a]).sort((a,b) => t[b]-t[a]);
+  for(const a of ["hek","dixie","statafel","spot","podium64","partytent","bar","truss"]) if(!lijst.includes(a)) lijst.push(a);
+  return lijst.slice(0, 6);
+}
+function qtyHtml(a, q){ return `<div class="qty sm"><button data-sq="${a}" data-d="-1" aria-label="minder ${esc(artNaam(a))}">−</button><input type="number" min="0" inputmode="numeric" value="${q}" data-si="${a}" aria-label="aantal ${esc(artNaam(a))}"><button data-sq="${a}" data-d="1" aria-label="meer ${esc(artNaam(a))}">+</button></div>`; }
+function artRij(a){
+  const q = num(S.snel[a]), n = aanbodVan(a).length;
+  return `<div class="arow${q?" on":""}"><div class="th">${productSvg(a)}</div><div class="anaam"><b>${esc(artNaam(a))}</b><span>${n ? `${n} leverancier${n===1?"":"s"} · vanaf ${eur(minPrijs(a))}` : "nog geen aanbod"}</span></div>${qtyHtml(a,q)}</div>`;
+}
+function lijstHtml(){
+  const z = (V.zoek||"").trim().toLowerCase();
+  if(z){
+    const hits = Object.keys(ART).filter(a => [ART[a].naam, ART[a].mv, CATS.find(c=>c.id===ART[a].cat)?.naam].some(x => String(x).toLowerCase().includes(z)));
+    return hits.length ? `<div class="grp-plat">${hits.map(artRij).join("")}</div>` : `<p class="empty">Niets gevonden voor "${esc(V.zoek)}". Staat het artikel er nog niet in? Lees een offerte in, dan komt het in de catalogus.</p>`;
+  }
+  return CATS.map(g => { const arts = Object.keys(ART).filter(a => ART[a].cat === g.id), n = arts.filter(a => num(S.snel[a]) > 0).length;
+    return `<details class="grp" data-g="${g.id}" ${V.open?.has(g.id) ? "open" : ""}><summary><span>${esc(g.naam)}</span><span class="cnt ${n?"on":""}">${n ? `${n} ingevuld` : `${arts.length} artikelen`}</span></summary>${arts.map(artRij).join("")}</details>`; }).join("");
+}
+function samenvattingHtml(){
+  const snel = Object.entries(S.snel).filter(([a,q]) => num(q)>0 && ART[a]), mand = mandRegels();
+  if(!snel.length && !mand.length) return `<p class="empty" style="margin:0">Nog niets gekozen. Vul links aantallen in, kies een pakket of shop in de catalogus.</p>`;
+  const tot = snel.reduce((t,[a,q]) => t + minPrijs(a)*num(q), 0) + mand.reduce((t,{p,q}) => t + num(p.prijs)*q, 0);
+  const verz = snel.reduce((t,[a,q]) => t + gemVerz(a)*num(q), 0) + mand.reduce((t,{p,q}) => t + num(p.verz)*q, 0);
+  return `<div class="sumlist">${snel.map(([a,q]) => `<div class="srow"><span><b>${esc(artNaam(a))}</b><small>tool kiest leverancier</small></span><input type="number" min="0" value="${num(q)}" data-si="${a}" aria-label="aantal ${esc(artNaam(a))}"><button class="x" data-sx="${a}" aria-label="verwijderen">×</button></div>`).join("")}
+    ${mand.map(({p,q}) => `<div class="srow"><span><b>${esc(p.naam||artNaam(p.art))}</b><small>${esc(lev(p.lev).naam)} · jouw keuze</small></span><input type="number" min="0" value="${q}" data-mi="${esc(p.id)}" aria-label="aantal"><button class="x" data-mx="${esc(p.id)}" aria-label="verwijderen">×</button></div>`).join("")}</div>
+    <div class="est"><span>Indicatie vanaf <b>${eur0(tot)}</b> <small>excl. transport</small></span><span>Te verzekeren ± <b>${eur0(verz)}</b></span></div>
+    <button class="linkbtn" id="alles-weg">Alles leegmaken</button>`;
+}
 function rAanvraag(){
-  const regels = mandRegels();
-  const eigen = regels.length ? bereken(regels.map(r => ({art:r.p.art, q:r.q})), regels.map(r => r.p)) : null;
-  const snelN = Object.values(S.snel).filter(q=>num(q)>0).length, iets = regels.length || snelN;
-  const cats = CATS.map(c => ({c, arts:Object.keys(ART).filter(a => ART[a].cat===c.id)}));
-  return `<h1>Nieuwe aanvraag</h1><p class="sub">Vul in hoeveel je van elk artikel nodig hebt, of gebruik je winkelmandje uit de catalogus. De tool zoekt daarna de goedkoopste, de snelste en de beste combinatie van leveranciers.</p>
+  const iets = Object.values(S.snel).some(q => num(q)>0) || mandRegels().length;
+  const vorige = Object.values(S.proj).sort((a,b) => String(b.aangemaakt).localeCompare(String(a.aangemaakt))).slice(0, 12);
+  return `<h1>Nieuwe aanvraag</h1><p class="sub">Zoek een artikel, open een groep of start met een pakket. De tool zoekt daarna de goedkoopste, de snelste en de beste combinatie van leveranciers.</p>
   <div class="two">
     <div>
-    <div class="card" style="margin-bottom:18px">
-      <h2>Aantallen opgeven</h2>
-      <p style="margin:-6px 0 6px;color:var(--ink2);font-size:14px">Geen tijd om te shoppen? Vul alleen aantallen in, dan kiest de tool zelf de leveranciers.</p>
-      ${cats.map(({c,arts}) => `<div class="cat-mini">${esc(c.naam)}</div>${arts.map(a => { const q = num(S.snel[a]); const n = Object.values(S.prod).filter(p=>p.art===a).length;
-        return `<div class="cartrow snelrow${q?" on":""}"><div class="th">${productSvg(a)}</div><div><b>${esc(artNaam(a))}</b><div style="font-size:14px;color:var(--ink2)">${n} leverancier${n===1?"":"s"}${n?` · vanaf ${eur(Math.min(...Object.values(S.prod).filter(p=>p.art===a).map(p=>num(p.prijs))))}`:""}</div></div>
-        <div class="qty"><button data-sq="${a}" data-d="-1" aria-label="minder ${esc(artNaam(a))}">−</button><input type="number" min="0" value="${q}" data-si="${a}" aria-label="aantal ${esc(artNaam(a))}"><button data-sq="${a}" data-d="1" aria-label="meer ${esc(artNaam(a))}">+</button></div><span></span></div>`; }).join("")}`).join("")}
+      <div class="card" style="margin-bottom:16px">
+        <h2 style="margin-bottom:8px">Snel starten</h2>
+        <div class="pks">${PAKKETTEN.map((p,i) => `<button class="pk" data-pk="${i}"><b>${esc(p.naam)}</b><span>${Object.keys(p.items).length} artikelen</span></button>`).join("")}</div>
+        ${vorige.length ? `<label for="kopie">Of kopieer een vorig project</label><select id="kopie"><option value="">— kies een project —</option>${vorige.map(p => `<option value="${esc(p.id)}">${esc(p.naam)}${p.datum ? " · "+fmtD(p.datum) : ""}</option>`).join("")}</select>` : ""}
+      </div>
+      <div class="card">
+        <div class="zoekbalk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="a-zoek" placeholder="Zoek artikel, bijv. truss, statafel, dixie…" value="${esc(V.zoek||"")}" aria-label="Zoek artikel"></div>
+        <div class="vaak"><span>Vaak gebruikt</span>${vaakGebruikt().map(a => `<button class="chip" data-vaak="${a}">${esc(ART[a].mv)}</button>`).join("")}</div>
+        <div id="artlijst">${lijstHtml()}</div>
+      </div>
     </div>
-    <div class="card">
-      <h2>Uit de catalogus <span style="font:500 14px Inter;color:var(--muted)">· jouw voorkeursleveranciers</span></h2>
-      ${regels.length ? regels.map(({p,q}) => `<div class="cartrow">
-        <div class="th" data-prod="${esc(p.id)}" style="cursor:pointer">${beeld(p)}</div>
-        <div><b>${esc(p.naam||artNaam(p.art))}</b><div style="font-size:14px;color:var(--ink2)">${esc(lev(p.lev).naam)} · ${eur(p.prijs)} p/st</div></div>
-        <div class="qty"><button data-mq="${esc(p.id)}" data-d="-1" aria-label="minder">−</button><input type="number" min="0" value="${q}" data-mi="${esc(p.id)}" aria-label="aantal"><button data-mq="${esc(p.id)}" data-d="1" aria-label="meer">+</button></div>
-        <button class="x" data-mx="${esc(p.id)}" aria-label="verwijderen">×</button>
-      </div>`).join("") : `<p class="empty">Nog niets uit de catalogus gekozen. <button class="btn ghost sm" data-go="catalogus">Naar de catalogus</button></p>`}
-      ${eigen && !snelN ? `<div class="mine" style="margin-top:16px"><span>Jouw selectie: <b>${eur0(eigen.totaal)}</b></span><span>Levertijd <b>${wd(eigen.levertijd)}</b></span><span>Te verzekeren <b>${eur0(eigen.verzekerd)}</b></span></div>` : ""}
-    </div>
-    </div>
-    <div class="card">
-      <h2>Project</h2>
-      <label for="a-naam" style="margin-top:0">Projectnaam</label><input type="text" id="a-naam" value="${esc(V.aNaam||"")}" placeholder="bijv. Hockeytoernooi Amstelveen">
-      <label for="a-datum">Datum evenement</label><input type="date" id="a-datum" value="${esc(V.aDatum||"")}">
-      <label for="a-budget">Budget (€)</label><input type="number" id="a-budget" value="${esc(V.aBudget ?? 30000)}" step="500" min="0">
-      <button class="btn full" id="zoek" style="margin-top:16px" ${iets?"":"disabled"}>Zoek de 3 beste opties</button>
+    <div class="side">
+      <div class="card" style="margin-bottom:16px">
+        <h2>Jouw aanvraag</h2>
+        <div id="samenv">${samenvattingHtml()}</div>
+      </div>
+      <div class="card">
+        <h2>Project</h2>
+        <label for="a-naam" style="margin-top:0">Projectnaam</label><input type="text" id="a-naam" value="${esc(V.aNaam||"")}" placeholder="bijv. Hockeytoernooi Amstelveen">
+        <label for="a-datum">Datum evenement</label><input type="date" id="a-datum" value="${esc(V.aDatum||"")}">
+        <label for="a-budget">Budget (€)</label><input type="number" id="a-budget" value="${esc(V.aBudget ?? 30000)}" step="500" min="0">
+        <button class="btn full" id="zoek" style="margin-top:16px" ${iets?"":"disabled"}>Zoek de 3 beste opties</button>
+      </div>
     </div>
   </div>
   <div id="res" style="margin-top:30px"></div>`;
 }
+function verversAanvraag(){
+  const l = $("#artlijst"), sv = $("#samenv"), z = $("#zoek");
+  if(l) l.innerHTML = lijstHtml();
+  if(sv) sv.innerHTML = samenvattingHtml();
+  if(z) z.disabled = !(Object.values(S.snel).some(q => num(q)>0) || mandRegels().length);
+  const w = $("#alles-weg"); if(w) w.onclick = () => { S.snel = {}; S.mand = {}; bewaarMand(); verversAanvraag(); };
+  bindDetails();
+}
+function zetSnel(a, v){ v = Math.max(0, Math.round(num(v))); if(v) S.snel[a] = v; else delete S.snel[a]; bewaarMand(); verversAanvraag(); }
+function bindDetails(){ document.querySelectorAll("details.grp").forEach(d => d.ontoggle = () => { V.open ||= new Set(); d.open ? V.open.add(d.dataset.g) : V.open.delete(d.dataset.g); }); }
 na.aanvraag = () => {
   const app = $("#app");
-  app.querySelectorAll("[data-mq]").forEach(b => b.onclick = () => { const id=b.dataset.mq, q=num(S.mand[id]); S.mand[id] = Math.max(0, q + num(b.dataset.d)*(q>=10?10:1)); if(!S.mand[id]) delete S.mand[id]; bewaarMand(); render(); });
-  app.querySelectorAll("[data-mi]").forEach(i => i.onchange = () => { const v=Math.max(0,Math.round(num(i.value))); if(v) S.mand[i.dataset.mi]=v; else delete S.mand[i.dataset.mi]; bewaarMand(); render(); });
-  app.querySelectorAll("[data-mx]").forEach(b => b.onclick = () => { delete S.mand[b.dataset.mx]; bewaarMand(); render(); });
-  app.querySelectorAll("[data-sq]").forEach(b => b.onclick = () => { const a=b.dataset.sq, q=num(S.snel[a]); const v = Math.max(0, q + num(b.dataset.d)*(q>=10?10:1)); if(v) S.snel[a]=v; else delete S.snel[a]; bewaarMand(); render(); });
-  app.querySelectorAll("[data-si]").forEach(i => i.onchange = () => { const v=Math.max(0,Math.round(num(i.value))); if(v) S.snel[i.dataset.si]=v; else delete S.snel[i.dataset.si]; bewaarMand(); render(); });
-  for(const [id,k] of [["a-naam","aNaam"],["a-datum","aDatum"],["a-budget","aBudget"]]) $("#"+id).oninput = e => { V[k] = e.target.value; };
+  app.onclick = e => {
+    const b = e.target.closest("[data-sq],[data-sx],[data-mx],[data-pk],[data-vaak]"); if(!b) return;
+    if(b.dataset.sq){ const a=b.dataset.sq, q=num(S.snel[a]); return zetSnel(a, q + num(b.dataset.d)*(q>=10?10:1)); }
+    if(b.dataset.sx) return zetSnel(b.dataset.sx, 0);
+    if(b.dataset.mx){ delete S.mand[b.dataset.mx]; bewaarMand(); return verversAanvraag(); }
+    if(b.dataset.pk){ const p = PAKKETTEN[+b.dataset.pk]; S.snel = {...p.items}; bewaarMand(); V.zoek = ""; const zi=$("#a-zoek"); if(zi) zi.value=""; V.open = new Set(Object.keys(p.items).map(a => ART[a].cat)); verversAanvraag(); toast(`Pakket "${p.naam}" geladen. Pas de aantallen aan waar nodig.`); return; }
+    if(b.dataset.vaak){ const a = b.dataset.vaak; V.zoek = ""; const zi=$("#a-zoek"); if(zi) zi.value=""; V.open ||= new Set(); V.open.add(ART[a].cat); if(!num(S.snel[a])) S.snel[a] = 1; bewaarMand(); verversAanvraag(); const i = document.querySelector(`#artlijst [data-si="${a}"]`); if(i){ i.focus(); i.select(); i.scrollIntoView({block:"center", behavior:"smooth"}); } }
+  };
+  app.onchange = e => {
+    const i = e.target;
+    if(i.dataset.si) return zetSnel(i.dataset.si, i.value);
+    if(i.dataset.mi){ const v = Math.max(0, Math.round(num(i.value))); if(v) S.mand[i.dataset.mi] = v; else delete S.mand[i.dataset.mi]; bewaarMand(); verversAanvraag(); }
+  };
+  $("#a-zoek").oninput = e => { V.zoek = e.target.value; $("#artlijst").innerHTML = lijstHtml(); bindDetails(); };
+  const k = $("#kopie");
+  if(k) k.onchange = () => { const p = S.proj[k.value]; if(!p) return; const n = {}; (p.regels||[]).forEach(r => { if(ART[r.art]) n[r.art] = (n[r.art]||0) + num(r.q); }); S.snel = n; bewaarMand(); V.open = new Set(Object.keys(n).map(a => ART[a].cat)); if(!V.aNaam){ V.aNaam = p.naam + " (kopie)"; $("#a-naam").value = V.aNaam; } verversAanvraag(); toast(`Aantallen van "${p.naam}" overgenomen`); k.value = ""; };
+  for(const [id,key] of [["a-naam","aNaam"],["a-datum","aDatum"],["a-budget","aBudget"]]) $("#"+id).oninput = e => { V[key] = e.target.value; };
   $("#zoek").onclick = zoek;
+  verversAanvraag();
   if(opties && opties.sleutel === mandSleutel()) toonOpties();
 };
 const mandSleutel = () => JSON.stringify(S.mand) + JSON.stringify(S.snel) + "|" + (V.aDatum||"") + "|" + (V.aBudget??"");
@@ -633,8 +769,36 @@ function zoek(){
     opties = {fout: ontbreekt.map(it => { const alle = Object.values(S.prod).filter(o=>o.art===it.art); return `${it.q}× ${esc(artNaam(it.art))}: ${!alle.length ? "geen aanbod in de catalogus" : alle.every(o=>num(o.voorraad)<it.q) ? `maximaal ${Math.max(...alle.map(o=>num(o.voorraad)))} stuks per leverancier` : "niemand kan op tijd leveren voor deze datum"}`; }), sleutel:mandSleutel()};
     return toonOpties();
   }
-  const combis = []; const MAX = 150000;
-  (function rec(i, k){ if(combis.length>=MAX) return; if(i===items.length){ combis.push(bereken(items, k)); return; } for(const o of items[i].kand){ k.push(o); rec(i+1,k); k.pop(); } })(0, []);
+  // Klein genoeg: alles doorrekenen. Groot (veel artikelen): slim zoeken met lokale verbetering.
+  const mogelijk = items.reduce((t,it) => t * it.kand.length, 1);
+  const combis = [];
+  if(mogelijk <= 30000){
+    (function rec(i, k){ if(i===items.length){ combis.push(bereken(items, k)); return; } for(const o of items[i].kand){ k.push(o); rec(i+1,k); k.pop(); } })(0, []);
+  } else {
+    const gezien = new Set(), voeg = k => { const key = k.map(o=>o.id).join("|"); if(!gezien.has(key)){ gezien.add(key); combis.push(bereken(items, k)); } };
+    const goedkoopsteVan = (it, mag) => it.kand.filter(o => !mag || mag(o)).sort((a,b) => a.prijs-b.prijs)[0];
+    const verbeter = (start, mag) => {
+      let k = start.slice(), best = bereken(items, k).totaal;
+      for(let ronde = 0, beter = true; beter && ronde < 25; ronde++){
+        beter = false;
+        for(let i = 0; i < items.length; i++) for(const o of items[i].kand){
+          if(o === k[i] || (mag && !mag(o))) continue;
+          const t = k.slice(); t[i] = o; const tot = bereken(items, t).totaal;
+          if(tot < best - 0.001){ best = tot; k = t; beter = true; }
+        }
+      }
+      return k;
+    };
+    const starts = [];
+    starts.push([items.map(it => goedkoopsteVan(it)), null]);
+    starts.push([items.map(it => it.kand.find(o => it.voorkeur.has(o.lev)) || goedkoopsteVan(it)), null]);
+    for(const l of new Set(items.flatMap(it => it.kand.map(o => o.lev)))) starts.push([items.map(it => it.kand.find(o => o.lev===l) || goedkoopsteVan(it)), null]);
+    for(const T of [...new Set(items.flatMap(it => it.kand.map(o => num(o.levertijd))))].sort((a,b)=>a-b)){
+      const mag = o => num(o.levertijd) <= T;
+      if(items.every(it => it.kand.some(mag))) starts.push([items.map(it => goedkoopsteVan(it, mag)), mag]);
+    }
+    for(const [st, mag] of starts){ voeg(st); voeg(verbeter(st, mag)); }
+  }
   const binnen = combis.filter(c => c.totaal <= budget), pool = binnen.length ? binnen : combis;
   const goedkoopst = [...pool].sort((a,b) => a.totaal-b.totaal || a.levertijd-b.levertijd)[0];
   const snelst = [...pool].sort((a,b) => a.levertijd-b.levertijd || a.totaal-b.totaal)[0];
@@ -649,7 +813,7 @@ function zoek(){
   const opScore = [...pool].sort((a,b) => b.score-a.score);
   const beste = opScore.find(c => sl(c)!==sl(goedkoopst) && sl(c)!==sl(snelst)) || opScore[0];
   for(const c of [goedkoopst, snelst, beste]) c.voorkeur = Object.fromEntries(items.map(it => [it.art, [...it.voorkeur]]));
-  opties = {goedkoopst, snelst, beste, n:combis.length, binnen:binnen.length, overBudget:!binnen.length, budget, sleutel:mandSleutel()};
+  opties = {goedkoopst, snelst, beste, n:combis.length, mogelijk, binnen:binnen.length, overBudget:!binnen.length, budget, sleutel:mandSleutel()};
   toonOpties();
   $("#res").scrollIntoView({behavior:"smooth", block:"start"});
 }
@@ -657,7 +821,7 @@ function toonOpties(){
   const el = $("#res"); if(!el || !opties) return;
   if(opties.fout){ el.innerHTML = `<div class="warn"><b>Niet alles is leverbaar bij bekende leveranciers:</b><br>${opties.fout.join("<br>")}<br><br>Pas aantallen of datum aan, of lees een nieuwe offerte in.</div>`; return; }
   const o = opties;
-  el.innerHTML = `<h2>De 3 beste opties <span style="font:500 14px Inter;color:var(--muted)">· ${o.n.toLocaleString("nl-NL")} combinaties doorgerekend${o.budget<Infinity?` · ${o.binnen.toLocaleString("nl-NL")} binnen budget`:""}</span></h2>
+  el.innerHTML = `<h2>De 3 beste opties <span style="font:500 14px Inter;color:var(--muted)">· ${o.mogelijk > o.n ? `slim gezocht in ${o.mogelijk.toLocaleString("nl-NL")} mogelijke combinaties` : `${o.n.toLocaleString("nl-NL")} combinaties doorgerekend`}${o.budget<Infinity?` · ${o.binnen.toLocaleString("nl-NL")} kandidaten binnen budget`:""}</span></h2>
   ${o.overBudget ? `<div class="warn"><b>Geen enkele combinatie past binnen ${eur0(o.budget)}.</b> Hieronder de beste opties zonder budgetgrens.</div>` : ""}
   <div class="info">Prijzen komen uit eerdere offertes. Maak een project van een voorstel, dan staan de offerteaanvragen voor de leveranciers klaar om te controleren.</div>
   <div class="opts">
