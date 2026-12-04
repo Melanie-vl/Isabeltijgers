@@ -255,6 +255,9 @@ body.noacc #nav,body.noacc .hright .cartbtn,body.noacc .hright .iconbtn,body.noa
 .mini input{width:130px;min-height:44px}
 .fac{display:inline-block;background:var(--sand);border-radius:99px;padding:3px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600}
 .koppel{margin-top:16px}
+.ofline{display:flex;align-items:center;gap:10px;margin:18px 0 4px;color:var(--muted);font-size:13px}.ofline::before,.ofline::after{content:"";flex:1;height:1px;background:var(--line)}
+.inmand{background:var(--ok-l);border-color:var(--ok-l);color:var(--ok)}
+.lsprijs{font-weight:600;font-size:14px;text-align:center;white-space:nowrap}
 .formcard{max-width:760px}
 .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 .kpi3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -416,7 +419,7 @@ const DEMO_SPR = {
 /* ============================================================
    STATUS
    ============================================================ */
-const S = {lev:{}, prod:{}, proj:{}, off:{}, loc:{}, spr:{}, mand:{}, snel:{}, leden:{}, ws:null, wid:null, mode:"laden", uid:null};
+const S = {lev:{}, prod:{}, proj:{}, off:{}, loc:{}, spr:{}, mand:{}, snel:{}, ls:{loc:{}, spr:{}}, leden:{}, ws:null, wid:null, mode:"laden", uid:null};
 const V = {page:"catalogus", lsort:"aanbevolen", ssort:"aanbevolen", cat:null, prod:null, sort:"aanbevolen", fLevering:false, fRecent:false, proj:null};
 let db=null, user=null, sample=null, assets=null, opties=null, extractie=null;
 const COLS = {leveranciers:"lev", producten:"prod", projecten:"proj", offertes:"off", locaties:"loc", sprekers:"spr"};
@@ -586,7 +589,7 @@ async function init(){
   }, () => { $("#mode").classList.remove("hidden"); $("#modetxt").textContent = "Je profiel kon niet geladen worden."; });
   db.doc(`data/users/${S.uid}/mand`).onSnapshot(d => {
     if(mandSchrijft) return;
-    S.mand = d.exists ? {...(d.data().items||{})} : {}; S.snel = d.exists ? {...(d.data().snel||{})} : {};
+    S.mand = d.exists ? {...(d.data().items||{})} : {}; S.snel = d.exists ? {...(d.data().snel||{})} : {}; const ls = d.exists ? d.data().ls : null; S.ls = {loc:{...(ls?.loc||{})}, spr:{...(ls?.spr||{})}};
     rerender();
   }, () => {});
 }
@@ -641,10 +644,10 @@ function bewaarMand(){
   updateTeller();
   if(!db || !S.uid) return;
   clearTimeout(mandTimer);
-  mandTimer = setTimeout(async () => { mandSchrijft = true; try{ await db.doc("data/users/"+S.uid+"/mand").set({items:S.mand, snel:S.snel}); }catch(e){} finally{ mandSchrijft = false; } }, 500);
+  mandTimer = setTimeout(async () => { mandSchrijft = true; try{ await db.doc("data/users/"+S.uid+"/mand").set({items:S.mand, snel:S.snel, ls:S.ls}); }catch(e){} finally{ mandSchrijft = false; } }, 500);
 }
 function updateTeller(){
-  const n = Object.values(S.mand).filter(q=>num(q)>0).length + Object.values(S.snel).filter(q=>num(q)>0).length;
+  const n = Object.values(S.mand).filter(q=>num(q)>0).length + Object.values(S.snel).filter(q=>num(q)>0).length + lsRegels().length;
   for(const id of ["cartcount","tbcount"]){ const b = $("#"+id); if(b){ b.textContent = n; b.classList.toggle("hidden", !n); } }
 }
 async function naam(id){
@@ -661,8 +664,11 @@ const initialen = n => String(n||"?").trim().split(/\s+/).map(w => w[0]).slice(0
    ============================================================ */
 function ga(page, extra={}){ Object.assign(V, {page}, extra); render(); window.scrollTo({top:0, behavior:"instant"}); }
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-go],[data-cat],[data-prod],[data-add],[data-proj],[data-loc],[data-spr]");
+  const t = e.target.closest("[data-addls],[data-go],[data-cat],[data-prod],[data-add],[data-proj],[data-loc],[data-spr]");
   if(!t) return;
+  if(t.dataset.addls){ e.stopPropagation(); const [so, id] = t.dataset.addls.split(":");
+    if(inMandLS(so, id)){ delete S.ls[so][id]; bewaarMand(); toast("Uit je winkelmandje gehaald"); } else zetInMandLS(so, id, {});
+    t.outerHTML = mandKnop(so, id); return; }
   if(t.dataset.add !== undefined){ e.stopPropagation(); voegToe(t.dataset.add, 1); return; }
   if(t.dataset.go) return ga(t.dataset.go);
   if(t.dataset.cat) return ga("cat", {cat:t.dataset.cat, sub:t.dataset.sub2 || null});
@@ -1005,18 +1011,32 @@ function lijstHtml(){
   return CATS.map(g => { const arts = Object.keys(ART).filter(a => ART[a].cat === g.id), n = arts.filter(a => num(S.snel[a]) > 0).length;
     return `<details class="grp" data-g="${g.id}" ${V.open?.has(g.id) ? "open" : ""}><summary><span>${esc(g.naam)}</span><span class="cnt ${n?"on":""}">${n ? `${n} ingevuld` : `${arts.length} artikelen`}</span></summary>${arts.map(artRij).join("")}</details>`; }).join("");
 }
+function lsRegels(){
+  const r = [];
+  for(const [id,e] of Object.entries(S.ls.loc||{})){ const o = S.loc[id]; if(o) r.push({soort:"loc", id, o, extra:e||{}, prijs:num(o.prijs)}); }
+  for(const [id,e] of Object.entries(S.ls.spr||{})){ const o = S.spr[id]; if(o) r.push({soort:"spr", id, o, extra:e||{}, prijs:num(o.honorarium)+num(o.reiskosten)}); }
+  return r;
+}
+const lsKosten = () => lsRegels().reduce((t,r) => t + r.prijs, 0);
+const inMandLS = (soort, id) => !!S.ls[soort]?.[id];
+function zetInMandLS(soort, id, extra){
+  const o = (soort==="loc" ? S.loc : S.spr)[id]; if(!o) return;
+  S.ls[soort] ||= {}; S.ls[soort][id] = extra || {}; bewaarMand();
+  toast(`${o.naam} in je winkelmandje`);
+}
 function samenvattingHtml(){
-  const snel = Object.entries(S.snel).filter(([a,q]) => num(q)>0 && ART[a]), mand = mandRegels();
-  if(!snel.length && !mand.length) return `<p class="empty" style="margin:0">Nog niets gekozen. Vul links aantallen in, kies een pakket of shop in de catalogus.</p>`;
-  const tot = snel.reduce((t,[a,q]) => t + minPrijs(a)*num(q), 0) + mand.reduce((t,{p,q}) => t + num(p.prijs)*q, 0);
+  const snel = Object.entries(S.snel).filter(([a,q]) => num(q)>0 && ART[a]), mand = mandRegels(), ls = lsRegels();
+  if(!snel.length && !mand.length && !ls.length) return `<p class="empty" style="margin:0">Nog niets gekozen. Vul links aantallen in, kies een pakket of shop in de catalogus.</p>`;
+  const tot = snel.reduce((t,[a,q]) => t + minPrijs(a)*num(q), 0) + mand.reduce((t,{p,q}) => t + num(p.prijs)*q, 0) + lsKosten();
   const verz = snel.reduce((t,[a,q]) => t + gemVerz(a)*num(q), 0) + mand.reduce((t,{p,q}) => t + num(p.verz)*q, 0);
   return `<div class="sumlist">${snel.map(([a,q]) => `<div class="srow"><span><b>${esc(artNaam(a))}</b><small>tool kiest leverancier</small></span><input type="number" min="0" value="${num(q)}" data-si="${a}" aria-label="aantal ${esc(artNaam(a))}"><button class="x" data-sx="${a}" aria-label="verwijderen">×</button></div>`).join("")}
-    ${mand.map(({p,q}) => `<div class="srow"><span><b>${esc(p.naam||artNaam(p.art))}</b><small>${esc(lev(p.lev).naam)} · jouw keuze</small></span><input type="number" min="0" value="${q}" data-mi="${esc(p.id)}" aria-label="aantal"><button class="x" data-mx="${esc(p.id)}" aria-label="verwijderen">×</button></div>`).join("")}</div>
-    <div class="est"><span>Indicatie vanaf <b>${eur0(tot)}</b> <small>excl. transport</small></span><span>Te verzekeren ± <b>${eur0(verz)}</b></span></div>
+    ${mand.map(({p,q}) => `<div class="srow"><span><b>${esc(p.naam||artNaam(p.art))}</b><small>${esc(lev(p.lev).naam)} · jouw keuze</small></span><input type="number" min="0" value="${q}" data-mi="${esc(p.id)}" aria-label="aantal"><button class="x" data-mx="${esc(p.id)}" aria-label="verwijderen">×</button></div>`).join("")}
+    ${ls.map(r => `<div class="srow"><span><b>${esc(r.o.naam)}</b><small>${r.soort==="loc" ? "Locatie"+(r.extra.gasten ? " · "+num(r.extra.gasten)+" gasten" : "") : esc(r.o.rol||"Spreker")+(r.extra.duur ? " · "+esc(r.extra.duur) : "")}</small></span><span class="lsprijs">${eur0(r.prijs)}</span><button class="x" data-lsx="${r.soort}:${esc(r.id)}" aria-label="verwijderen">×</button></div>`).join("")}</div>
+    <div class="est"><span>Indicatie vanaf <b>${eur0(tot)}</b> <small>${(snel.length||mand.length) ? "excl. transport" : ""}</small></span>${verz ? `<span>Te verzekeren ± <b>${eur0(verz)}</b></span>` : ""}</div>
     <button class="linkbtn" id="alles-weg">Alles leegmaken</button>`;
 }
 function rAanvraag(){
-  const iets = Object.values(S.snel).some(q => num(q)>0) || mandRegels().length;
+  const iets = Object.values(S.snel).some(q => num(q)>0) || mandRegels().length || lsRegels().length;
   const vorige = Object.values(S.proj).sort((a,b) => String(b.aangemaakt).localeCompare(String(a.aangemaakt))).slice(0, 12);
   return `<h1>Nieuwe aanvraag</h1><p class="sub">Zoek een artikel, open een groep of start met een pakket. De tool zoekt daarna de goedkoopste, de snelste en de beste combinatie van leveranciers.</p>
   <div class="two">
@@ -1053,17 +1073,17 @@ let samenObs = null;
 function volgSamenvatting(){
   if(samenObs) samenObs.disconnect();
   const doel = $("#samenv"); if(!doel || !window.IntersectionObserver) return;
-  samenObs = new IntersectionObserver(es => { zichtbaar.samenv = es.some(e => e.isIntersecting); const ms = $("#mobsum"); if(ms && V.page === "aanvraag"){ const n = Object.values(S.snel).filter(q => num(q)>0).length + mandRegels().length; ms.classList.toggle("hidden", !n || zichtbaar.samenv); } });
+  samenObs = new IntersectionObserver(es => { zichtbaar.samenv = es.some(e => e.isIntersecting); const ms = $("#mobsum"); if(ms && V.page === "aanvraag"){ const n = Object.values(S.snel).filter(q => num(q)>0).length + mandRegels().length + lsRegels().length; ms.classList.toggle("hidden", !n || zichtbaar.samenv); } });
   samenObs.observe(doel); const z = $("#zoek"); if(z) samenObs.observe(z);
 }
 function verversAanvraag(){
   const l = $("#artlijst"), sv = $("#samenv"), z = $("#zoek");
   if(l) l.innerHTML = lijstHtml();
   if(sv) sv.innerHTML = samenvattingHtml();
-  if(z) z.disabled = !(Object.values(S.snel).some(q => num(q)>0) || mandRegels().length);
-  const n = Object.values(S.snel).filter(q => num(q)>0).length + mandRegels().length, ms = $("#mobsum");
+  if(z){ const mat = Object.values(S.snel).some(q => num(q)>0) || mandRegels().length; z.disabled = !(mat || lsRegels().length); z.textContent = mat ? "Zoek de 3 beste opties" : "Maak project aan"; }
+  const n = Object.values(S.snel).filter(q => num(q)>0).length + mandRegels().length + lsRegels().length, ms = $("#mobsum");
   if(ms){ ms.classList.toggle("hidden", !n || V.page !== "aanvraag" || zichtbaar.samenv); $("#mobsumbtn").textContent = `Bekijk aanvraag · ${n} artikel${n===1?"":"en"}`; $("#mobsumbtn").onclick = () => { $("#samenv").scrollIntoView({behavior:"smooth", block:"start"}); }; }
-  const w = $("#alles-weg"); if(w) w.onclick = () => { S.snel = {}; S.mand = {}; bewaarMand(); verversAanvraag(); };
+  const w = $("#alles-weg"); if(w) w.onclick = () => { S.snel = {}; S.mand = {}; S.ls = {loc:{}, spr:{}}; bewaarMand(); verversAanvraag(); };
   bindDetails();
 }
 function zetSnel(a, v){ v = Math.max(0, Math.round(num(v))); if(v) S.snel[a] = v; else delete S.snel[a]; bewaarMand(); verversAanvraag(); }
@@ -1071,7 +1091,8 @@ function bindDetails(){ document.querySelectorAll("details.grp").forEach(d => d.
 na.aanvraag = () => {
   const app = $("#app");
   app.onclick = e => {
-    const b = e.target.closest("[data-sq],[data-sx],[data-mx],[data-pk],[data-vaak]"); if(!b) return;
+    const b = e.target.closest("[data-sq],[data-sx],[data-mx],[data-lsx],[data-pk],[data-vaak]"); if(!b) return;
+    if(b.dataset.lsx){ const [so, id] = b.dataset.lsx.split(":"); delete S.ls[so][id]; bewaarMand(); return verversAanvraag(); }
     if(b.dataset.sq){ const a=b.dataset.sq, q=num(S.snel[a]); return zetSnel(a, q + num(b.dataset.d)*(q>=10?10:1)); }
     if(b.dataset.sx) return zetSnel(b.dataset.sx, 0);
     if(b.dataset.mx){ delete S.mand[b.dataset.mx]; bewaarMand(); return verversAanvraag(); }
@@ -1092,7 +1113,7 @@ na.aanvraag = () => {
   verversAanvraag();
   if(opties && opties.sleutel === mandSleutel()) toonOpties();
 };
-const mandSleutel = () => JSON.stringify(S.mand) + JSON.stringify(S.snel) + "|" + (V.aDatum||"") + "|" + (V.aBudget??"");
+const mandSleutel = () => JSON.stringify(S.mand) + JSON.stringify(S.snel) + JSON.stringify(S.ls) + "|" + (V.aDatum||"") + "|" + (V.aBudget??"");
 
 function bereken(items, keuze){
   const regels = items.map((it,i) => { const o = keuze[i]; return {art:it.art, q:it.q, pid:o.id, lev:o.lev, naam:o.naam||artNaam(o.art), prijs:num(o.prijs), verz:num(o.verz), levertijd:num(o.levertijd), datum:o.datum, sub:num(o.prijs)*it.q, verzSub:num(o.verz)*it.q}; });
@@ -1104,7 +1125,11 @@ function bereken(items, keuze){
 }
 function zoek(){
   const regels = mandRegels(); const snel = Object.entries(S.snel).filter(([a,q]) => num(q)>0 && ART[a]);
-  if(!regels.length && !snel.length) return;
+  if(!regels.length && !snel.length){
+    if(!lsRegels().length) return;
+    opties = null;
+    return maakProject("ls");
+  }
   const budget = num(V.aBudget ?? 30000) || Infinity, dagen = werkdagenTot(V.aDatum);
   // per standaardartikel: totaal aantal + de leveranciers die je zelf koos
   const per = {};
@@ -1150,7 +1175,8 @@ function zoek(){
     }
     for(const [st, mag] of starts){ voeg(st); voeg(verbeter(st, mag)); }
   }
-  const binnen = combis.filter(c => c.totaal <= budget), pool = binnen.length ? binnen : combis;
+  const lsK = lsKosten();
+  const binnen = combis.filter(c => c.totaal + lsK <= budget), pool = binnen.length ? binnen : combis;
   const goedkoopst = [...pool].sort((a,b) => a.totaal-b.totaal || a.levertijd-b.levertijd)[0];
   const snelst = [...pool].sort((a,b) => a.levertijd-b.levertijd || a.totaal-b.totaal)[0];
   const mn = f => Math.min(...pool.map(f)), mx = f => Math.max(...pool.map(f));
@@ -1169,10 +1195,11 @@ function zoek(){
   $("#res").scrollIntoView({behavior:"smooth", block:"start"});
 }
 function toonOpties(){
-  const el = $("#res"); if(!el || !opties) return;
+  const el = $("#res"); if(!el || !opties || (!opties.fout && !opties.goedkoopst)) return;
   if(opties.fout){ el.innerHTML = `<div class="warn"><b>Niet alles is leverbaar bij bekende leveranciers:</b><br>${opties.fout.join("<br>")}<br><br>Pas aantallen of datum aan, of lees een nieuwe offerte in.</div>`; return; }
   const o = opties;
   el.innerHTML = `<h2>De 3 beste opties <span style="font:500 14px Inter;color:var(--muted)">· ${o.mogelijk > o.n ? `slim gezocht in ${o.mogelijk.toLocaleString("nl-NL")} mogelijke combinaties` : `${o.n.toLocaleString("nl-NL")} combinaties doorgerekend`}${o.budget<Infinity?` · ${o.binnen.toLocaleString("nl-NL")} kandidaten binnen budget`:""}</span></h2>
+  ${lsRegels().length ? `<div class="info">Inclusief ${lsRegels().map(r => esc(r.o.naam)).join(", ")} (${eur0(lsKosten())}). Die gaan mee in het project dat je maakt.</div>` : ""}
   ${o.overBudget ? `<div class="warn"><b>Geen enkele combinatie past binnen ${eur0(o.budget)}.</b> Hieronder de beste opties zonder budgetgrens.</div>` : ""}
   <div class="info">Prijzen komen uit eerdere offertes. Maak een project van een voorstel, dan staan de offerteaanvragen voor de leveranciers klaar om te controleren.</div>
   <div class="opts">
@@ -1184,12 +1211,13 @@ function toonOpties(){
 }
 function optie(key, titel, cls, c, uitleg){
   return `<div class="card opt ${cls}"><span class="tag">${titel}</span><p class="why">${uitleg}</p>
-  <div class="kpis"><div class="kpi"><span>Totaalprijs</span><b>${eur0(c.totaal)}</b></div><div class="kpi"><span>Levertijd</span><b>${wd(c.levertijd)}</b></div>
+  <div class="kpis"><div class="kpi"><span>Totaalprijs</span><b>${eur0(c.totaal + lsKosten())}</b></div><div class="kpi"><span>Levertijd</span><b>${wd(c.levertijd)}</b></div>
   <div class="kpi"><span>Leveranciers</span><b>${c.nLev}</b></div><div class="kpi"><span>Onze ervaring</span><b class="stars">${sterren(c.betr)}</b></div>
   <div class="kpi verz"><span>Te verzekeren waarde</span><b>${eur0(c.verzekerd)}</b></div></div>
   <div class="scroll"><table class="t"><thead><tr><th>Artikel</th><th>Leverancier</th><th class="n">Prijs</th></tr></thead><tbody>
   ${c.regels.map(r => `<tr><td>${r.q}× ${esc(artNaam(r.art))}</td><td>${esc(lev(r.lev).naam)}<br>${c.voorkeur?.[r.art]?.includes(r.lev) ? `<span class="pill p-mine">Jouw keuze</span> ` : ""}${lev(r.lev).gebruikt ? "" : `<span class="pill p-new">Nieuw</span> `}${isOud(r.datum) ? `<span class="pill p-old">Prijs ${fmtD(r.datum)}</span>` : ""}</td><td class="n">${eur0(r.sub)}</td></tr>`).join("")}
   ${c.levs.map(l => `<tr><td colspan="2" style="color:var(--muted)">${lev(l).levering===false ? "Zelf ophalen bij" : "Transport"} ${esc(lev(l).naam)}</td><td class="n">${eur0(lev(l).levering===false?0:lev(l).transport)}</td></tr>`).join("")}
+  ${lsRegels().map(r => `<tr><td colspan="2">${esc(r.o.naam)} <small style="color:var(--muted)">${r.soort==="loc"?"locatie":esc(String(r.o.rol||"spreker").toLowerCase())}</small></td><td class="n">${eur0(r.prijs)}</td></tr>`).join("")}
   </tbody></table></div>
   <button class="btn full" style="margin-top:14px" data-mk="${key}">Maak project van dit voorstel</button></div>`;
 }
@@ -1226,19 +1254,22 @@ const fotoOf = (o, svg) => o.fotoId && /^[A-Za-z0-9_\-.:]+$/.test(o.fotoId) ? `<
 const locBeeld = l => fotoOf(l, locSvg(l.type, l.kleur));
 const sprBeeld = sp => fotoOf(sp, sprSvg(sp));
 const ster = o => o.gebruikt && o.beoordeling!=null ? ` · <span class="stars">★</span> ${num(o.beoordeling).toLocaleString("nl-NL")}` : "";
+const mandKnop = (soort, id) => inMandLS(soort, id) ? `<button class="btn ghost sm padd inmand" data-addls="${soort}:${esc(id)}">✓ In mandje</button>` : `<button class="btn ghost sm padd" data-addls="${soort}:${esc(id)}">+ In mandje</button>`;
 function locKaart(l){
   return `<article class="pcard" data-loc="${esc(l.id)}"><div class="pimg">${locBeeld(l)}${l.gebruikt ? "" : `<span class="pbadge new">Nog niet geboekt</span>`}</div>
     <div class="pmeta"><div class="plev">${esc(l.plaats)} · ${esc(LOCTYPES[l.type]||l.type||"")}</div><div class="pname">${esc(l.naam)}</div>
     <div class="pprice">${eur0(l.prijs)} <small>/ dag</small></div>
     <div class="pfacts">tot ${num(l.staand)} staand · ${num(l.zittend)} zittend${ster(l)}</div>
-    ${l.laatstGeboekt ? `<div class="pfacts">Laatst geboekt ${fmtD(l.laatstGeboekt)} · ${(l.boekingen||[]).length}×</div>` : ""}</div></article>`;
+    ${l.laatstGeboekt ? `<div class="pfacts">Laatst geboekt ${fmtD(l.laatstGeboekt)} · ${(l.boekingen||[]).length}×</div>` : ""}</div>
+    ${mandKnop("loc", l.id)}</article>`;
 }
 function sprKaart(sp){
   return `<article class="pcard" data-spr="${esc(sp.id)}"><div class="pimg">${sprBeeld(sp)}${sp.gebruikt ? "" : `<span class="pbadge new">Nog niet geboekt</span>`}</div>
     <div class="pmeta"><div class="plev">${esc(sp.rol||"")} · ${esc((sp.onderwerpen||[]).slice(0,2).join(", "))}</div><div class="pname">${esc(sp.naam)}</div>
     <div class="pprice">${eur0(sp.honorarium)} <small>+ ${eur0(sp.reiskosten)} reiskosten</small></div>
     <div class="pfacts">${esc((sp.talen||[]).join(" / "))}${sp.regio ? " · "+esc(sp.regio) : ""}${ster(sp)}</div>
-    ${sp.laatstGeboekt ? `<div class="pfacts">Laatst geboekt ${fmtD(sp.laatstGeboekt)} · ${(sp.boekingen||[]).length}×</div>` : ""}</div></article>`;
+    ${sp.laatstGeboekt ? `<div class="pfacts">Laatst geboekt ${fmtD(sp.laatstGeboekt)} · ${(sp.boekingen||[]).length}×</div>` : ""}</div>
+    ${mandKnop("spr", sp.id)}</article>`;
 }
 const LSORT = {
   aanbevolen:["Aanbevolen", (a,b) => num(b.beoordeling)-num(a.beoordeling) || num(a.prijs)-num(b.prijs)],
@@ -1335,16 +1366,20 @@ function bindReview(col, o){
 }
 function projectKiezer(soort){
   const pr = Object.values(S.proj).sort((a,b) => String(b.aangemaakt).localeCompare(String(a.aangemaakt)));
-  return `<div class="card koppel"><h3>${soort==="loc" ? "Beschikbaarheid aanvragen" : "Boekingsaanvraag doen"}</h3>
-    <p style="margin:0 0 6px;color:var(--ink2);font-size:14px">Koppel aan een project. Er staat dan een aanvraagmail klaar om te controleren en goed te keuren.</p>
-    <label for="kp-proj">Project</label><select id="kp-proj"><option value="">+ Nieuw project</option>${pr.map(p => `<option value="${esc(p.id)}">${esc(p.naam)}${p.datum ? " · "+fmtD(p.datum) : ""}</option>`).join("")}</select>
+  const id = soort==="loc" ? V.loc : V.spr, e = S.ls[soort]?.[id];
+  return `<div class="card koppel"><h3>${soort==="loc" ? "Deze locatie boeken" : "Deze spreker boeken"}</h3>
+    ${soort==="loc" ? `<label for="kp-gasten" style="margin-top:4px">Aantal gasten</label><input type="number" id="kp-gasten" min="0" step="10" placeholder="bijv. 250" value="${esc(e?.gasten||"")}">` : `<label for="kp-duur" style="margin-top:4px">Gewenste duur / tijdslot</label><input type="text" id="kp-duur" placeholder="bijv. keynote van 45 minuten, 10.00 uur" value="${esc(e?.duur||"")}">`}
+    <button class="btn full" id="kp-mand" style="margin-top:14px">${e ? "✓ In winkelmandje · bijwerken" : "In winkelmandje"}</button>
+    ${e ? `<button class="btn ghost full" data-go="aanvraag" style="margin-top:8px">Naar je aanvraag</button>` : ""}
+    <div class="ofline"><span>of koppel direct aan een project</span></div>
+    <label for="kp-proj" style="margin-top:0">Project</label><select id="kp-proj"><option value="">+ Nieuw project</option>${pr.map(p => `<option value="${esc(p.id)}">${esc(p.naam)}${p.datum ? " · "+fmtD(p.datum) : ""}</option>`).join("")}</select>
     <div id="kp-nieuw"><label for="kp-naam">Projectnaam</label><input type="text" id="kp-naam" placeholder="bijv. Jubileumfeest 2027"><label for="kp-datum">Datum evenement</label><input type="date" id="kp-datum"></div>
-    ${soort==="loc" ? `<label for="kp-gasten">Aantal gasten</label><input type="number" id="kp-gasten" min="0" step="10" placeholder="bijv. 250">` : `<label for="kp-duur">Gewenste duur / tijdslot</label><input type="text" id="kp-duur" placeholder="bijv. keynote van 45 minuten, 10.00 uur">`}
-    <button class="btn full" id="kp-go" style="margin-top:14px">Toevoegen aan project</button></div>`;
+    <button class="btn ghost full" id="kp-go" style="margin-top:14px">Toevoegen aan project</button></div>`;
 }
 function bindKiezer(soort, o){
   const sel = $("#kp-proj"), nw = $("#kp-nieuw");
   sel.onchange = () => nw.classList.toggle("hidden", !!sel.value);
+  $("#kp-mand").onclick = () => { zetInMandLS(soort, o.id, soort==="loc" ? {gasten:num($("#kp-gasten").value)||null} : {duur:$("#kp-duur").value.trim()}); render(); };
   $("#kp-go").onclick = async () => {
     const extra = soort==="loc" ? {gasten:num($("#kp-gasten").value)||null} : {duur:$("#kp-duur").value.trim()};
     if(!sel.value && !$("#kp-naam").value.trim()) return toast("Geef het nieuwe project een naam");
@@ -1469,12 +1504,16 @@ Met vriendelijke groet,
 ${afz || "[naam]"}
 ${S.ws?.naam || "Isabeltijgers"}`;
 }
+function lsEntryMail(soort, o, p, extra, afz){
+  const entry = {prijs: soort==="loc" ? num(o.prijs) : num(o.honorarium) + num(o.reiskosten), status:"aangevraagd", ...(extra?.gasten ? {gasten:num(extra.gasten)} : {}), ...(extra?.duur ? {duur:extra.duur} : {})};
+  const mail = {aan:o.email||"", onderwerp:`${soort==="loc" ? "Beschikbaarheid locatie" : "Boekingsaanvraag"} ${p.naam}${p.datum ? " – "+fmtD(p.datum) : ""}`, tekst: soort==="loc" ? locMail(o, p, extra, afz) : sprMail(o, p, extra, afz), status:"concept"};
+  return {entry, mail};
+}
 async function koppelAanProject(soort, o, projId, nieuwNaam, datum, extra){
   const veld = soort==="loc" ? "locaties" : "sprekers", key = soort + "_" + o.id, afz = await naam(S.uid);
   let p = projId ? S.proj[projId] : null, nieuw = !p;
   if(nieuw) p = {id:nieuweId("PR"), naam:nieuwNaam, datum:datum||null, budget:null, type:"handmatig", aangemaakt:new Date().toISOString(), door:S.uid||null, regels:[], levs:[], transport:0, totaal:0, verzekerd:0, levertijd:0, mails:{}, locaties:{}, sprekers:{}};
-  const entry = {prijs: soort==="loc" ? num(o.prijs) : num(o.honorarium) + num(o.reiskosten), status:"aangevraagd", ...(extra?.gasten ? {gasten:extra.gasten} : {}), ...(extra?.duur ? {duur:extra.duur} : {})};
-  const mail = {aan:o.email||"", onderwerp:`${soort==="loc" ? "Beschikbaarheid locatie" : "Boekingsaanvraag"} ${p.naam}${p.datum ? " – "+fmtD(p.datum) : ""}`, tekst: soort==="loc" ? locMail(o, p, extra, afz) : sprMail(o, p, extra, afz), status:"concept"};
+  const {entry, mail} = lsEntryMail(soort, o, p, extra, afz);
   if(nieuw){ p[veld][o.id] = entry; p.mails[key] = mail; await put("projecten", p.id, p); }
   else await patch("projecten", p.id, {[veld]:{[o.id]:entry}, mails:{[key]:mail}});
   toast(`${o.naam} toegevoegd aan ${p.naam}. Controleer de aanvraagmail.`);
@@ -1515,15 +1554,16 @@ ${afzender || "[naam]"}
 ${S.ws?.naam || "Isabeltijgers"}`;
 }
 async function maakProject(key){
-  const c = opties[key]; if(!c) return;
+  const c = key === "ls" ? {regels:[], levs:[], transport:0, totaal:0, verzekerd:0, levertijd:0} : opties?.[key]; if(!c) return;
   const id = nieuweId("PR"), afzender = await naam(S.uid);
-  const p = {naam:(V.aNaam||"").trim() || "Project "+fmtD(vandaag()), datum:V.aDatum||null, budget:opties.budget<Infinity?opties.budget:null, type:key, aangemaakt:new Date().toISOString(), door:S.uid||null,
+  const p = {naam:(V.aNaam||"").trim() || "Project "+fmtD(vandaag()), datum:V.aDatum||null, budget: key==="ls" ? (num(V.aBudget)||null) : (opties?.budget<Infinity ? opties.budget : null), type:key, aangemaakt:new Date().toISOString(), door:S.uid||null,
     regels:c.regels.map(r => ({art:r.art,q:r.q,pid:r.pid,lev:r.lev,naam:r.naam,prijs:r.prijs,verz:r.verz,levertijd:r.levertijd,datum:r.datum||null})),
     levs:c.levs, transport:c.transport, totaal:c.totaal, verzekerd:c.verzekerd, levertijd:c.levertijd, mails:{}, locaties:{}, sprekers:{}};
   for(const l of c.levs){ const L = lev(l); p.mails[l] = {aan:L.email||"", onderwerp:`Offerteaanvraag ${p.naam}${p.datum?" – "+fmtD(p.datum):""}`, tekst:mailTekst(L, p.regels.filter(r=>r.lev===l), p, afzender), status:"concept"}; }
+  for(const r of lsRegels()){ const {entry, mail} = lsEntryMail(r.soort, r.o, p, r.extra, afzender); p[r.soort==="loc" ? "locaties" : "sprekers"][r.id] = entry; p.mails[r.soort + "_" + r.id] = mail; }
   await put("projecten", id, p);
-  S.mand = {}; S.snel = {}; bewaarMand(); opties = null;
-  toast("Project aangemaakt. Controleer de offerteaanvragen.");
+  S.mand = {}; S.snel = {}; S.ls = {loc:{}, spr:{}}; bewaarMand(); opties = null;
+  toast("Project aangemaakt. Controleer de aanvragen.");
   ga("projecten", {proj:id});
 }
 const extraKosten = p => [...Object.values(p.locaties||{}), ...Object.values(p.sprekers||{})].reduce((t,e) => t + num(e.prijs), 0);
