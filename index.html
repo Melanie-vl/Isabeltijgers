@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Isabeltijgers · Leveranciersbank</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -95,7 +95,7 @@ main{padding:28px 0 80px}
 .btn.full{width:100%}
 :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px}
-input[type=text],input[type=email],input[type=number],input[type=date],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=date],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
 textarea{min-height:120px;resize:vertical;line-height:1.5}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
@@ -213,6 +213,95 @@ table.t td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:to
 .toast.show{opacity:1}
 .hidden{display:none!important}
 @media(max-width:600px){table.t{font-size:13px}}
+
+/* ---- v5: header, account, locaties/sprekers, mobiel ---- */
+.hright{margin-left:auto;display:flex;align-items:center;gap:6px}
+.hright .cartbtn{margin-left:0}
+.iconbtn{background:none;border:0;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.iconbtn:hover{background:var(--sand)}
+.avatar{width:40px;height:40px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:700 14px Inter,sans-serif;display:grid;place-items:center;cursor:pointer;flex:none}
+.avatar.on,.avatar:hover{background:var(--coral)}
+.avatar.sm{width:36px;height:36px;font-size:13px;cursor:default}
+.mob-only{display:none}
+nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;padding:10px 12px}
+body.noacc #nav,body.noacc .hright .cartbtn,body.noacc .hright .iconbtn,body.noacc #tabbar,body.noacc #accbtn{display:none}
+.tabbar{display:none}
+.accwrap{max-width:560px;margin:0 auto}
+.accbanner{height:150px;border-radius:16px 16px 0 0;overflow:hidden;position:relative}
+.accbanner svg{position:absolute;inset:0;width:100%;height:100%}
+.acccard{border-radius:0 0 16px 16px;border-top:0}
+.acctabs{display:flex;gap:4px;background:var(--sand);border-radius:12px;padding:4px;margin-bottom:6px}
+.acctabs button{flex:1;border:0;background:none;border-radius:9px;min-height:42px;font-weight:600;cursor:pointer;color:var(--ink2)}
+.acctabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.accform fieldset{border:0;padding:0;margin:14px 0 0}
+.accform legend{font-size:14px;font-weight:600;margin-bottom:6px}
+.radio{display:flex;gap:10px;align-items:center;font-weight:500;margin:6px 0;min-height:36px}
+.radio input{width:20px;height:20px}
+.accnote{font-size:14px;color:var(--muted);margin:12px 0 0}
+.accerr{color:#b42318;font-weight:600;min-height:20px;margin:10px 0 0}
+.accgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.codebox{display:flex;gap:10px;align-items:center;background:var(--sand);border-radius:12px;padding:10px 12px}
+.codebox code{font:700 18px ui-monospace,Menlo,monospace;letter-spacing:1px;flex:1;overflow-wrap:anywhere}
+.lid{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #f2ede7}
+.lid small{display:block;color:var(--muted);font-size:13px}
+.bar{height:10px;background:var(--sand);border-radius:99px;overflow:hidden;margin:16px 0 8px}
+.bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .2s}
+.titelrij{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.filters{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.filtrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mini{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;font-size:14px;color:var(--ink2)}
+.mini input{width:130px;min-height:44px}
+.fac{display:inline-block;background:var(--sand);border-radius:99px;padding:3px 10px;margin:2px 4px 2px 0;font-size:13px;font-weight:600}
+.koppel{margin-top:16px}
+.formcard{max-width:760px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.kpi3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.projgrid{grid-template-columns:300px minmax(0,1fr)}
+.mobsum{display:none}
+@media(max-width:900px){
+  .two,.projgrid{grid-template-columns:1fr!important}
+  .plist{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+  .plist .card{flex:0 0 230px;margin:0}
+}
+@media(max-width:860px){
+  #nav,.desk-only{display:none!important}
+  .mob-only{display:grid}
+  .hbar{height:60px;flex-wrap:nowrap;padding:0}
+  .brand{font-size:19px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .tabbar button{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:54px;justify-content:center;color:var(--muted);font:600 11px Inter,sans-serif;cursor:pointer;border-radius:10px}
+  .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tabbar button.on{color:var(--coral-d)}
+  .tabbar button.on svg{stroke-width:2.2}
+  .tabbar b{position:absolute;top:4px;left:calc(50% + 6px);background:var(--coral);color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+  main{padding:18px 0 calc(110px + env(safe-area-inset-bottom))}
+  .mobsum{display:block;position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:29}
+  .mobsum.hidden{display:none}
+  .mobsum button{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:700 15px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
+  .toast{bottom:calc(140px + env(safe-area-inset-bottom))}
+  .titelrij .btn{width:100%}
+  .mode{font-size:12px;padding:5px 0;line-height:1.35}
+}
+@media(max-width:600px){
+  h1{font-size:28px}
+  .formgrid{grid-template-columns:1fr}
+  .kpi3{grid-template-columns:1fr 1fr}.kpi3 .kpi:first-child{grid-column:1/-1}
+  .banner{height:150px}.banner div{left:18px;bottom:16px}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pprice{font-size:16px}
+  .pcard .padd{width:100%}
+  .sortbox{margin-left:0;width:100%}.sortbox select{flex:1;width:auto}
+  .mini{width:100%}.mini input{flex:1;width:auto}
+  .card{padding:16px}
+  .accbanner{height:110px}
+  .mail textarea{min-height:200px}
+  .row .btn{flex:1 1 auto}
+  .crumb{white-space:nowrap;overflow-x:auto}
+  .tiles{gap:10px}
+}
+@media(max-width:380px){.pgrid{grid-template-columns:1fr}}
 @media print{header,.mode,.noprint{display:none!important}body{background:#fff}.card{border:0}}
 </style>
 </head>
@@ -220,20 +309,34 @@ table.t td{border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:to
 <header>
   <div class="wrap hbar">
     <div class="brand" data-go="catalogus">Isabel<span>tijgers</span></div>
-    <nav id="nav">
-      <button data-go="catalogus">Catalogus</button>
+    <nav id="nav" aria-label="Hoofdmenu">
+      <button data-go="catalogus">Materiaal</button>
+      <button data-go="locaties">Locaties</button>
+      <button data-go="sprekers">Sprekers</button>
       <button data-go="aanvraag">Nieuwe aanvraag</button>
       <button data-go="projecten">Projecten</button>
       <button data-go="inlezen">Offerte inlezen</button>
     </nav>
-    <button class="cartbtn" data-go="aanvraag" aria-label="Winkelmandje">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
-      <b id="cartcount" class="hidden">0</b>
-    </button>
+    <div class="hright">
+      <button class="iconbtn mob-only" data-go="inlezen" aria-label="Offerte inlezen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6m-3 3l3-3 3 3"/></svg></button>
+      <button class="cartbtn desk-only" data-go="aanvraag" aria-label="Winkelmandje">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
+        <b id="cartcount" class="hidden">0</b>
+      </button>
+      <button class="avatar" id="accbtn" data-go="account" aria-label="Account"><span id="accini">?</span></button>
+    </div>
   </div>
   <div class="mode hidden" id="mode"><div class="wrap" id="modetxt"></div></div>
 </header>
 <main><div class="wrap" id="app"><p class="empty">Laden…</p></div></main>
+<div class="mobsum hidden" id="mobsum"><button id="mobsumbtn"></button></div>
+<nav class="tabbar" id="tabbar" aria-label="Menu">
+  <button data-go="catalogus"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Materiaal</span></button>
+  <button data-go="locaties"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Locaties</span></button>
+  <button data-go="sprekers"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Sprekers</span></button>
+  <button data-go="aanvraag"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg><span>Aanvraag</span><b id="tbcount" class="hidden">0</b></button>
+  <button data-go="projecten"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Projecten</span></button>
+</nav>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="fotoinput" accept="image/*" class="hidden">
 
@@ -286,13 +389,38 @@ const PAKKETTEN = [
 /* Voorbeelddata voor als de gedeelde database niet beschikbaar is (bijv. buiten Claude geopend). */
 const DEMO = {"leveranciers":{"L1":{"naam":"Hekwerk Holland","email":"planning@hekwerkholland.example","telefoon":"020 123 4501","transport":350,"levering":true,"opbouw":"Ja, inbegrepen","gebruikt":true,"beoordeling":4.5,"notitie":"Altijd op tijd en de chauffeur hielp mee met plaatsen. Last-minute bestellingen zijn wel duurder.","laatstGebruikt":"2026-09-20"},"L2":{"naam":"Dranghek Direct","email":"verhuur@dranghekdirect.example","telefoon":"030 765 4321","transport":250,"levering":true,"opbouw":"Nee","gebruikt":true,"beoordeling":3.5,"notitie":"Goedkoop, maar bij Koningsdag waren twee hekken beschadigd bij levering.","laatstGebruikt":"2026-04-27"},"L3":{"naam":"Sanitair Events","email":"info@sanitairevents.example","telefoon":"010 555 1200","transport":300,"levering":true,"opbouw":"Ja, inclusief schoonmaakservice","gebruikt":true,"beoordeling":4.3,"notitie":"Schoonmaakservice tijdens het evenement was top. Plaats op tijd reserveren in de zomer.","laatstGebruikt":"2026-08-30"},"L4":{"naam":"Toiletverhuur Noord","email":"orders@toiletnoord.example","telefoon":"050 444 8800","transport":200,"levering":true,"opbouw":"Nee","gebruikt":true,"beoordeling":3,"notitie":"Goedkoop, maar te laat geleverd bij het festival in Zwolle. Alleen gebruiken met ruime marge.","laatstGebruikt":"2025-05-10"},"L5":{"naam":"PodiumPro Verhuur","email":"sales@podiumpro.example","telefoon":"040 222 9090","transport":600,"levering":true,"opbouw":"Ja, eigen opbouwploeg + keuringsrapport","gebruikt":true,"beoordeling":4.8,"notitie":"Zeer professioneel. Keuringsrapport werd vooraf gemaild, opbouw ging vlekkeloos.","laatstGebruikt":"2026-10-12"},"L6":{"naam":"EventRent Totaal","email":"offerte@eventrent.example","telefoon":"020 987 6543","transport":450,"levering":true,"opbouw":"Tegen meerprijs","gebruikt":true,"beoordeling":4,"notitie":"Alles bij één partij, makkelijk schakelen. Iets duurder per stuk.","laatstGebruikt":"2026-11-08"},"L7":{"naam":"Hekkenland Utrecht","email":"info@hekkenland.example","telefoon":"030 300 3030","transport":300,"levering":true,"opbouw":"Ja, tegen meerprijs","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Offerte opgevraagd in november 2026.","laatstGebruikt":null},"L8":{"naam":"Fris Sanitair","email":"verhuur@frissanitair.example","telefoon":"070 360 3600","transport":275,"levering":true,"opbouw":"Ja","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Aangeraden door een collega-bureau.","laatstGebruikt":null},"L9":{"naam":"StageCraft BV","email":"hallo@stagecraft.example","telefoon":"024 240 2400","transport":550,"levering":true,"opbouw":"Ja, inclusief keuring","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Nieuw bedrijf, scherpe prijzen.","laatstGebruikt":null},"L10":{"naam":"Ophaal Verhuur Amsterdam","email":"balie@ophaalverhuur.example","telefoon":"020 600 6000","transport":0,"levering":false,"opbouw":"Nee, zelf ophalen in Amsterdam-Noord","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Alleen zelf ophalen, wel direct beschikbaar.","laatstGebruikt":null},"L11":{"naam":"Licht & Truss Verhuur","email":"planning@lichtentruss.example","telefoon":"020 711 7100","transport":275,"levering":true,"opbouw":"Ja, met technicus (meerprijs)","gebruikt":true,"beoordeling":4.4,"notitie":"Snelle levering, de technicus dacht goed mee over de stroomverdeling.","laatstGebruikt":"2026-10-25"},"L12":{"naam":"Meubelverhuur De Stal","email":"info@destalverhuur.example","telefoon":"023 512 1200","transport":225,"levering":true,"opbouw":"Ja, inclusief neerzetten","gebruikt":true,"beoordeling":4.6,"notitie":"Mooie, verzorgde spullen. Eén keer een beschadigde loungebank, die werd direct vervangen.","laatstGebruikt":"2026-11-14"},"L13":{"naam":"Tentenverhuur Holland","email":"verhuur@tentenholland.example","telefoon":"0252 41 4100","transport":350,"levering":true,"opbouw":"Ja, eigen opbouwploeg","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Offerte opgevraagd voor het bruiloftseizoen 2027.","laatstGebruikt":null},"L14":{"naam":"Groen & Sfeer","email":"hallo@groenensfeer.example","telefoon":"06 1234 5678","transport":150,"levering":true,"opbouw":"Ja, styling op locatie mogelijk","gebruikt":false,"beoordeling":null,"notitie":"Nog niet mee gewerkt. Gevonden via Instagram.","laatstGebruikt":null}},"producten":{"P01":{"lev":"L1","art":"hek","naam":"Bouwhek 3,5 m verzinkt","prijs":4.5,"verz":85,"levertijd":3,"voorraad":1000,"afmetingen":"350 × 200 cm, 18 kg","beschrijving":"Inclusief betonvoet en koppelklem.","datum":"2026-09-12","kleur":"#b9c0c8"},"P02":{"lev":"L2","art":"hek","naam":"Bouwhek standaard","prijs":3.8,"verz":80,"levertijd":7,"voorraad":600,"afmetingen":"350 × 200 cm, 17 kg","beschrijving":"Klemmen apart te huren.","datum":"2026-05-20","kleur":"#a9b1ba"},"P03":{"lev":"L6","art":"hek","naam":"Bouwhek met doek-optie","prijs":5.1,"verz":90,"levertijd":2,"voorraad":300,"afmetingen":"350 × 200 cm","beschrijving":"Optioneel met bedrukt hekwerkdoek.","datum":"2026-11-03","kleur":"#c9ced4"},"P04":{"lev":"L7","art":"hek","naam":"Bouwhek zwaar","prijs":4.2,"verz":85,"levertijd":4,"voorraad":800,"afmetingen":"350 × 200 cm, 20 kg","beschrijving":"Extra zware buis, geschikt voor wind.","datum":"2026-11-20","kleur":"#9da6b0"},"P05":{"lev":"L10","art":"hek","naam":"Bouwhek (ophalen)","prijs":3.4,"verz":80,"levertijd":1,"voorraad":250,"afmetingen":"350 × 200 cm","beschrijving":"Zelf ophalen, direct beschikbaar.","datum":"2026-10-15","kleur":"#b0b7bf"},"P06":{"lev":"L1","art":"dranghek","naam":"Dranghek gegalvaniseerd","prijs":3.95,"verz":70,"levertijd":3,"voorraad":500,"afmetingen":"250 × 110 cm","beschrijving":"Koppelbaar, platte voeten.","datum":"2026-09-12","kleur":"#c3c8ce"},"P07":{"lev":"L2","art":"dranghek","naam":"Dranghek","prijs":3.2,"verz":65,"levertijd":7,"voorraad":800,"afmetingen":"250 × 110 cm","beschrijving":"","datum":"2026-05-20","kleur":"#b5bbc2"},"P08":{"lev":"L6","art":"dranghek","naam":"Dranghek geel","prijs":4.4,"verz":75,"levertijd":2,"voorraad":200,"afmetingen":"250 × 110 cm","beschrijving":"Gele uitvoering, goed zichtbaar.","datum":"2026-11-03","kleur":"#e3b43a"},"P09":{"lev":"L7","art":"dranghek","naam":"Dranghek","prijs":3.6,"verz":68,"levertijd":4,"voorraad":400,"afmetingen":"250 × 110 cm","beschrijving":"","datum":"2026-11-20","kleur":"#c3c8ce"},"P10":{"lev":"L1","art":"poort","naam":"Toegangspoort dubbel","prijs":45,"verz":650,"levertijd":5,"voorraad":10,"afmetingen":"400 × 200 cm","beschrijving":"Afsluitbaar met hangslot.","datum":"2026-09-12","kleur":"#b9c0c8"},"P11":{"lev":"L2","art":"poort","naam":"Poort","prijs":39,"verz":600,"levertijd":7,"voorraad":6,"afmetingen":"400 × 200 cm","beschrijving":"","datum":"2025-06-02","kleur":"#a9b1ba"},"P12":{"lev":"L6","art":"poort","naam":"Poort met banner","prijs":55,"verz":700,"levertijd":2,"voorraad":4,"afmetingen":"400 × 220 cm","beschrijving":"Inclusief 'Ingang'-banner.","datum":"2026-11-03","kleur":"#c9ced4"},"P13":{"lev":"L7","art":"poort","naam":"Rijpoort","prijs":42,"verz":640,"levertijd":4,"voorraad":8,"afmetingen":"400 × 200 cm","beschrijving":"","datum":"2026-11-20","kleur":"#9da6b0"},"P14":{"lev":"L3","art":"dixie","naam":"Dixie blauw","prijs":65,"verz":1000,"levertijd":5,"voorraad":120,"afmetingen":"110 × 110 × 230 cm","beschrijving":"Met handenwasser.","datum":"2026-08-14","kleur":"#2f6db5"},"P15":{"lev":"L4","art":"dixie","naam":"Dixie groen","prijs":55,"verz":950,"levertijd":10,"voorraad":80,"afmetingen":"110 × 110 × 225 cm","beschrijving":"","datum":"2025-04-22","kleur":"#3d8a4f"},"P16":{"lev":"L6","art":"dixie","naam":"Dixie grijs","prijs":79,"verz":1100,"levertijd":2,"voorraad":40,"afmetingen":"115 × 115 × 230 cm","beschrijving":"Inclusief toiletpapier en zeep.","datum":"2026-11-03","kleur":"#6f7782"},"P17":{"lev":"L8","art":"dixie","naam":"Dixie fris","prijs":62,"verz":1000,"levertijd":4,"voorraad":150,"afmetingen":"110 × 110 × 230 cm","beschrijving":"Met spiegel en handenwasser.","datum":"2026-11-18","kleur":"#2a9a9a"},"P18":{"lev":"L3","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":110,"verz":1800,"levertijd":5,"voorraad":20,"afmetingen":"160 × 160 × 230 cm","beschrijving":"Rolstoeltoegankelijk.","datum":"2026-08-14","kleur":"#2f6db5"},"P19":{"lev":"L4","art":"dixie_mv","naam":"Mindervaliden-toilet","prijs":95,"verz":1700,"levertijd":10,"voorraad":10,"afmetingen":"155 × 155 × 225 cm","beschrijving":"","datum":"2025-04-22","kleur":"#3d8a4f"},"P20":{"lev":"L6","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":120,"verz":1900,"levertijd":2,"voorraad":6,"afmetingen":"160 × 160 × 230 cm","beschrijving":"","datum":"2026-11-03","kleur":"#6f7782"},"P21":{"lev":"L8","art":"dixie_mv","naam":"Dixie mindervaliden","prijs":105,"verz":1800,"levertijd":4,"voorraad":15,"afmetingen":"160 × 160 × 230 cm","beschrijving":"","datum":"2026-11-18","kleur":"#2a9a9a"},"P22":{"lev":"L3","art":"toiletunit","naam":"Toiletwagen 2+2","prijs":395,"verz":14000,"levertijd":10,"voorraad":8,"afmetingen":"600 × 240 cm","beschrijving":"2 dames, 2 heren + urinoir. Stroom nodig.","datum":"2026-08-14","kleur":"#2f6db5"},"P23":{"lev":"L8","art":"toiletunit","naam":"Luxe toiletwagen","prijs":360,"verz":13500,"levertijd":7,"voorraad":5,"afmetingen":"550 × 240 cm","beschrijving":"Met verlichting en muziek.","datum":"2026-11-18","kleur":"#2a9a9a"},"P24":{"lev":"L5","art":"podium64","naam":"Podium 6×4 m","prijs":1150,"verz":16000,"levertijd":6,"voorraad":4,"afmetingen":"600 × 400 cm, hoogte 100 cm","beschrijving":"Inclusief rok en opbouw.","datum":"2026-10-01","kleur":"#2c3038"},"P25":{"lev":"L6","art":"podium64","naam":"Podium 6×4 m","prijs":1450,"verz":18000,"levertijd":4,"voorraad":2,"afmetingen":"600 × 400 cm, hoogte 80–120 cm","beschrijving":"In hoogte verstelbaar.","datum":"2026-11-03","kleur":"#33363e"},"P26":{"lev":"L9","art":"podium64","naam":"Podium 6×4 m","prijs":1050,"verz":15500,"levertijd":8,"voorraad":3,"afmetingen":"600 × 400 cm, hoogte 100 cm","beschrijving":"","datum":"2026-11-25","kleur":"#262a31"},"P27":{"lev":"L5","art":"podium86","naam":"Podium 8×6 m met overkapping","prijs":2100,"verz":28000,"levertijd":6,"voorraad":3,"afmetingen":"800 × 600 cm, hoogte 120 cm","beschrijving":"Inclusief dak en truss.","datum":"2026-10-01","kleur":"#2c3038"},"P28":{"lev":"L9","art":"podium86","naam":"Podium 8×6 m","prijs":1900,"verz":26000,"levertijd":8,"voorraad":2,"afmetingen":"800 × 600 cm","beschrijving":"Dak tegen meerprijs.","datum":"2026-11-25","kleur":"#262a31"},"P29":{"lev":"L5","art":"trap","naam":"Podiumtrap","prijs":75,"verz":850,"levertijd":6,"voorraad":10,"afmetingen":"5 treden, 100 cm hoog","beschrijving":"Met leuning.","datum":"2026-10-01","kleur":"#3a3f48"},"P30":{"lev":"L6","art":"trap","naam":"Trap verstelbaar","prijs":95,"verz":900,"levertijd":4,"voorraad":6,"afmetingen":"4–6 treden","beschrijving":"","datum":"2026-11-03","kleur":"#444a54"},"P31":{"lev":"L9","art":"trap","naam":"Podiumtrap","prijs":70,"verz":800,"levertijd":8,"voorraad":8,"afmetingen":"5 treden","beschrijving":"","datum":"2026-11-25","kleur":"#30353d"},"P32":{"lev":"L1","art":"hekdoek","naam":"Hekwerkdoek met eigen print","prijs":6.5,"verz":45,"levertijd":10,"voorraad":400,"afmetingen":"340 × 175 cm","beschrijving":"Bedrukken duurt ongeveer 8 werkdagen.","datum":"2026-09-12","kleur":"#1f2430"},"P33":{"lev":"L6","art":"hekdoek","naam":"Hekwerkdoek zwart","prijs":4.0,"verz":30,"levertijd":2,"voorraad":300,"afmetingen":"340 × 175 cm","beschrijving":"Effen zwart, zonder print.","datum":"2026-11-03","kleur":"#2c3038"},"P34":{"lev":"L3","art":"handenwas","naam":"Handenwasunit","prijs":85,"verz":1200,"levertijd":5,"voorraad":30,"afmetingen":"60 × 60 × 140 cm","beschrijving":"2 kranen, inclusief zeep en papier.","datum":"2026-08-14","kleur":"#2f6db5"},"P35":{"lev":"L8","art":"handenwas","naam":"Handenwasunit","prijs":79,"verz":1150,"levertijd":4,"voorraad":25,"afmetingen":"60 × 60 × 140 cm","beschrijving":"","datum":"2026-11-18","kleur":"#2a9a9a"},"P36":{"lev":"L5","art":"truss","naam":"Vierkant truss 3 m (F34)","prijs":25,"verz":600,"levertijd":6,"voorraad":80,"afmetingen":"300 × 29 × 29 cm","beschrijving":"Inclusief koppelstukken.","datum":"2026-10-01","kleur":"#aeb4bb"},"P37":{"lev":"L11","art":"truss","naam":"Truss 3 m","prijs":22,"verz":580,"levertijd":3,"voorraad":120,"afmetingen":"300 × 29 × 29 cm","beschrijving":"","datum":"2026-11-10","kleur":"#b9c0c8"},"P38":{"lev":"L9","art":"truss","naam":"Truss 3 m","prijs":20,"verz":550,"levertijd":8,"voorraad":60,"afmetingen":"300 × 29 × 29 cm","beschrijving":"","datum":"2026-11-25","kleur":"#a3a9b0"},"P39":{"lev":"L11","art":"spot","naam":"LED-spot RGBW op statief","prijs":18,"verz":450,"levertijd":3,"voorraad":150,"afmetingen":"statief tot 3 m","beschrijving":"DMX-aansturing mogelijk.","datum":"2026-11-10","kleur":"#2b2d31"},"P40":{"lev":"L6","art":"spot","naam":"LED-spot op statief","prijs":22,"verz":480,"levertijd":2,"voorraad":60,"afmetingen":"statief tot 2,5 m","beschrijving":"","datum":"2026-11-03","kleur":"#33363e"},"P41":{"lev":"L11","art":"lichtsnoer","naam":"Prikkabel 50 m warm wit","prijs":45,"verz":350,"levertijd":3,"voorraad":40,"afmetingen":"50 m, 50 lampjes","beschrijving":"Buitengeschikt (IP65).","datum":"2026-11-10","kleur":"#ffd166"},"P42":{"lev":"L12","art":"lichtsnoer","naam":"Prikkabel 25 m","prijs":30,"verz":220,"levertijd":4,"voorraad":30,"afmetingen":"25 m, 25 lampjes","beschrijving":"","datum":"2026-10-20","kleur":"#ffe08a"},"P43":{"lev":"L11","art":"aggregaat","naam":"Aggregaat 20 kVA stil","prijs":195,"verz":9000,"levertijd":3,"voorraad":6,"afmetingen":"180 × 90 × 120 cm","beschrijving":"Inclusief verdeelkast, exclusief diesel.","datum":"2026-11-10","kleur":"#3d8a4f"},"P44":{"lev":"L6","art":"aggregaat","naam":"Aggregaat 20 kVA","prijs":220,"verz":9500,"levertijd":2,"voorraad":4,"afmetingen":"180 × 90 × 120 cm","beschrijving":"","datum":"2026-11-03","kleur":"#e0a31a"},"P45":{"lev":"L12","art":"statafel","naam":"Statafel met stretchhoes","prijs":9.5,"verz":120,"levertijd":4,"voorraad":300,"afmetingen":"Ø 80 cm, hoogte 110 cm","beschrijving":"Hoes in zwart of wit.","datum":"2026-10-20","kleur":"#1f2430"},"P46":{"lev":"L6","art":"statafel","naam":"Statafel wit","prijs":11,"verz":130,"levertijd":2,"voorraad":150,"afmetingen":"Ø 80 cm, hoogte 110 cm","beschrijving":"","datum":"2026-11-03","kleur":"#f1efea"},"P47":{"lev":"L13","art":"statafel","naam":"Statafel met hoes","prijs":8.75,"verz":110,"levertijd":5,"voorraad":200,"afmetingen":"Ø 80 cm","beschrijving":"","datum":"2026-11-22","kleur":"#1f2430"},"P48":{"lev":"L12","art":"bank","naam":"Biergarnituur (tafel + 2 banken)","prijs":14,"verz":180,"levertijd":4,"voorraad":200,"afmetingen":"220 × 70 cm","beschrijving":"Zitplaats voor 8 personen.","datum":"2026-10-20","kleur":"#b07a45"},"P49":{"lev":"L13","art":"bank","naam":"Biergarnituur","prijs":12.5,"verz":170,"levertijd":5,"voorraad":300,"afmetingen":"220 × 50 cm","beschrijving":"","datum":"2026-11-22","kleur":"#a06c3c"},"P50":{"lev":"L12","art":"lounge","naam":"Loungeset steigerhout","prijs":85,"verz":1500,"levertijd":4,"voorraad":20,"afmetingen":"bank + 2 stoelen + tafel","beschrijving":"Inclusief kussens.","datum":"2026-10-20","kleur":"#c9b79c"},"P51":{"lev":"L14","art":"lounge","naam":"Loungeset rotan","prijs":95,"verz":1700,"levertijd":6,"voorraad":12,"afmetingen":"bank + 2 stoelen + tafel","beschrijving":"","datum":"2026-11-28","kleur":"#b89b72"},"P52":{"lev":"L12","art":"bar","naam":"Bar-element steigerhout","prijs":65,"verz":900,"levertijd":4,"voorraad":15,"afmetingen":"200 × 60 × 110 cm","beschrijving":"Koppelbaar.","datum":"2026-10-20","kleur":"#8a6a48"},"P53":{"lev":"L6","art":"bar","naam":"Bar-element LED","prijs":85,"verz":1300,"levertijd":2,"voorraad":10,"afmetingen":"200 × 60 × 110 cm","beschrijving":"Verlichte voorkant.","datum":"2026-11-03","kleur":"#2c3038"},"P54":{"lev":"L12","art":"vloerkleed","naam":"Vloerkleed vintage","prijs":45,"verz":600,"levertijd":4,"voorraad":25,"afmetingen":"300 × 400 cm","beschrijving":"","datum":"2026-10-20","kleur":"#a4553a"},"P55":{"lev":"L14","art":"vloerkleed","naam":"Jute vloerkleed","prijs":35,"verz":450,"levertijd":6,"voorraad":40,"afmetingen":"300 × 400 cm","beschrijving":"","datum":"2026-11-28","kleur":"#c8a97a"},"P56":{"lev":"L14","art":"plant","naam":"Olijfboom in pot (2 m)","prijs":35,"verz":400,"levertijd":6,"voorraad":60,"afmetingen":"hoogte 200 cm","beschrijving":"Inclusief sierpot.","datum":"2026-11-28","kleur":"#6f8a4a"},"P57":{"lev":"L12","art":"plant","naam":"Kentia palm","prijs":25,"verz":300,"levertijd":4,"voorraad":30,"afmetingen":"hoogte 180 cm","beschrijving":"","datum":"2026-10-20","kleur":"#4f7a3a"},"P58":{"lev":"L13","art":"partytent","naam":"Partytent 3 × 6 m","prijs":120,"verz":1800,"levertijd":5,"voorraad":25,"afmetingen":"300 × 600 cm","beschrijving":"Inclusief zijwanden en verzwaring.","datum":"2026-11-22","kleur":"#f4f2ee"},"P59":{"lev":"L6","art":"partytent","naam":"Partytent 3 × 6 m","prijs":145,"verz":2000,"levertijd":2,"voorraad":10,"afmetingen":"300 × 600 cm","beschrijving":"","datum":"2026-11-03","kleur":"#f4f2ee"},"P60":{"lev":"L10","art":"partytent","naam":"Partytent (ophalen)","prijs":85,"verz":1600,"levertijd":1,"voorraad":15,"afmetingen":"300 × 600 cm","beschrijving":"Zelf ophalen.","datum":"2026-10-15","kleur":"#eceae5"},"P61":{"lev":"L13","art":"stretchtent","naam":"Stretchtent 10 × 15 m","prijs":750,"verz":12000,"levertijd":8,"voorraad":4,"afmetingen":"1000 × 1500 cm","beschrijving":"Inclusief opbouw.","datum":"2026-11-22","kleur":"#d9cbb3"},"P62":{"lev":"L6","art":"stretchtent","naam":"Stretchtent 10 × 15 m","prijs":890,"verz":13000,"levertijd":4,"voorraad":2,"afmetingen":"1000 × 1500 cm","beschrijving":"","datum":"2026-11-03","kleur":"#cfc2ad"},"P63":{"lev":"L13","art":"parasol","naam":"Parasol 3 m","prijs":40,"verz":500,"levertijd":5,"voorraad":30,"afmetingen":"Ø 300 cm","beschrijving":"Inclusief voet.","datum":"2026-11-22","kleur":"#f3615a"},"P64":{"lev":"L12","art":"parasol","naam":"Parasol 3,5 m naturel","prijs":45,"verz":550,"levertijd":4,"voorraad":20,"afmetingen":"Ø 350 cm","beschrijving":"","datum":"2026-10-20","kleur":"#e9dcc3"}}};
 
+/* Voorbeeldlocaties en -sprekers (verzonnen) */
+const LOCTYPES = {loods:"Loods / industrieel", landgoed:"Landgoed", kasteel:"Kasteel", strand:"Strand", theater:"Theater / zaal", hotel:"Hotel / congres", kas:"Kas / groen"};
+const SPRROL = ["Spreker","Dagvoorzitter","Artiest"];
+const DEMO_LOC = {
+  LO1:{naam:"De Gieterij", plaats:"Haarlem", adres:"Oudeweg 91, Haarlem", type:"loods", staand:600, zittend:350, prijs:3500, prijsInfo:"Per dag, excl. catering", faciliteiten:["Eigen catering","Licht & geluid","Parkeren","Laadperron"], contact:"Eva (events)", email:"events@degieterij.example", telefoon:"023 555 0101", gebruikt:true, beoordeling:4.6, notitie:"Prachtige ruwe hal en een flexibel team. Let op: geluidsgrens om 23.00 uur.", laatstGeboekt:"2026-09-19", boekingen:[{datum:"2026-09-19", project:"Personeelsfeest najaar", prijs:3400},{datum:"2025-11-28", project:"Eindejaarsborrel 2025", prijs:3200}], kleur:"#8a4b3a"},
+  LO2:{naam:"Landgoed Zonnehoeve", plaats:"Doorn", adres:"Zonnelaan 4, Doorn", type:"landgoed", staand:250, zittend:160, prijs:4200, prijsInfo:"Per dag, incl. tuin", faciliteiten:["Tuin","Catering in huis","Bruidssuite","Parkeren"], contact:"Familie Verhoef", email:"info@zonnehoeve.example", telefoon:"0343 41 0000", gebruikt:true, beoordeling:4.8, notitie:"Top voor bruiloften en heidagen. Vroeg boeken: de zomer zit snel vol.", laatstGeboekt:"2026-06-13", boekingen:[{datum:"2026-06-13", project:"Buitenbruiloft juni", prijs:4200},{datum:"2025-09-05", project:"Heidag directie", prijs:2800}], kleur:"#e9e2d3"},
+  LO3:{naam:"Strandpaviljoen Zuid", plaats:"Zandvoort", adres:"Strandweg 12, Zandvoort", type:"strand", staand:400, zittend:220, prijs:2800, prijsInfo:"Per dagdeel, excl. catering", faciliteiten:["Terras","Eigen catering","Geluid","Strandopgang"], contact:"Rick", email:"events@paviljoenzuid.example", telefoon:"023 571 0000", gebruikt:true, beoordeling:4.1, notitie:"Sfeervol, maar de wind kan roet in het eten gooien. Regel altijd een plan B binnen.", laatstGeboekt:"2026-07-03", boekingen:[{datum:"2026-07-03", project:"Zomerborrel", prijs:2600}], kleur:"#d9b382"},
+  LO4:{naam:"Zaal Oost", plaats:"Amsterdam", adres:"Oostpark 8, Amsterdam", type:"theater", staand:500, zittend:420, prijs:5200, prijsInfo:"Per dag, incl. techniek", faciliteiten:["Theaterstoelen","Podium","Licht & geluid","Garderobe","Foyer"], contact:"Bookings", email:"bookings@zaaloost.example", telefoon:"020 555 0400", gebruikt:true, beoordeling:3.9, notitie:"Goede techniek, wel duur bij uitloop. Leg afspraken over de eindtijd vast.", laatstGeboekt:"2026-03-12", boekingen:[{datum:"2026-03-12", project:"Congres voorjaar", prijs:5600}], kleur:"#8f2d3a"},
+  LO5:{naam:"Kasteel Wijckerhof", plaats:"Valkenburg", adres:"Kasteellaan 1, Valkenburg", type:"kasteel", staand:300, zittend:180, prijs:6500, prijsInfo:"Per dag, incl. rondleiding", faciliteiten:["Ridderzaal","Binnenplaats","Overnachtingen"], contact:"Secretariaat", email:"events@wijckerhof.example", telefoon:"043 601 0000", gebruikt:false, beoordeling:null, notitie:"Nog niet geboekt. Rondleiding gehad in oktober 2026, erg mooi.", laatstGeboekt:null, boekingen:[], kleur:"#b8ad9a"},
+  LO6:{naam:"Hotel Het Spoor", plaats:"Amersfoort", adres:"Stationsplein 3, Amersfoort", type:"hotel", staand:350, zittend:280, prijs:3900, prijsInfo:"Zaalhuur per dag, excl. catering", faciliteiten:["Overnachtingen","Break-outruimtes","Bij het station","Beamers"], contact:"Sales", email:"meetings@hetspoor.example", telefoon:"033 460 0000", gebruikt:false, beoordeling:null, notitie:"Nog niet geboekt. Handig voor congressen: naast het station.", laatstGeboekt:null, boekingen:[], kleur:"#3c5a73"},
+  LO7:{naam:"De Kas Westland", plaats:"Naaldwijk", adres:"Glaslaan 20, Naaldwijk", type:"kas", staand:450, zittend:300, prijs:3100, prijsInfo:"Per dag", faciliteiten:["Groen decor","Daglicht","Parkeren"], contact:"Anouk", email:"hallo@dekaswestland.example", telefoon:"0174 62 0000", gebruikt:false, beoordeling:null, notitie:"Nog niet geboekt. Aanrader van een collega-bureau.", laatstGeboekt:null, boekingen:[], kleur:"#6f8a4a"},
+  LO8:{naam:"Atelier Noord", plaats:"Amsterdam", adres:"Werfstraat 5, Amsterdam-Noord", type:"loods", staand:200, zittend:120, prijs:1800, prijsInfo:"Per dag", faciliteiten:["Daglicht","Keuken","Lift"], contact:"Joost", email:"studio@ateliernoord.example", telefoon:"020 555 0800", gebruikt:true, beoordeling:4.3, notitie:"Klein en karakteristiek. De lift is smal: let op bij grote decorstukken.", laatstGeboekt:"2026-10-30", boekingen:[{datum:"2026-10-30", project:"Productlancering", prijs:1800}], kleur:"#4b5563"}
+};
+const DEMO_SPR = {
+  SP1:{naam:"Sanne de Vries", rol:"Dagvoorzitter", onderwerpen:["Congressen","Talkshows"], honorarium:2500, reiskosten:150, talen:["Nederlands","Engels"], regio:"Utrecht", bureau:"Spreekbureau Podium", email:"boekingen@podiumsprekers.example", telefoon:"030 555 0001", gebruikt:true, beoordeling:4.9, notitie:"Houdt strak de tijd en schakelt soepel bij uitloop.", laatstGeboekt:"2026-03-12", boekingen:[{datum:"2026-03-12", project:"Congres voorjaar", prijs:2650}], kleur:"#f3615a"},
+  SP2:{naam:"Mark Jansen", rol:"Spreker", onderwerpen:["Innovatie","AI in de praktijk"], honorarium:4000, reiskosten:250, talen:["Nederlands","Engels"], regio:"Amsterdam", bureau:"Direct", email:"mark@markjansen.example", telefoon:"06 5555 0002", gebruikt:true, beoordeling:4.2, notitie:"Inhoudelijk sterk, wil vooraf goed gebriefd worden.", laatstGeboekt:"2025-11-20", boekingen:[{datum:"2025-11-20", project:"Kick-off sales", prijs:4250}], kleur:"#2457c5"},
+  SP3:{naam:"Yasmin El Amrani", rol:"Spreker", onderwerpen:["Duurzaamheid","Circulair ondernemen"], honorarium:3000, reiskosten:120, talen:["Nederlands","Engels"], regio:"Rotterdam", bureau:"Groene Sprekers", email:"info@groenesprekers.example", telefoon:"010 555 0003", gebruikt:false, beoordeling:null, notitie:"Nog niet geboekt. Gezien op een congres, energiek verhaal.", laatstGeboekt:null, boekingen:[], kleur:"#1f8a4c"},
+  SP4:{naam:"Tom Bakker", rol:"Artiest", onderwerpen:["Cabaret","Avondprogramma"], honorarium:3500, reiskosten:200, talen:["Nederlands"], regio:"Groningen", bureau:"Lach & Co", email:"boekingen@lachenco.example", telefoon:"050 555 0004", gebruikt:true, beoordeling:4.7, notitie:"De zaal lag plat. Maakt een stuk op maat als je hem vooraf goed briefen.", laatstGeboekt:"2025-12-12", boekingen:[{datum:"2025-12-12", project:"Eindejaarsborrel 2025", prijs:3700}], kleur:"#e3a008"},
+  SP5:{naam:"Lotte Visser", rol:"Spreker", onderwerpen:["Teamdynamiek","Leiderschap"], honorarium:2000, reiskosten:100, talen:["Nederlands"], regio:"Den Bosch", bureau:"Direct", email:"lotte@lottevisser.example", telefoon:"06 5555 0005", gebruikt:true, beoordeling:4.0, notitie:"Interactief, werkt het best bij groepen tot 150 personen.", laatstGeboekt:"2025-09-05", boekingen:[{datum:"2025-09-05", project:"Heidag directie", prijs:2100}], kleur:"#8b5cf6"},
+  SP6:{naam:"Pieter Smit", rol:"Spreker", onderwerpen:["Topsport","Mindset"], honorarium:3800, reiskosten:150, talen:["Nederlands","Engels"], regio:"Eindhoven", bureau:"Spreekbureau Podium", email:"boekingen@podiumsprekers.example", telefoon:"030 555 0001", gebruikt:false, beoordeling:null, notitie:"Nog niet geboekt. Oud-topsporter, via het bureau.", laatstGeboekt:null, boekingen:[], kleur:"#0e7490"},
+  SP7:{naam:"Noor Hendriks", rol:"Artiest", onderwerpen:["DJ","Feestavond","Loungemuziek"], honorarium:1500, reiskosten:75, talen:["Nederlands","Engels"], regio:"Haarlem", bureau:"Direct", email:"noor@noorhendriks.example", telefoon:"06 5555 0007", gebruikt:true, beoordeling:4.5, notitie:"Leest de zaal goed en neemt eigen apparatuur mee.", laatstGeboekt:"2026-09-19", boekingen:[{datum:"2026-09-19", project:"Personeelsfeest najaar", prijs:1575}], kleur:"#db2777"},
+  SP8:{naam:"Jeroen de Wit", rol:"Dagvoorzitter", onderwerpen:["Economie","Financiële sector"], honorarium:2800, reiskosten:150, talen:["Nederlands","Engels"], regio:"Den Haag", bureau:"Direct", email:"jeroen@jeroendewit.example", telefoon:"06 5555 0008", gebruikt:false, beoordeling:null, notitie:"Nog niet geboekt.", laatstGeboekt:null, boekingen:[], kleur:"#374151"}
+};
+
 /* ============================================================
    STATUS
    ============================================================ */
-const S = {lev:{}, prod:{}, proj:{}, off:{}, mand:{}, snel:{}, mode:"laden", uid:null};
-const V = {page:"catalogus", cat:null, prod:null, sort:"aanbevolen", fLevering:false, fRecent:false, proj:null};
+const S = {lev:{}, prod:{}, proj:{}, off:{}, loc:{}, spr:{}, mand:{}, snel:{}, leden:{}, ws:null, wid:null, mode:"laden", uid:null};
+const V = {page:"catalogus", lsort:"aanbevolen", ssort:"aanbevolen", cat:null, prod:null, sort:"aanbevolen", fLevering:false, fRecent:false, proj:null};
 let db=null, user=null, sample=null, assets=null, opties=null, extractie=null;
-const COLS = {leveranciers:"lev", producten:"prod", projecten:"proj", offertes:"off"};
+const COLS = {leveranciers:"lev", producten:"prod", projecten:"proj", offertes:"off", locaties:"loc", sprekers:"spr"};
+const pad = col => `ws/${S.wid}/${col}`;
 
 /* ============================================================
    HULPFUNCTIES
@@ -311,7 +439,7 @@ const lev = id => S.lev[id] || {naam:"Onbekende leverancier", transport:0, lever
 const wd = n => num(n) + (num(n)===1 ? " werkdag" : " werkdagen");
 const artNaam = a => ART[a]?.naam || a;
 const nieuweId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,5);
-function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),2600); }
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),2000); }
 function werkdagenTot(datum){
   const eind = parseD(datum); if(!eind) return null;
   const d = new Date(); d.setHours(0,0,0,0); let n=0;
@@ -400,56 +528,114 @@ function rerender(){
 }
 document.addEventListener("focusout", () => setTimeout(() => { if(renderWacht && !(document.activeElement && document.activeElement.matches("input,textarea,select"))){ renderWacht=false; render(); } }, 50));
 
+/* --- Demo-modus: accounts en gegevens alleen in deze browser --- */
+const DKEY = "isabeltijgers-demo-v1";
+let DS = {accounts:{}, ws:{}, sessie:null};
+function laadDemo(){ try{ const x = JSON.parse(localStorage.getItem(DKEY)); if(x && x.accounts) DS = x; }catch(e){} }
+function bewaarDemo(){
+  if(S.mode==="demo" && S.wid && DS.ws[S.wid]) DS.ws[S.wid].data = {lev:S.lev, prod:S.prod, proj:S.proj, off:S.off, loc:S.loc, spr:S.spr};
+  try{ localStorage.setItem(DKEY, JSON.stringify(DS)); }catch(e){}
+}
+async function hash(t){
+  try{ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("it:" + t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join(""); }
+  catch(e){ let h = 0; for(const c of "it:" + t) h = (h*31 + c.charCodeAt(0)) | 0; return "x" + h; }
+}
+function nieuweCode(){
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = new Uint32Array(10);
+  try{ crypto.getRandomValues(r); }catch(e){ for(let i=0;i<10;i++) r[i] = Math.floor(Math.random()*1e9); }
+  return "IT-" + [...r].map(x => abc[x % abc.length]).join("");
+}
+function voorbeeldData(){ const c = x => JSON.parse(JSON.stringify(x)); return {leveranciers:c(DEMO.leveranciers), producten:c(DEMO.producten), locaties:c(DEMO_LOC), sprekers:c(DEMO_SPR)}; }
+function zetData(d){
+  for(const [col,key] of Object.entries(COLS)){ const o = {}; for(const [id,v] of Object.entries(d[key] || d[col] || {})) o[id] = {...v, id}; S[key] = o; }
+}
+function leegData(){ for(const key of Object.values(COLS)) S[key] = {}; S.leden = {}; S.ws = null; S.wid = null; }
 function startDemo(reden){
-  S.mode = "demo";
-  S.lev = JSON.parse(JSON.stringify(DEMO.leveranciers));
-  S.prod = JSON.parse(JSON.stringify(DEMO.producten));
-  for(const k of ["lev","prod"]) for(const id in S[k]) S[k][id].id = id;
+  S.mode = "demo"; laadDemo();
   $("#mode").classList.remove("hidden");
-  $("#modetxt").textContent = reden || "Demo-modus: je bekijkt voorbeelddata. Wijzigingen worden niet gedeeld met collega's.";
+  $("#modetxt").textContent = reden || "Demo-modus: accounts en gegevens staan alleen in deze browser.";
+  const acc = DS.sessie && DS.accounts[DS.sessie];
+  if(acc && DS.ws[acc.wid]) openWsDemo(acc.wid); else { leegData(); V.page = "account"; render(); }
+}
+function openWsDemo(wid){
+  const w = DS.ws[wid]; if(!w) return;
+  S.wid = wid; S.uid = DS.sessie; S.ws = {naam:w.naam, code:wid};
+  S.leden = Object.fromEntries(Object.entries(w.leden || {}).map(([e,l]) => [e, {...l, id:e}]));
+  zetData(w.data || {});
+  if(V.page === "account") V.page = "catalogus";
   render();
 }
+
+/* --- Live: gedeelde database in Claude --- */
+let afmelden = [];
 async function init(){
   render();
-  if(!window.claude || !claude.use){ startDemo("Demo-modus: geopend buiten Claude, dus zonder gedeelde database. Wijzigingen worden niet bewaard."); return; }
+  if(!window.claude || !claude.use){ startDemo("Demo-modus: geopend buiten Claude. Accounts en gegevens staan alleen in deze browser; er is geen echte beveiliging."); return; }
   const pak = n => claude.use(n).catch(() => null);
   [db, user, sample, assets] = await Promise.all([pak("db"), pak("user"), pak("sample"), pak("assets")]);
-  if(!db){ startDemo("Demo-modus: de gedeelde database is niet bereikbaar (ben je ingelogd?). Wijzigingen worden niet bewaard."); return; }
+  if(!db){ startDemo("Demo-modus: de gedeelde database is niet bereikbaar (ben je ingelogd?). Gegevens staan alleen in deze browser."); return; }
   S.uid = user ? await user.id().catch(()=>null) : null;
+  if(!S.uid){ S.mode = "geenid"; render(); return; }
   S.mode = "live";
+  db.doc(`data/users/${S.uid}/profiel`).onSnapshot(d => {
+    S.profiel = d.exists ? d.data() : null;
+    const wid = S.profiel?.wid;
+    if(wid && wid !== S.wid) openWsLive(wid);
+    else if(!wid && S.wid){ sluitWs(); V.page = "account"; render(); }
+    else if(!wid){ S.profielGeladen = true; V.page = "account"; render(); }
+  }, () => { $("#mode").classList.remove("hidden"); $("#modetxt").textContent = "Je profiel kon niet geladen worden."; });
+  db.doc(`data/users/${S.uid}/mand`).onSnapshot(d => {
+    if(mandSchrijft) return;
+    S.mand = d.exists ? {...(d.data().items||{})} : {}; S.snel = d.exists ? {...(d.data().snel||{})} : {};
+    rerender();
+  }, () => {});
+}
+function sluitWs(){ afmelden.forEach(f => { try{ f(); }catch(e){} }); afmelden = []; leegData(); S.geladen = false; }
+function openWsLive(wid){
+  sluitWs(); S.wid = wid; S.geladen = false;
   const timer = setTimeout(() => { if(!S.geladen){ $("#mode").classList.remove("hidden"); $("#modetxt").textContent = "De gedeelde database reageert nog niet. De gegevens kunnen verouderd zijn."; } }, 10000);
+  const fout = e => { clearTimeout(timer); $("#mode").classList.remove("hidden"); $("#modetxt").textContent = "Kon de gegevens van je bedrijf niet laden (" + e.code + ")."; };
+  afmelden.push(db.doc(`ws/${wid}`).onSnapshot(d => { S.ws = d.exists ? {...d.data(), code:wid} : null; rerender(); }, fout));
+  afmelden.push(db.collection(`ws/${wid}/leden`).onSnapshot(snap => { const o = {}; snap.docs.forEach(d => { o[d.id] = {...d.data(), id:d.id}; }); S.leden = o; rerender(); }, fout));
   const binnen = new Set();
   for(const [col, key] of Object.entries(COLS)){
-    db.collection(col).onSnapshot(snap => {
+    afmelden.push(db.collection(`ws/${wid}/${col}`).onSnapshot(snap => {
       const o = {}; snap.docs.forEach(d => { o[d.id] = {...d.data(), id:d.id}; });
       S[key] = o; binnen.add(col);
-      if(binnen.size === 4 && !S.geladen){ S.geladen = true; clearTimeout(timer); $("#mode").classList.add("hidden"); }
+      if(binnen.size === Object.keys(COLS).length && !S.geladen){ S.geladen = true; clearTimeout(timer); $("#mode").classList.add("hidden"); }
       rerender();
-    }, e => { clearTimeout(timer); $("#mode").classList.remove("hidden"); $("#modetxt").textContent = "Kon de gedeelde gegevens niet laden (" + e.code + ")."; });
+    }, fout));
   }
-  if(S.uid){
-    db.doc("data/users/"+S.uid+"/mand").onSnapshot(d => {
-      if(mandSchrijft) return;
-      S.mand = d.exists ? {...(d.data().items||{})} : {}; S.snel = d.exists ? {...(d.data().snel||{})} : {};
-      rerender();
-    }, () => {});
-  }
+  if(V.page === "account") V.page = "catalogus";
+  render();
 }
+const wacht = ms => new Promise(r => setTimeout(r, ms));
+async function schrijfMetRetry(path, data){
+  try{ await db.doc(path).set(data); }
+  catch(e){ if(e.code === "resource_exhausted" || e.code === "unavailable"){ await wacht(2000); await db.doc(path).set(data); } else throw e; }
+}
+async function vulVoorbeeldLive(wid, voortgang){
+  const d = voorbeeldData(), lijst = [];
+  for(const col of ["leveranciers","producten","locaties","sprekers"]) for(const [id,v] of Object.entries(d[col])) lijst.push([`ws/${wid}/${col}/${id}`, v]);
+  for(let i=0;i<lijst.length;i++){ await schrijfMetRetry(lijst[i][0], lijst[i][1]); voortgang(i+1, lijst.length); await wacht(35); }
+}
+
+/* --- Opslaan (live of demo) --- */
 async function put(col, id, data){
   const schoon = {...data}; delete schoon.id;
   if(db){
-    try{ await db.doc(col+"/"+id).set(schoon); }
+    try{ await db.doc(pad(col)+"/"+id).set(schoon); }
     catch(e){ toast(e.code==="invalid_argument" ? "Je hebt geen rechten om dit op te slaan." : e.code==="quota_exceeded" ? "De database is vol." : "Opslaan mislukt, probeer het opnieuw."); throw e; }
-  } else { S[COLS[col]][id] = {...schoon, id}; render(); }
+  } else { S[COLS[col]][id] = {...schoon, id}; bewaarDemo(); render(); }
 }
 async function patch(col, id, data){
   if(db){
-    try{ await db.doc(col+"/"+id).update(data); }
+    try{ await db.doc(pad(col)+"/"+id).update(data); }
     catch(e){ toast("Opslaan mislukt, probeer het opnieuw."); throw e; }
-  } else { const cur = S[COLS[col]][id] || {}; S[COLS[col]][id] = diepMerge(cur, data); render(); }
+  } else { const cur = S[COLS[col]][id] || {}; S[COLS[col]][id] = diepMerge(cur, data); bewaarDemo(); render(); }
 }
 function diepMerge(a, b){ const o = {...a}; for(const k in b){ o[k] = (b[k] && typeof b[k]==="object" && !Array.isArray(b[k]) && a[k] && typeof a[k]==="object") ? diepMerge(a[k], b[k]) : b[k]; } return o; }
-async function verwijder(col, id){ if(db){ await db.doc(col+"/"+id).delete(); } else { delete S[COLS[col]][id]; render(); } }
+async function verwijder(col, id){ if(db){ await db.doc(pad(col)+"/"+id).delete(); } else { delete S[COLS[col]][id]; bewaarDemo(); render(); } }
 let mandTimer=null, mandSchrijft=false;
 function bewaarMand(){
   updateTeller();
@@ -457,21 +643,33 @@ function bewaarMand(){
   clearTimeout(mandTimer);
   mandTimer = setTimeout(async () => { mandSchrijft = true; try{ await db.doc("data/users/"+S.uid+"/mand").set({items:S.mand, snel:S.snel}); }catch(e){} finally{ mandSchrijft = false; } }, 500);
 }
-function updateTeller(){ const n = Object.values(S.mand).filter(q=>num(q)>0).length + Object.values(S.snel).filter(q=>num(q)>0).length; const b=$("#cartcount"); b.textContent = n; b.classList.toggle("hidden", !n); }
-async function naam(id){ if(!user || !id) return ""; try{ const p = await user.profiles([id]); return p[id]?.name || ""; }catch(e){ return ""; } }
+function updateTeller(){
+  const n = Object.values(S.mand).filter(q=>num(q)>0).length + Object.values(S.snel).filter(q=>num(q)>0).length;
+  for(const id of ["cartcount","tbcount"]){ const b = $("#"+id); if(b){ b.textContent = n; b.classList.toggle("hidden", !n); } }
+}
+async function naam(id){
+  if(!id) return "";
+  if(S.leden[id]?.naam) return S.leden[id].naam;
+  if(!user) return "";
+  try{ const p = await user.profiles([id]); return p[id]?.name || ""; }catch(e){ return ""; }
+}
+const mijnNaam = () => S.leden[S.uid]?.naam || S.profiel?.naam || "";
+const initialen = n => String(n||"?").trim().split(/\s+/).map(w => w[0]).slice(0,2).join("").toUpperCase() || "?";
 
 /* ============================================================
    NAVIGATIE
    ============================================================ */
 function ga(page, extra={}){ Object.assign(V, {page}, extra); render(); window.scrollTo({top:0, behavior:"instant"}); }
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-go],[data-cat],[data-prod],[data-add],[data-proj]");
+  const t = e.target.closest("[data-go],[data-cat],[data-prod],[data-add],[data-proj],[data-loc],[data-spr]");
   if(!t) return;
   if(t.dataset.add !== undefined){ e.stopPropagation(); voegToe(t.dataset.add, 1); return; }
   if(t.dataset.go) return ga(t.dataset.go);
   if(t.dataset.cat) return ga("cat", {cat:t.dataset.cat, sub:t.dataset.sub2 || null});
   if(t.dataset.prod) return ga("product", {prod:t.dataset.prod});
   if(t.dataset.proj) return ga("projecten", {proj:t.dataset.proj});
+  if(t.dataset.loc) return ga("locatie", {loc:t.dataset.loc});
+  if(t.dataset.spr) return ga("spreker", {spr:t.dataset.spr});
 });
 function voegToe(pid, q){
   const p = S.prod[pid]; if(!p) return;
@@ -479,18 +677,160 @@ function voegToe(pid, q){
   toast(`${q}× ${p.naam || artNaam(p.art)} van ${lev(p.lev).naam} in je mandje`);
   if(V.page==="aanvraag" || V.page==="product") render();
 }
-
+const TABVAN = {cat:"catalogus", product:"catalogus", locatie:"locaties", spreker:"sprekers"};
 function render(){
-  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.go === (V.page==="cat"||V.page==="product" ? "catalogus" : V.page)));
+  const zonderAcc = !S.wid;
+  document.body.classList.toggle("noacc", zonderAcc);
+  const tab = V.page==="form" ? (V.form?.col==="sprekers" ? "sprekers" : "locaties") : (TABVAN[V.page] || V.page);
+  document.querySelectorAll("#nav button, #tabbar button").forEach(b => b.classList.toggle("on", b.dataset.go === tab));
+  $("#accini").textContent = S.wid ? initialen(mijnNaam()) : "?";
+  $("#accbtn").classList.toggle("on", V.page === "account");
   updateTeller();
+  $("#mobsum").classList.add("hidden");
   const app = $("#app");
-  if(S.mode==="laden"){ app.innerHTML = `<p class="empty">Gegevens laden…</p>`; return; }
-  const f = {catalogus:rCatalogus, cat:rCategorie, product:rProduct, aanvraag:rAanvraag, projecten:rProjecten, inlezen:rInlezen}[V.page] || rCatalogus;
   app.onclick = null; app.onchange = null;
+  if(S.mode==="laden"){ app.innerHTML = `<p class="empty">Laden…</p>`; return; }
+  if(S.mode==="geenid"){ app.innerHTML = `<div class="card accwrap"><h1>Inloggen nodig</h1><p>Log in op Claude om de leveranciersbank te gebruiken.</p></div>`; return; }
+  if(zonderAcc && !(S.mode==="live" && S.profiel?.wid)) V.page = "account";
+  else if(zonderAcc){ app.innerHTML = `<p class="empty">Gegevens van je bedrijf laden…</p>`; return; }
+  const f = {catalogus:rCatalogus, cat:rCategorie, product:rProduct, aanvraag:rAanvraag, projecten:rProjecten, inlezen:rInlezen, account:rAccount, locaties:rLocaties, locatie:rLocatie, sprekers:rSprekers, spreker:rSpreker, form:rForm}[V.page] || rCatalogus;
   app.innerHTML = f();
   na[V.page]?.();
 }
 const na = {};
+
+/* ============================================================
+   ACCOUNT EN BEDRIJFSOMGEVING
+   ============================================================ */
+function rAccount(){
+  const demo = S.mode === "demo";
+  if(!S.wid){
+    const tabs = demo ? [["login","Inloggen"],["nieuw","Account aanmaken"]] : [["nieuw","Nieuw bedrijf"],["join","Aansluiten bij je bedrijf"]];
+    const tab = tabs.some(t => t[0] === V.atab) ? V.atab : tabs[0][0];
+    let form = "";
+    if(tab === "login") form = `<form id="f-login" class="accform" novalidate>
+        <label for="lg-mail">E-mailadres</label><input type="email" id="lg-mail" autocomplete="username" required>
+        <label for="lg-pw">Wachtwoord</label><input type="password" id="lg-pw" autocomplete="current-password" required>
+        <button class="btn full" style="margin-top:18px">Inloggen</button>
+        <p class="accnote">Nog geen account? <button type="button" class="linkbtn" data-atab="nieuw">Maak er een aan</button></p></form>`;
+    else if(tab === "nieuw") form = `<form id="f-nieuw" class="accform" novalidate>
+        <label for="nw-naam">Jouw naam</label><input type="text" id="nw-naam" autocomplete="name" required value="${esc(S.profiel?.naam||"")}">
+        ${demo ? `<label for="nw-mail">E-mailadres</label><input type="email" id="nw-mail" autocomplete="username" required>
+        <label for="nw-pw">Wachtwoord (minimaal 8 tekens)</label><input type="password" id="nw-pw" autocomplete="new-password" required minlength="8">` : ""}
+        <fieldset class="keuze"><legend>Bedrijf</legend>
+          <label class="radio"><input type="radio" name="nw-soort" value="nieuw" checked> Nieuw bedrijf aanmaken</label>
+          <label class="radio"><input type="radio" name="nw-soort" value="code"> Ik heb een uitnodigingscode van een collega</label>
+        </fieldset>
+        <div id="nw-bedrijf"><label for="nw-bnaam">Bedrijfsnaam</label><input type="text" id="nw-bnaam" placeholder="bijv. Isabeltijgers" required>
+          <label class="check"><input type="checkbox" id="nw-vb" checked> Start met voorbeeldgegevens (leveranciers, locaties, sprekers)</label></div>
+        <div id="nw-codeblok" class="hidden"><label for="nw-code">Uitnodigingscode</label><input type="text" id="nw-code" placeholder="IT-XXXXXXXXXX" autocapitalize="characters"></div>
+        <button class="btn full" style="margin-top:18px">Account aanmaken</button>
+        ${demo ? `<p class="accnote">Al een account? <button type="button" class="linkbtn" data-atab="login">Inloggen</button></p>` : ""}</form>`;
+    else form = `<form id="f-join" class="accform" novalidate>
+        <label for="jn-naam">Jouw naam</label><input type="text" id="jn-naam" autocomplete="name" required>
+        <label for="jn-code">Uitnodigingscode</label><input type="text" id="jn-code" placeholder="IT-XXXXXXXXXX" autocapitalize="characters" required>
+        <button class="btn full" style="margin-top:18px">Aansluiten</button></form>`;
+    return `<div class="accwrap">
+      <div class="accbanner">${sceneSvg("tenten")}</div>
+      <div class="card acccard">
+        <h1>Welkom bij de leveranciersbank</h1>
+        <p class="sub" style="margin-bottom:14px">${demo ? "Log in of maak een account. Je ziet alleen de leveranciers, locaties, sprekers en projecten van je eigen bedrijf." : "Je bent ingelogd met je Claude-account. Maak een bedrijfsomgeving aan of sluit aan bij die van je collega's. Je ziet alleen de gegevens van je eigen bedrijf."}</p>
+        <div class="acctabs" role="tablist">${tabs.map(([k,t]) => `<button role="tab" aria-selected="${k===tab}" class="${k===tab?"on":""}" data-atab="${k}">${t}</button>`).join("")}</div>
+        ${form}
+        <p class="accerr" id="accerr" role="alert"></p>
+      </div></div>`;
+  }
+  const leden = Object.values(S.leden).sort((a,b) => String(a.naam).localeCompare(String(b.naam)));
+  return `<h1>Account</h1><p class="sub">Je werkt in de bedrijfsomgeving van <b>${esc(S.ws?.naam || "je bedrijf")}</b>. Alleen collega's met de uitnodigingscode zien deze gegevens.</p>
+  <div class="accgrid">
+    <div class="card"><h2>Jouw gegevens</h2>
+      <label for="ac-naam" style="margin-top:0">Naam</label><input type="text" id="ac-naam" value="${esc(mijnNaam())}">
+      ${demo ? `<p class="accnote">E-mailadres: ${esc(S.uid)}</p>` : ""}
+      <button class="btn ghost" id="ac-save" style="margin-top:12px">Naam opslaan</button></div>
+    <div class="card"><h2>Collega's uitnodigen</h2>
+      <p style="margin:0 0 10px;color:var(--ink2)">Geef deze code aan een collega. Die kiest bij het aanmaken van een account voor "Ik heb een uitnodigingscode".</p>
+      <div class="codebox"><code id="ac-code">${esc(S.wid)}</code><button class="btn sm" id="ac-copy">Kopieer</button></div>
+      <p class="accnote">${demo ? "Demo-modus: accounts bestaan alleen in deze browser." : "In dit prototype is de code de sleutel tot je bedrijfsomgeving: deel hem alleen met collega's. In de echte versie controleert de database zelf wie lid is."}</p></div>
+    <div class="card"><h2>Collega's <span style="font:500 15px Inter;color:var(--muted)">${leden.length}</span></h2>
+      ${leden.map(l => `<div class="lid"><span class="avatar sm">${esc(initialen(l.naam))}</span><span><b>${esc(l.naam||"Onbekend")}</b>${l.id===S.uid?" (jij)":""}<small>${l.rol==="beheerder"?"Beheerder":"Lid"} · sinds ${fmtD(l.sinds)}</small></span></div>`).join("")}</div>
+    <div class="card"><h2>${demo ? "Uitloggen" : "Bedrijfsomgeving"}</h2>
+      <p style="margin:0 0 12px;color:var(--ink2)">${demo ? "Je gegevens blijven in deze browser bewaard." : "Verlaat je deze omgeving, dan zie je de gegevens niet meer. Met de code kun je later weer aansluiten."}</p>
+      <button class="btn ghost" id="ac-uit">${demo ? "Uitloggen" : "Bedrijfsomgeving verlaten"}</button></div>
+  </div>`;
+}
+const accFout = t => { const e = $("#accerr"); if(e) e.textContent = t; };
+const geldigMail = m => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m);
+na.account = () => {
+  document.querySelectorAll("[data-atab]").forEach(b => b.onclick = () => { V.atab = b.dataset.atab; render(); });
+  const soort = document.querySelectorAll('input[name="nw-soort"]');
+  soort.forEach(r => r.onchange = () => { const code = document.querySelector('input[name="nw-soort"]:checked').value === "code"; $("#nw-bedrijf").classList.toggle("hidden", code); $("#nw-codeblok").classList.toggle("hidden", !code); });
+  const fl = $("#f-login");
+  if(fl) fl.onsubmit = async e => { e.preventDefault();
+    const mail = $("#lg-mail").value.trim().toLowerCase(), acc = DS.accounts[mail];
+    if(!acc || acc.hash !== await hash($("#lg-pw").value)) return accFout("E-mailadres of wachtwoord klopt niet.");
+    DS.sessie = mail; bewaarDemo(); openWsDemo(acc.wid); };
+  const fn = $("#f-nieuw");
+  if(fn) fn.onsubmit = async e => { e.preventDefault();
+    const naamV = $("#nw-naam").value.trim(), metCode = document.querySelector('input[name="nw-soort"]:checked').value === "code";
+    const bnaam = $("#nw-bnaam").value.trim(), code = $("#nw-code").value.trim().toUpperCase(), vb = $("#nw-vb").checked;
+    if(!naamV) return accFout("Vul je naam in.");
+    if(metCode ? !code : !bnaam) return accFout(metCode ? "Vul de uitnodigingscode in." : "Vul de bedrijfsnaam in.");
+    const knop = fn.querySelector("button.btn"); knop.disabled = true;
+    try{
+      if(S.mode === "demo"){
+        const mail = $("#nw-mail").value.trim().toLowerCase(), pw = $("#nw-pw").value;
+        if(!geldigMail(mail)) throw new Error("Vul een geldig e-mailadres in.");
+        if(pw.length < 8) throw new Error("Kies een wachtwoord van minimaal 8 tekens.");
+        if(DS.accounts[mail]) throw new Error("Er bestaat al een account met dit e-mailadres.");
+        let wid = code;
+        if(metCode){ if(!DS.ws[code]) throw new Error("Deze uitnodigingscode bestaat niet."); DS.ws[code].leden[mail] = {naam:naamV, rol:"lid", sinds:vandaag()}; }
+        else { wid = nieuweCode(); const d = vb ? voorbeeldData() : {}; DS.ws[wid] = {naam:bnaam, leden:{[mail]:{naam:naamV, rol:"beheerder", sinds:vandaag()}}, data:{lev:d.leveranciers||{}, prod:d.producten||{}, loc:d.locaties||{}, spr:d.sprekers||{}, proj:{}, off:{}}}; }
+        DS.accounts[mail] = {naam:naamV, hash:await hash(pw), wid}; DS.sessie = mail; bewaarDemo(); openWsDemo(wid);
+        toast(metCode ? `Welkom! Je zit nu bij ${DS.ws[wid].naam}.` : `Bedrijfsomgeving ${bnaam} aangemaakt.`);
+      } else await maakOfJoinLive(naamV, metCode ? null : bnaam, metCode ? code : null, vb);
+    } catch(x){ accFout(x.message || "Er ging iets mis. Probeer het opnieuw."); knop.disabled = false; }
+  };
+  const fj = $("#f-join");
+  if(fj) fj.onsubmit = async e => { e.preventDefault();
+    const naamV = $("#jn-naam").value.trim(), code = $("#jn-code").value.trim().toUpperCase();
+    if(!naamV || !code) return accFout("Vul je naam en de uitnodigingscode in.");
+    const knop = fj.querySelector("button.btn"); knop.disabled = true;
+    try{ await maakOfJoinLive(naamV, null, code, false); } catch(x){ accFout(x.message || "Er ging iets mis."); knop.disabled = false; }
+  };
+  const sv = $("#ac-save");
+  if(sv) sv.onclick = async () => { const n = $("#ac-naam").value.trim(); if(!n) return;
+    if(S.mode === "demo"){ DS.ws[S.wid].leden[S.uid].naam = n; DS.accounts[S.uid].naam = n; S.leden[S.uid].naam = n; bewaarDemo(); render(); }
+    else { await db.doc(`ws/${S.wid}/leden/${S.uid}`).set({naam:n, rol:S.leden[S.uid]?.rol || "lid", sinds:S.leden[S.uid]?.sinds || vandaag()}); await db.doc(`data/users/${S.uid}/profiel`).set({...S.profiel, naam:n}); }
+    toast("Naam opgeslagen"); };
+  const cp = $("#ac-copy");
+  if(cp) cp.onclick = async () => { try{ await navigator.clipboard.writeText(S.wid); toast("Code gekopieerd"); }catch(e){ toast("Kopiëren lukt hier niet; selecteer de code handmatig"); } };
+  const uit = $("#ac-uit");
+  if(uit) uit.onclick = async () => {
+    if(S.mode === "demo"){ bewaarDemo(); DS.sessie = null; bewaarDemo(); leegData(); V.page = "account"; V.atab = "login"; render(); return; }
+    if(!uit.dataset.zeker){ uit.dataset.zeker = "1"; uit.textContent = "Zeker weten? Klik nogmaals"; return; }
+    await db.doc(`data/users/${S.uid}/profiel`).set({naam:mijnNaam(), wid:null});
+  };
+};
+async function maakOfJoinLive(naamV, bedrijf, code, vb){
+  if(code){
+    const w = await db.doc(`ws/${code}`).get();
+    if(!w.exists) throw new Error("Deze uitnodigingscode bestaat niet.");
+    await db.doc(`ws/${code}/leden/${S.uid}`).set({naam:naamV, rol:"lid", sinds:vandaag()});
+    await db.doc(`data/users/${S.uid}/profiel`).set({naam:naamV, wid:code});
+    toast(`Welkom! Je zit nu bij ${w.data().naam}.`);
+    return;
+  }
+  const wid = nieuweCode();
+  await db.doc(`ws/${wid}`).set({naam:bedrijf, aangemaakt:new Date().toISOString(), door:S.uid});
+  await db.doc(`ws/${wid}/leden/${S.uid}`).set({naam:naamV, rol:"beheerder", sinds:vandaag()});
+  if(vb){
+    const app = $("#app");
+    app.innerHTML = `<div class="card accwrap" style="text-align:center"><h2>Bedrijfsomgeving klaarzetten…</h2><div class="bar"><i id="vbbar"></i></div><p id="vbtxt" class="empty">0 van …</p></div>`;
+    await vulVoorbeeldLive(wid, (i, n) => { const b = $("#vbbar"), t = $("#vbtxt"); if(b) b.style.width = (100*i/n) + "%"; if(t) t.textContent = `${i} van ${n} gegevens`; });
+  }
+  await db.doc(`data/users/${S.uid}/profiel`).set({naam:naamV, wid});
+  toast(`Bedrijfsomgeving ${bedrijf} aangemaakt.`);
+}
 
 /* ============================================================
    CATALOGUS (startpagina met grote tegels)
@@ -708,11 +1048,21 @@ function rAanvraag(){
   </div>
   <div id="res" style="margin-top:30px"></div>`;
 }
+const zichtbaar = {samenv:false};
+let samenObs = null;
+function volgSamenvatting(){
+  if(samenObs) samenObs.disconnect();
+  const doel = $("#samenv"); if(!doel || !window.IntersectionObserver) return;
+  samenObs = new IntersectionObserver(es => { zichtbaar.samenv = es.some(e => e.isIntersecting); const ms = $("#mobsum"); if(ms && V.page === "aanvraag"){ const n = Object.values(S.snel).filter(q => num(q)>0).length + mandRegels().length; ms.classList.toggle("hidden", !n || zichtbaar.samenv); } });
+  samenObs.observe(doel); const z = $("#zoek"); if(z) samenObs.observe(z);
+}
 function verversAanvraag(){
   const l = $("#artlijst"), sv = $("#samenv"), z = $("#zoek");
   if(l) l.innerHTML = lijstHtml();
   if(sv) sv.innerHTML = samenvattingHtml();
   if(z) z.disabled = !(Object.values(S.snel).some(q => num(q)>0) || mandRegels().length);
+  const n = Object.values(S.snel).filter(q => num(q)>0).length + mandRegels().length, ms = $("#mobsum");
+  if(ms){ ms.classList.toggle("hidden", !n || V.page !== "aanvraag" || zichtbaar.samenv); $("#mobsumbtn").textContent = `Bekijk aanvraag · ${n} artikel${n===1?"":"en"}`; $("#mobsumbtn").onclick = () => { $("#samenv").scrollIntoView({behavior:"smooth", block:"start"}); }; }
   const w = $("#alles-weg"); if(w) w.onclick = () => { S.snel = {}; S.mand = {}; bewaarMand(); verversAanvraag(); };
   bindDetails();
 }
@@ -738,6 +1088,7 @@ na.aanvraag = () => {
   if(k) k.onchange = () => { const p = S.proj[k.value]; if(!p) return; const n = {}; (p.regels||[]).forEach(r => { if(ART[r.art]) n[r.art] = (n[r.art]||0) + num(r.q); }); S.snel = n; bewaarMand(); V.open = new Set(Object.keys(n).map(a => ART[a].cat)); if(!V.aNaam){ V.aNaam = p.naam + " (kopie)"; $("#a-naam").value = V.aNaam; } verversAanvraag(); toast(`Aantallen van "${p.naam}" overgenomen`); k.value = ""; };
   for(const [id,key] of [["a-naam","aNaam"],["a-datum","aDatum"],["a-budget","aBudget"]]) $("#"+id).oninput = e => { V[key] = e.target.value; };
   $("#zoek").onclick = zoek;
+  zichtbaar.samenv = false; volgSamenvatting();
   verversAanvraag();
   if(opties && opties.sleutel === mandSleutel()) toonOpties();
 };
@@ -844,6 +1195,304 @@ function optie(key, titel, cls, c, uitleg){
 }
 
 /* ============================================================
+   LOCATIES EN SPREKERS
+   ============================================================ */
+function locSvg(type, kleur){
+  const id = "l"+(++gid), c = veiligeKleur(kleur) || "#8a4b3a";
+  const lucht = {strand:["#9cc6e0","#e9f2f4"], theater:["#2a1d2b","#3d2a3c"], kas:["#c8dce8","#eef3ee"]}[type] || ["#a9c4dc","#eef0ea"];
+  const grond = {strand:"#e6cf9e", theater:"#2b2226", kas:"#9db47a", loods:"#b8b2a7", hotel:"#c9c3b8"}[type] || "#93a96c";
+  let b = "";
+  if(type === "loods"){ let w = ""; for(let x=34;x<166;x+=22) w += `<rect x="${x}" y="98" width="14" height="30" fill="#f4e4b8" opacity=".9"/><line x1="${x+7}" y1="98" x2="${x+7}" y2="128" stroke="${shade(c,-30)}"/>`;
+    b = `<rect x="18" y="86" width="164" height="94" fill="${c}"/><path d="M18 86 L44 60 L44 86 L70 60 L70 86 L96 60 L96 86 L122 60 L122 86 L148 60 L148 86 L174 60 L182 86 Z" fill="${shade(c,-20)}"/><path d="M44 60 L44 86 M70 60 L70 86 M96 60 L96 86 M122 60 L122 86 M148 60 L148 86" stroke="#cfe2ee" stroke-width="3"/>${w}<rect x="84" y="140" width="32" height="40" fill="${shade(c,-35)}"/><rect x="18" y="86" width="164" height="5" fill="#fff" opacity=".15"/>`; }
+  else if(type === "landgoed" || type === "hotel"){ const hotel = type === "hotel"; let w = "";
+    const rows = hotel ? [50,72,94,116,138] : [104,136]; const cols = hotel ? [52,72,92,112,132,148] : [50,74,126,150];
+    for(const y of rows) for(const x of cols) w += `<rect x="${x-6}" y="${y}" width="12" height="${hotel?12:18}" rx="1" fill="#f4e4b8" opacity=".85"/>`;
+    b = hotel ? `<rect x="36" y="40" width="128" height="140" fill="${c}"/><rect x="36" y="40" width="10" height="140" fill="#fff" opacity=".12"/>${w}<rect x="86" y="156" width="28" height="24" fill="#cfe2ee"/><rect x="30" y="34" width="140" height="8" fill="${shade(c,-25)}"/>`
+      : `<rect x="30" y="92" width="140" height="88" fill="${c}"/><path d="M22 94 L100 54 L178 94 Z" fill="#6b4a3a"/><rect x="88" y="140" width="24" height="40" rx="10" fill="#5a4030"/>${w}<rect x="94" y="66" width="12" height="16" rx="6" fill="#f4e4b8"/><circle cx="16" cy="140" r="16" fill="#5f7d3f"/><circle cx="184" cy="138" r="18" fill="#55733a"/><rect x="14" y="150" width="4" height="30" fill="#5a4030"/><rect x="182" y="150" width="4" height="30" fill="#5a4030"/>`; }
+  else if(type === "kasteel"){ const kant = x => `<rect x="${x}" y="60" width="34" height="120" fill="${shade(c,-8)}"/>${[0,1,2].map(i => `<rect x="${x+i*12}" y="52" width="9" height="10" fill="${shade(c,-8)}"/>`).join("")}<rect x="${x+12}" y="80" width="10" height="16" rx="5" fill="#3b3326"/>`;
+    b = `<rect x="40" y="96" width="120" height="84" fill="${c}"/>${[0,1,2,3,4,5,6].map(i => `<rect x="${40+i*17.5}" y="88" width="10" height="10" fill="${c}"/>`).join("")}${kant(18)}${kant(148)}<path d="M84 180 V146 a16 16 0 0 1 32 0 V180 Z" fill="#3b3326"/><rect x="60" y="118" width="10" height="16" rx="5" fill="#3b3326"/><rect x="130" y="118" width="10" height="16" rx="5" fill="#3b3326"/><path d="M164 52 V30 L182 36 L164 42" fill="#f3615a"/>`; }
+  else if(type === "strand"){ b = `<rect y="120" width="200" height="22" fill="#5aa6c9"/><rect y="120" width="200" height="4" fill="#fff" opacity=".4"/><rect x="40" y="96" width="120" height="58" fill="${shade(c,15)}"/><path d="M30 98 L100 72 L170 98 Z" fill="${shade(c,-25)}"/><rect x="52" y="108" width="22" height="22" fill="#cfe2ee"/><rect x="90" y="108" width="22" height="22" fill="#cfe2ee"/><rect x="128" y="108" width="22" height="22" fill="#cfe2ee"/><rect x="26" y="152" width="148" height="8" fill="${shade(c,-30)}"/><path d="M150 140 Q170 124 190 140 Z" fill="#f3615a"/><line x1="170" y1="132" x2="170" y2="170" stroke="#6b4f33" stroke-width="2"/>`; }
+  else if(type === "theater"){ let st = ""; for(let r=0;r<3;r++) for(let x=20+r*4;x<184-r*4;x+=14) st += `<rect x="${x}" y="${150+r*14}" width="10" height="10" rx="3" fill="${shade(c,-25+r*8)}"/>`;
+    b = `<rect x="20" y="40" width="160" height="80" fill="#f2d48a" opacity=".22"/><path d="M14 28 H186 V40 Q150 48 100 46 Q50 48 14 40 Z" fill="${c}"/><path d="M14 28 L14 130 Q30 90 52 40 Z" fill="${c}"/><path d="M186 28 L186 130 Q170 90 148 40 Z" fill="${c}"/><rect x="20" y="118" width="160" height="16" fill="#5a4030"/><circle cx="100" cy="86" r="10" fill="#f4e4b8" opacity=".9"/><path d="M90 118 Q100 92 110 118 Z" fill="#1f2430"/>${st}`; }
+  else if(type === "kas"){ let r = ""; for(let x=24;x<180;x+=19) r += `<line x1="${x}" y1="90" x2="${x}" y2="178" stroke="#fff" stroke-width="2.5"/>`;
+    b = `<path d="M18 92 L60 58 L100 92 L140 58 L182 92 V180 H18 Z" fill="#d7ece9" opacity=".75" stroke="#fff" stroke-width="3"/>${r}<line x1="18" y1="132" x2="182" y2="132" stroke="#fff" stroke-width="2"/><circle cx="46" cy="160" r="14" fill="${c}"/><circle cx="76" cy="164" r="11" fill="${shade(c,-15)}"/><circle cx="124" cy="158" r="15" fill="${c}"/><circle cx="156" cy="164" r="12" fill="${shade(c,-12)}"/>`; }
+  return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(LOCTYPES[type]||"Locatie")}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${lucht[0]}"/><stop offset="1" stop-color="${lucht[1]}"/></linearGradient></defs><rect width="200" height="200" fill="url(#${id})"/>${type==="theater"?"":`<circle cx="160" cy="34" r="16" fill="#fff" opacity=".45"/>`}<rect y="176" width="200" height="24" fill="${grond}"/>${b}<ellipse cx="100" cy="182" rx="90" ry="4" fill="#000" opacity=".1"/></svg>`;
+}
+function sprSvg(sp){
+  const id = "p"+(++gid), c = veiligeKleur(sp.kleur) || "#f3615a";
+  return `<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(sp.rol||"Spreker")}"><defs><radialGradient id="${id}" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="${shade(c,70)}"/><stop offset="1" stop-color="${shade(c,35)}"/></radialGradient></defs><rect width="200" height="200" fill="url(#${id})"/><path d="M60 0 L100 0 L150 200 L10 200 Z" fill="#fff" opacity=".18"/><circle cx="96" cy="84" r="30" fill="${shade(c,-25)}"/><path d="M40 200 Q42 132 96 126 Q150 132 152 200 Z" fill="${shade(c,-25)}"/><path d="M88 126 L96 150 L104 126" fill="#fff" opacity=".85"/>${sp.rol==="Artiest" ? `<g transform="translate(140 118)"><circle r="16" fill="#1f2430"/><circle r="5" fill="${c}"/></g>` : `<g transform="translate(140 120) rotate(20)"><rect x="-6" y="-22" width="12" height="22" rx="6" fill="#1f2430"/><rect x="-2" y="0" width="4" height="26" fill="#1f2430"/></g>`}<text x="18" y="186" font-family="Archivo,Inter,sans-serif" font-weight="800" font-size="20" fill="#fff" opacity=".95">${esc(initialen(sp.naam))}</text></svg>`;
+}
+const fotoOf = (o, svg) => o.fotoId && /^[A-Za-z0-9_\-.:]+$/.test(o.fotoId) ? `<img src="/_blob/${esc(o.fotoId)}" alt="${esc(o.naam)}" loading="lazy">` : svg;
+const locBeeld = l => fotoOf(l, locSvg(l.type, l.kleur));
+const sprBeeld = sp => fotoOf(sp, sprSvg(sp));
+const ster = o => o.gebruikt && o.beoordeling!=null ? ` · <span class="stars">★</span> ${num(o.beoordeling).toLocaleString("nl-NL")}` : "";
+function locKaart(l){
+  return `<article class="pcard" data-loc="${esc(l.id)}"><div class="pimg">${locBeeld(l)}${l.gebruikt ? "" : `<span class="pbadge new">Nog niet geboekt</span>`}</div>
+    <div class="pmeta"><div class="plev">${esc(l.plaats)} · ${esc(LOCTYPES[l.type]||l.type||"")}</div><div class="pname">${esc(l.naam)}</div>
+    <div class="pprice">${eur0(l.prijs)} <small>/ dag</small></div>
+    <div class="pfacts">tot ${num(l.staand)} staand · ${num(l.zittend)} zittend${ster(l)}</div>
+    ${l.laatstGeboekt ? `<div class="pfacts">Laatst geboekt ${fmtD(l.laatstGeboekt)} · ${(l.boekingen||[]).length}×</div>` : ""}</div></article>`;
+}
+function sprKaart(sp){
+  return `<article class="pcard" data-spr="${esc(sp.id)}"><div class="pimg">${sprBeeld(sp)}${sp.gebruikt ? "" : `<span class="pbadge new">Nog niet geboekt</span>`}</div>
+    <div class="pmeta"><div class="plev">${esc(sp.rol||"")} · ${esc((sp.onderwerpen||[]).slice(0,2).join(", "))}</div><div class="pname">${esc(sp.naam)}</div>
+    <div class="pprice">${eur0(sp.honorarium)} <small>+ ${eur0(sp.reiskosten)} reiskosten</small></div>
+    <div class="pfacts">${esc((sp.talen||[]).join(" / "))}${sp.regio ? " · "+esc(sp.regio) : ""}${ster(sp)}</div>
+    ${sp.laatstGeboekt ? `<div class="pfacts">Laatst geboekt ${fmtD(sp.laatstGeboekt)} · ${(sp.boekingen||[]).length}×</div>` : ""}</div></article>`;
+}
+const LSORT = {
+  aanbevolen:["Aanbevolen", (a,b) => num(b.beoordeling)-num(a.beoordeling) || num(a.prijs)-num(b.prijs)],
+  prijsop:["Prijs: laag naar hoog", (a,b) => num(a.prijs)-num(b.prijs)],
+  prijsaf:["Prijs: hoog naar laag", (a,b) => num(b.prijs)-num(a.prijs)],
+  cap:["Meeste gasten", (a,b) => num(b.staand)-num(a.staand)],
+  beoordeling:["Beste ervaring", (a,b) => num(b.beoordeling)-num(a.beoordeling)],
+  recent:["Laatst geboekt", (a,b) => String(b.laatstGeboekt||"").localeCompare(String(a.laatstGeboekt||""))]
+};
+const SSORT = {
+  aanbevolen:["Aanbevolen", (a,b) => num(b.beoordeling)-num(a.beoordeling) || num(a.honorarium)-num(b.honorarium)],
+  prijsop:["Honorarium: laag naar hoog", (a,b) => num(a.honorarium)-num(b.honorarium)],
+  prijsaf:["Honorarium: hoog naar laag", (a,b) => num(b.honorarium)-num(a.honorarium)],
+  beoordeling:["Beste ervaring", (a,b) => num(b.beoordeling)-num(a.beoordeling)],
+  recent:["Laatst geboekt", (a,b) => String(b.laatstGeboekt||"").localeCompare(String(a.laatstGeboekt||""))]
+};
+function secties(lijst, kaartFn, nieuwLabel){
+  const oud = lijst.filter(x => x.gebruikt), nieuw = lijst.filter(x => !x.gebruikt);
+  return `<h2 class="sec">Eerder geboekt <span>${oud.length}</span></h2><p class="sec-sub">Met onze eigen ervaring en de boekingsgeschiedenis.</p>
+  ${oud.length ? `<div class="pgrid">${oud.map(kaartFn).join("")}</div>` : `<p class="empty">Niets gevonden.</p>`}
+  <h2 class="sec">${nieuwLabel} <span>${nieuw.length}</span></h2><p class="sec-sub">Nog nooit geboekt.</p>
+  ${nieuw.length ? `<div class="pgrid">${nieuw.map(kaartFn).join("")}</div>` : `<p class="empty">Niets gevonden.</p>`}`;
+}
+function locLijst(){
+  const z = (V.lz||"").trim().toLowerCase(), min = num(V.lmin);
+  let l = Object.values(S.loc).filter(x => (!V.lt || x.type === V.lt) && (!min || num(x.staand) >= min || num(x.zittend) >= min) && (!z || [x.naam, x.plaats, x.adres, ...(x.faciliteiten||[])].some(v => String(v||"").toLowerCase().includes(z))));
+  l.sort(LSORT[V.lsort]?.[1] || LSORT.aanbevolen[1]);
+  return secties(l, locKaart, "Nieuwe locaties");
+}
+function rLocaties(){
+  const types = [...new Set(Object.values(S.loc).map(l => l.type))].filter(t => LOCTYPES[t]);
+  return `<div class="titelrij"><div><h1>Locaties</h1><p class="sub" style="margin:0">Alle locaties die jullie hebben geboekt of bekeken, met prijzen, capaciteit en jullie ervaring.</p></div><button class="btn" id="l-nieuw">+ Locatie toevoegen</button></div>
+  <div class="filters">
+    <div class="zoekbalk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="l-zoek" placeholder="Zoek op naam, plaats of faciliteit…" value="${esc(V.lz||"")}" aria-label="Zoek locatie"></div>
+    <div class="filtrow"><label class="mini">Min. gasten<input type="number" id="l-min" min="0" step="10" value="${esc(V.lmin||"")}" placeholder="bijv. 200"></label>
+    <div class="sortbox"><label for="l-sort" style="margin:0;font-weight:500">Sorteer op</label><select id="l-sort">${Object.entries(LSORT).map(([k,v]) => `<option value="${k}" ${V.lsort===k?"selected":""}>${v[0]}</option>`).join("")}</select></div></div>
+    <div class="subs"><button class="subc ${V.lt?"":"on"}" data-lt="">Alle types</button>${types.map(t => `<button class="subc ${V.lt===t?"on":""}" data-lt="${t}">${esc(LOCTYPES[t])}</button>`).join("")}</div>
+  </div>
+  <div id="llijst">${locLijst()}</div>`;
+}
+na.locaties = () => {
+  $("#l-zoek").oninput = e => { V.lz = e.target.value; $("#llijst").innerHTML = locLijst(); };
+  $("#l-min").oninput = e => { V.lmin = e.target.value; $("#llijst").innerHTML = locLijst(); };
+  $("#l-sort").onchange = e => { V.lsort = e.target.value; $("#llijst").innerHTML = locLijst(); };
+  document.querySelectorAll("[data-lt]").forEach(b => b.onclick = () => { V.lt = b.dataset.lt || null; render(); });
+  $("#l-nieuw").onclick = () => ga("form", {form:{col:"locaties"}});
+};
+function sprLijst(){
+  const z = (V.sz||"").trim().toLowerCase(), max = num(V.smax);
+  let l = Object.values(S.spr).filter(x => (!V.sr || x.rol === V.sr) && (!max || num(x.honorarium) <= max) && (!z || [x.naam, x.bureau, x.regio, ...(x.onderwerpen||[])].some(v => String(v||"").toLowerCase().includes(z))));
+  l.sort(SSORT[V.ssort]?.[1] || SSORT.aanbevolen[1]);
+  return secties(l, sprKaart, "Nieuwe sprekers en artiesten");
+}
+function rSprekers(){
+  return `<div class="titelrij"><div><h1>Sprekers & artiesten</h1><p class="sub" style="margin:0">Sprekers, dagvoorzitters en artiesten die jullie hebben geboekt of op het oog hebben.</p></div><button class="btn" id="s-nieuw">+ Spreker toevoegen</button></div>
+  <div class="filters">
+    <div class="zoekbalk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="s-zoek" placeholder="Zoek op naam, onderwerp of bureau…" value="${esc(V.sz||"")}" aria-label="Zoek spreker"></div>
+    <div class="filtrow"><label class="mini">Max. honorarium<input type="number" id="s-max" min="0" step="500" value="${esc(V.smax||"")}" placeholder="bijv. 3000"></label>
+    <div class="sortbox"><label for="s-sort" style="margin:0;font-weight:500">Sorteer op</label><select id="s-sort">${Object.entries(SSORT).map(([k,v]) => `<option value="${k}" ${V.ssort===k?"selected":""}>${v[0]}</option>`).join("")}</select></div></div>
+    <div class="subs"><button class="subc ${V.sr?"":"on"}" data-sr="">Iedereen</button>${SPRROL.map(r => `<button class="subc ${V.sr===r?"on":""}" data-sr="${r}">${r}s</button>`).join("")}</div>
+  </div>
+  <div id="slijst">${sprLijst()}</div>`;
+}
+na.sprekers = () => {
+  $("#s-zoek").oninput = e => { V.sz = e.target.value; $("#slijst").innerHTML = sprLijst(); };
+  $("#s-max").oninput = e => { V.smax = e.target.value; $("#slijst").innerHTML = sprLijst(); };
+  $("#s-sort").onchange = e => { V.ssort = e.target.value; $("#slijst").innerHTML = sprLijst(); };
+  document.querySelectorAll("[data-sr]").forEach(b => b.onclick = () => { V.sr = b.dataset.sr || null; render(); });
+  $("#s-nieuw").onclick = () => ga("form", {form:{col:"sprekers"}});
+};
+
+/* --- detailpagina's --- */
+function boekHistorie(o){
+  const b = [...(o.boekingen||[])].sort((x,y) => String(y.datum).localeCompare(String(x.datum)));
+  return `<h3 style="margin-top:22px">Eerdere boekingen <span style="font:500 14px Inter;color:var(--muted)">${b.length}</span></h3>
+  ${b.length ? `<div class="scroll"><table class="t"><thead><tr><th>Datum</th><th>Project</th><th class="n">Prijs</th></tr></thead><tbody>${b.map(x => `<tr><td>${fmtD(x.datum)}</td><td>${esc(x.project)}</td><td class="n">${eur0(x.prijs)}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty" style="margin:0">Nog nooit geboekt.</p>`}`;
+}
+function reviewBlok(o){
+  return `<div class="review" id="review">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Wat vonden wij ervan?</h3><button class="btn ghost sm noprint" id="rv-edit">Bewerken</button></div>
+    ${o.gebruikt && o.beoordeling!=null ? `<div class="stars" style="font-size:18px;margin-top:6px">${sterren(o.beoordeling)} <span style="color:var(--ink);font-size:15px">${num(o.beoordeling).toLocaleString("nl-NL")} / 5</span></div>` : `<div style="margin-top:6px;color:var(--ink2)">Nog geen ervaring mee.</div>`}
+    ${o.notitie ? `<p>${esc(o.notitie)}</p>` : ""}</div>`;
+}
+function bindReview(col, o){
+  $("#rv-edit").onclick = () => {
+    $("#review").innerHTML = `<h3 style="margin:0">Ervaring met ${esc(o.naam)}</h3>
+      <label class="check"><input type="checkbox" id="rv-g" ${o.gebruikt?"checked":""}> We hebben dit eerder geboekt</label>
+      <label for="rv-b">Beoordeling</label><select id="rv-b">${[5,4.5,4,3.5,3,2.5,2,1.5,1].map(v=>`<option value="${v}" ${num(o.beoordeling)===v?"selected":""}>${sterren(v)} ${v.toLocaleString("nl-NL")}</option>`).join("")}</select>
+      <label for="rv-n">Notitie</label><textarea id="rv-n">${esc(o.notitie||"")}</textarea>
+      <div class="row" style="margin-top:14px"><button class="btn" id="rv-save">Opslaan</button><button class="btn ghost" id="rv-cancel">Annuleren</button></div>`;
+    $("#rv-cancel").onclick = () => render();
+    $("#rv-save").onclick = async () => { const g = $("#rv-g").checked; await put(col, o.id, {...o, gebruikt:g, beoordeling:g ? num($("#rv-b").value) : null, notitie:$("#rv-n").value.trim()}); toast("Ervaring opgeslagen"); render(); };
+  };
+}
+function projectKiezer(soort){
+  const pr = Object.values(S.proj).sort((a,b) => String(b.aangemaakt).localeCompare(String(a.aangemaakt)));
+  return `<div class="card koppel"><h3>${soort==="loc" ? "Beschikbaarheid aanvragen" : "Boekingsaanvraag doen"}</h3>
+    <p style="margin:0 0 6px;color:var(--ink2);font-size:14px">Koppel aan een project. Er staat dan een aanvraagmail klaar om te controleren en goed te keuren.</p>
+    <label for="kp-proj">Project</label><select id="kp-proj"><option value="">+ Nieuw project</option>${pr.map(p => `<option value="${esc(p.id)}">${esc(p.naam)}${p.datum ? " · "+fmtD(p.datum) : ""}</option>`).join("")}</select>
+    <div id="kp-nieuw"><label for="kp-naam">Projectnaam</label><input type="text" id="kp-naam" placeholder="bijv. Jubileumfeest 2027"><label for="kp-datum">Datum evenement</label><input type="date" id="kp-datum"></div>
+    ${soort==="loc" ? `<label for="kp-gasten">Aantal gasten</label><input type="number" id="kp-gasten" min="0" step="10" placeholder="bijv. 250">` : `<label for="kp-duur">Gewenste duur / tijdslot</label><input type="text" id="kp-duur" placeholder="bijv. keynote van 45 minuten, 10.00 uur">`}
+    <button class="btn full" id="kp-go" style="margin-top:14px">Toevoegen aan project</button></div>`;
+}
+function bindKiezer(soort, o){
+  const sel = $("#kp-proj"), nw = $("#kp-nieuw");
+  sel.onchange = () => nw.classList.toggle("hidden", !!sel.value);
+  $("#kp-go").onclick = async () => {
+    const extra = soort==="loc" ? {gasten:num($("#kp-gasten").value)||null} : {duur:$("#kp-duur").value.trim()};
+    if(!sel.value && !$("#kp-naam").value.trim()) return toast("Geef het nieuwe project een naam");
+    await koppelAanProject(soort, o, sel.value, $("#kp-naam").value.trim(), $("#kp-datum").value, extra);
+  };
+}
+function bindFoto(col, o){
+  const fb = $("#foto"); if(!fb) return;
+  fb.onclick = () => { const i = $("#fotoinput"); i.value = ""; i.onchange = async () => {
+    const f = i.files[0]; if(!f) return; fb.disabled = true; fb.textContent = "Uploaden…";
+    try{ const r = await assets.upload(f); await put(col, o.id, {...o, fotoId:r.id}); toast("Foto opgeslagen"); }
+    catch(e){ toast("Uploaden mislukt"); fb.disabled = false; fb.textContent = "Foto uploaden"; } }; i.click(); };
+}
+function rLocatie(){
+  const l = S.loc[V.loc]; if(!l) return `<p class="empty">Deze locatie bestaat niet meer.</p><button class="btn ghost" data-go="locaties">Terug</button>`;
+  return `<div class="crumb"><button data-go="locaties">Locaties</button> / ${esc(l.naam)}</div>
+  <div class="pp"><div><div class="ppimg">${locBeeld(l)}</div>${assets ? `<div class="row noprint" style="margin-top:10px"><button class="btn ghost sm" id="foto">Foto uploaden</button></div>` : ""}${projectKiezer("loc")}</div>
+  <div>
+    <div class="pplev">${esc(l.plaats)} · ${esc(LOCTYPES[l.type]||"")} ${l.gebruikt ? `<span class="pill p-mine">Eerder geboekt</span>` : `<span class="pill p-new">Nog niet geboekt</span>`}</div>
+    <h1 style="margin-top:6px">${esc(l.naam)}</h1>
+    <div class="ppprice">${eur0(l.prijs)} <span style="font:500 16px Inter;color:var(--muted)">${esc(l.prijsInfo||"per dag")}</span></div>
+    <table class="specs">
+      <tr><th>Adres</th><td>${esc(l.adres||"–")}</td></tr>
+      <tr><th>Capaciteit</th><td>${num(l.staand)} staand · ${num(l.zittend)} zittend</td></tr>
+      <tr><th>Faciliteiten</th><td>${(l.faciliteiten||[]).length ? (l.faciliteiten||[]).map(f => `<span class="fac">${esc(f)}</span>`).join("") : "–"}</td></tr>
+      <tr><th>Contact</th><td>${esc(l.contact||"")}${l.email ? "<br>"+esc(l.email) : ""}${l.telefoon ? "<br>"+esc(l.telefoon) : ""}</td></tr>
+    </table>
+    ${reviewBlok(l)}${boekHistorie(l)}
+    <div class="row" style="margin-top:18px"><button class="btn ghost sm" id="bewerk">Gegevens bewerken</button></div>
+  </div></div>`;
+}
+na.locatie = () => { const l = S.loc[V.loc]; if(!l) return; bindReview("locaties", l); bindKiezer("loc", l); bindFoto("locaties", l); $("#bewerk").onclick = () => ga("form", {form:{col:"locaties", id:l.id}}); };
+function rSpreker(){
+  const sp = S.spr[V.spr]; if(!sp) return `<p class="empty">Deze spreker bestaat niet meer.</p><button class="btn ghost" data-go="sprekers">Terug</button>`;
+  return `<div class="crumb"><button data-go="sprekers">Sprekers</button> / ${esc(sp.naam)}</div>
+  <div class="pp"><div><div class="ppimg">${sprBeeld(sp)}</div>${assets ? `<div class="row noprint" style="margin-top:10px"><button class="btn ghost sm" id="foto">Foto uploaden</button></div>` : ""}${projectKiezer("spr")}</div>
+  <div>
+    <div class="pplev">${esc(sp.rol||"")} ${sp.gebruikt ? `<span class="pill p-mine">Eerder geboekt</span>` : `<span class="pill p-new">Nog niet geboekt</span>`}</div>
+    <h1 style="margin-top:6px">${esc(sp.naam)}</h1>
+    <div class="ppprice">${eur0(sp.honorarium)} <span style="font:500 16px Inter;color:var(--muted)">honorarium + ${eur0(sp.reiskosten)} reiskosten</span></div>
+    <table class="specs">
+      <tr><th>Onderwerpen</th><td>${(sp.onderwerpen||[]).map(f => `<span class="fac">${esc(f)}</span>`).join("") || "–"}</td></tr>
+      <tr><th>Talen</th><td>${esc((sp.talen||[]).join(", ")||"–")}</td></tr>
+      <tr><th>Regio</th><td>${esc(sp.regio||"–")}</td></tr>
+      <tr><th>Boeken via</th><td>${esc(sp.bureau||"–")}${sp.email ? "<br>"+esc(sp.email) : ""}${sp.telefoon ? "<br>"+esc(sp.telefoon) : ""}</td></tr>
+    </table>
+    ${reviewBlok(sp)}${boekHistorie(sp)}
+    <div class="row" style="margin-top:18px"><button class="btn ghost sm" id="bewerk">Gegevens bewerken</button></div>
+  </div></div>`;
+}
+na.spreker = () => { const sp = S.spr[V.spr]; if(!sp) return; bindReview("sprekers", sp); bindKiezer("spr", sp); bindFoto("sprekers", sp); $("#bewerk").onclick = () => ga("form", {form:{col:"sprekers", id:sp.id}}); };
+
+/* --- formulier: toevoegen of bewerken --- */
+const VELDEN = {
+  locaties:[["naam","Naam locatie","text",true],["plaats","Plaats","text",true],["adres","Adres","text"],["type","Type","type"],["staand","Max. gasten staand","number"],["zittend","Max. gasten zittend","number"],["prijs","Prijs (€)","number"],["prijsInfo","Toelichting prijs","text","bijv. per dag, excl. catering"],["faciliteiten","Faciliteiten (komma's ertussen)","lijst","bijv. Parkeren, Catering, Podium"],["contact","Contactpersoon","text"],["email","E-mail","email"],["telefoon","Telefoon","text"]],
+  sprekers:[["naam","Naam","text",true],["rol","Rol","rol"],["onderwerpen","Onderwerpen (komma's ertussen)","lijst","bijv. Leiderschap, Duurzaamheid"],["honorarium","Honorarium (€)","number"],["reiskosten","Reiskosten (€)","number"],["talen","Talen (komma's ertussen)","lijst","bijv. Nederlands, Engels"],["regio","Regio","text"],["bureau","Boeken via (bureau of direct)","text"],["email","E-mail","email"],["telefoon","Telefoon","text"]]
+};
+function rForm(){
+  const {col, id} = V.form || {}, o = id ? (col==="locaties" ? S.loc[id] : S.spr[id]) : {};
+  if(!VELDEN[col]) return `<p class="empty">Onbekend formulier.</p>`;
+  const veld = ([k, label, type, req]) => {
+    const v = o?.[k];
+    if(type === "type") return `<label for="fv-${k}">${label}</label><select id="fv-${k}">${Object.entries(LOCTYPES).map(([t,n]) => `<option value="${t}" ${v===t?"selected":""}>${n}</option>`).join("")}</select>`;
+    if(type === "rol") return `<label for="fv-${k}">${label}</label><select id="fv-${k}">${SPRROL.map(r => `<option ${v===r?"selected":""}>${r}</option>`).join("")}</select>`;
+    return `<label for="fv-${k}">${label}${req===true?" *":""}</label><input id="fv-${k}" type="${type==="lijst"?"text":type}" value="${esc(Array.isArray(v) ? v.join(", ") : (v ?? ""))}" ${typeof req==="string" ? `placeholder="${esc(req)}"` : ""}>`;
+  };
+  const wat = col==="locaties" ? "locatie" : "spreker";
+  return `<div class="crumb"><button data-go="${col}">${col==="locaties"?"Locaties":"Sprekers"}</button> / ${id ? "Bewerken" : "Toevoegen"}</div>
+  <div class="card formcard"><h1>${id ? esc(o.naam)+" bewerken" : "Nieuwe "+wat}</h1>
+    <div class="formgrid">${VELDEN[col].map(veld).join("")}</div>
+    <label class="check"><input type="checkbox" id="fv-gebruikt" ${o?.gebruikt?"checked":""}> We hebben deze ${wat} eerder geboekt</label>
+    <div class="row" style="margin-top:16px"><button class="btn" id="fv-save">Opslaan</button><button class="btn ghost" id="fv-annuleer">Annuleren</button>${id ? `<button class="btn ghost" id="fv-weg" style="margin-left:auto">Verwijderen</button>` : ""}</div></div>`;
+}
+na.form = () => {
+  const {col, id} = V.form, o = id ? (col==="locaties" ? S.loc[id] : S.spr[id]) : {};
+  $("#fv-annuleer").onclick = () => history.length && id ? ga(col==="locaties"?"locatie":"spreker", col==="locaties"?{loc:id}:{spr:id}) : ga(col);
+  $("#fv-save").onclick = async () => {
+    const d = {...(o||{})};
+    for(const [k,,type] of VELDEN[col]){ const v = $("#fv-"+k).value.trim(); d[k] = type==="number" ? num(v) : type==="lijst" ? v.split(",").map(x => x.trim()).filter(Boolean) : v; }
+    if(!d.naam) return toast("Vul een naam in");
+    d.gebruikt = $("#fv-gebruikt").checked; d.boekingen ||= []; d.beoordeling ??= null; d.laatstGeboekt ??= null;
+    const nid = id || nieuweId(col==="locaties" ? "LO" : "SP");
+    await put(col, nid, d); toast("Opgeslagen");
+    ga(col==="locaties" ? "locatie" : "spreker", col==="locaties" ? {loc:nid} : {spr:nid});
+  };
+  const weg = $("#fv-weg");
+  if(weg) weg.onclick = async () => { if(!weg.dataset.zeker){ weg.dataset.zeker = "1"; weg.textContent = "Zeker weten?"; return; } await verwijder(col, id); ga(col); };
+};
+
+/* --- koppelen aan project --- */
+function locMail(l, p, extra, afz){
+  return `Beste ${l.contact || l.naam},
+
+Voor ons evenement "${p.naam}"${p.datum ? ` op ${fmtD(p.datum)}` : ""} zijn we op zoek naar een locatie${extra?.gasten ? ` voor ongeveer ${extra.gasten} gasten` : ""}. Is ${l.naam}${p.datum ? " op die datum" : ""} beschikbaar?
+
+Graag ontvangen we een offerte met:
+- de huurprijs, inclusief op- en afbouwtijd
+- wat er is inbegrepen (meubilair, techniek, catering)
+- eventuele voorwaarden of verplichte leveranciers
+
+Alvast bedankt, we horen graag van u.
+
+Met vriendelijke groet,
+
+${afz || "[naam]"}
+${S.ws?.naam || "Isabeltijgers"}`;
+}
+function sprMail(sp, p, extra, afz){
+  return `Beste ${sp.bureau && sp.bureau !== "Direct" ? sp.bureau : sp.naam},
+
+Voor ons evenement "${p.naam}"${p.datum ? ` op ${fmtD(p.datum)}` : ""} willen we graag ${sp.naam} boeken als ${String(sp.rol||"spreker").toLowerCase()}${(sp.onderwerpen||[]).length ? ` over ${sp.onderwerpen[0].toLowerCase()}` : ""}${extra?.duur ? ` (${extra.duur})` : ""}. Is ${sp.naam}${p.datum ? " op die datum" : ""} beschikbaar?
+
+Graag horen we:
+- het honorarium en eventuele reiskosten
+- wat er nodig is aan techniek en voorbereiding
+- de voorwaarden voor annulering
+
+Alvast bedankt, we horen graag van u.
+
+Met vriendelijke groet,
+
+${afz || "[naam]"}
+${S.ws?.naam || "Isabeltijgers"}`;
+}
+async function koppelAanProject(soort, o, projId, nieuwNaam, datum, extra){
+  const veld = soort==="loc" ? "locaties" : "sprekers", key = soort + "_" + o.id, afz = await naam(S.uid);
+  let p = projId ? S.proj[projId] : null, nieuw = !p;
+  if(nieuw) p = {id:nieuweId("PR"), naam:nieuwNaam, datum:datum||null, budget:null, type:"handmatig", aangemaakt:new Date().toISOString(), door:S.uid||null, regels:[], levs:[], transport:0, totaal:0, verzekerd:0, levertijd:0, mails:{}, locaties:{}, sprekers:{}};
+  const entry = {prijs: soort==="loc" ? num(o.prijs) : num(o.honorarium) + num(o.reiskosten), status:"aangevraagd", ...(extra?.gasten ? {gasten:extra.gasten} : {}), ...(extra?.duur ? {duur:extra.duur} : {})};
+  const mail = {aan:o.email||"", onderwerp:`${soort==="loc" ? "Beschikbaarheid locatie" : "Boekingsaanvraag"} ${p.naam}${p.datum ? " – "+fmtD(p.datum) : ""}`, tekst: soort==="loc" ? locMail(o, p, extra, afz) : sprMail(o, p, extra, afz), status:"concept"};
+  if(nieuw){ p[veld][o.id] = entry; p.mails[key] = mail; await put("projecten", p.id, p); }
+  else await patch("projecten", p.id, {[veld]:{[o.id]:entry}, mails:{[key]:mail}});
+  toast(`${o.naam} toegevoegd aan ${p.naam}. Controleer de aanvraagmail.`);
+  ga("projecten", {proj:p.id});
+}
+async function markeerGeboekt(p, soort, id){
+  const veld = soort==="loc" ? "locaties" : "sprekers", o = (soort==="loc" ? S.loc : S.spr)[id], e = p[veld]?.[id]; if(!e) return;
+  await patch("projecten", p.id, {[veld]:{[id]:{...e, status:"geboekt"}}});
+  if(o){ const datum = p.datum || vandaag(); await put(veld, id, {...o, gebruikt:true, laatstGeboekt:datum, boekingen:[...(o.boekingen||[]), {datum, project:p.naam, prijs:num(e.prijs)}]}); }
+  toast("Gemarkeerd als geboekt en toegevoegd aan de boekingsgeschiedenis");
+}
+async function haalUitProject(p, soort, id){
+  const veld = soort==="loc" ? "locaties" : "sprekers", n = JSON.parse(JSON.stringify(p));
+  delete n[veld][id]; delete n.mails[soort + "_" + id]; delete n.id;
+  await put("projecten", p.id, n);
+}
+
+/* ============================================================
    PROJECTEN + OFFERTEAANVRAAG-MAILS
    ============================================================ */
 function mailTekst(l, regels, p, afzender){
@@ -863,48 +1512,58 @@ Alvast bedankt, we horen graag van u.
 Met vriendelijke groet,
 
 ${afzender || "[naam]"}
-Isabeltijgers`;
+${S.ws?.naam || "Isabeltijgers"}`;
 }
 async function maakProject(key){
   const c = opties[key]; if(!c) return;
   const id = nieuweId("PR"), afzender = await naam(S.uid);
   const p = {naam:(V.aNaam||"").trim() || "Project "+fmtD(vandaag()), datum:V.aDatum||null, budget:opties.budget<Infinity?opties.budget:null, type:key, aangemaakt:new Date().toISOString(), door:S.uid||null,
     regels:c.regels.map(r => ({art:r.art,q:r.q,pid:r.pid,lev:r.lev,naam:r.naam,prijs:r.prijs,verz:r.verz,levertijd:r.levertijd,datum:r.datum||null})),
-    levs:c.levs, transport:c.transport, totaal:c.totaal, verzekerd:c.verzekerd, levertijd:c.levertijd, mails:{}};
+    levs:c.levs, transport:c.transport, totaal:c.totaal, verzekerd:c.verzekerd, levertijd:c.levertijd, mails:{}, locaties:{}, sprekers:{}};
   for(const l of c.levs){ const L = lev(l); p.mails[l] = {aan:L.email||"", onderwerp:`Offerteaanvraag ${p.naam}${p.datum?" – "+fmtD(p.datum):""}`, tekst:mailTekst(L, p.regels.filter(r=>r.lev===l), p, afzender), status:"concept"}; }
   await put("projecten", id, p);
   S.mand = {}; S.snel = {}; bewaarMand(); opties = null;
   toast("Project aangemaakt. Controleer de offerteaanvragen.");
   ga("projecten", {proj:id});
 }
+const extraKosten = p => [...Object.values(p.locaties||{}), ...Object.values(p.sprekers||{})].reduce((t,e) => t + num(e.prijs), 0);
+const ontvanger = k => k.startsWith("loc_") ? (S.loc[k.slice(4)]?.naam || "Locatie") : k.startsWith("spr_") ? (S.spr[k.slice(4)]?.naam || "Spreker") : lev(k).naam;
 function rProjecten(){
   const lijst = Object.values(S.proj).sort((a,b) => String(b.aangemaakt).localeCompare(String(a.aangemaakt)));
-  if(!lijst.length) return `<h1>Projecten</h1><p class="sub">Maak een project vanuit een voorstel op de pagina Nieuwe aanvraag.</p><div class="card empty">Nog geen projecten.</div>`;
+  if(!lijst.length) return `<h1>Projecten</h1><p class="sub">Maak een project vanuit een voorstel op de pagina Nieuwe aanvraag, of koppel een locatie of spreker aan een nieuw project.</p><div class="card empty">Nog geen projecten.</div>`;
   if(!S.proj[V.proj]) V.proj = lijst[0].id;
   const p = S.proj[V.proj];
   const st = m => m.status==="verzonden" ? "verzonden" : m.status==="goedgekeurd" ? "goedgekeurd" : "concept";
   const telling = Object.values(p.mails||{}).reduce((t,m) => (t[st(m)]++, t), {concept:0, goedgekeurd:0, verzonden:0});
   const perLev = (p.levs||[]).map(l => { const r = (p.regels||[]).filter(x=>x.lev===l); return {l, r, verz:r.reduce((s,x)=>s+num(x.verz)*num(x.q),0)}; });
   return `<h1>Projecten</h1><p class="sub">Elk project heeft een verzekeringsoverzicht en offerteaanvragen die eerst gecontroleerd en goedgekeurd worden.</p>
-  <div class="two" style="grid-template-columns:300px minmax(0,1fr)">
+  <div class="two projgrid">
     <div class="plist">${lijst.map(x => { const ms = Object.values(x.mails||{}); const v = ms.filter(m=>m.status==="verzonden").length;
-      return `<div class="card ${x.id===p.id?"on":""}" data-proj="${esc(x.id)}"><b>${esc(x.naam)}</b><div style="font-size:14px;color:var(--ink2)">${x.datum?fmtD(x.datum)+" · ":""}${eur0(x.totaal)}</div><div style="font-size:13px;color:var(--muted)">${v}/${ms.length} aanvragen verstuurd</div></div>`; }).join("")}</div>
+      return `<div class="card ${x.id===p.id?"on":""}" data-proj="${esc(x.id)}"><b>${esc(x.naam)}</b><div style="font-size:14px;color:var(--ink2)">${x.datum?fmtD(x.datum)+" · ":""}${eur0(num(x.totaal)+extraKosten(x))}</div><div style="font-size:13px;color:var(--muted)">${v}/${ms.length} aanvragen verstuurd</div></div>`; }).join("")}</div>
     <div class="card">
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(p.naam)}</h2><div class="row noprint"><button class="btn ghost sm" id="print">Afdrukken</button><button class="btn ghost sm" id="pdel">Verwijderen</button></div></div>
       <p style="color:var(--ink2);margin:4px 0 0;font-size:14px">${p.datum?"Evenement "+fmtD(p.datum)+" · ":""}Aangemaakt ${fmtD(p.aangemaakt)}<span id="door"></span>${p.budget?" · Budget "+eur0(p.budget):""}</p>
-      <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="kpi"><span>Totaalprijs</span><b>${eur0(p.totaal)}</b></div><div class="kpi"><span>Levertijd</span><b>${wd(p.levertijd)}</b></div><div class="kpi" style="background:var(--ink);color:#fff"><span style="color:#c8ccd4">Te verzekeren</span><b>${eur0(p.verzekerd)}</b></div></div>
-      <h3 style="margin-top:20px">Verzekeringsoverzicht</h3>
+      <div class="kpis kpi3"><div class="kpi"><span>Totaal${extraKosten(p) ? " (incl. locatie & sprekers)" : ""}</span><b>${eur0(num(p.totaal)+extraKosten(p))}</b></div><div class="kpi"><span>Materiaal</span><b>${eur0(p.totaal)}</b></div><div class="kpi" style="background:var(--ink);color:#fff"><span style="color:#c8ccd4">Te verzekeren</span><b>${eur0(p.verzekerd)}</b></div></div>
+      ${lsBlok(p)}
+      ${(p.regels||[]).length ? `<h3 style="margin-top:20px">Verzekeringsoverzicht materiaal</h3>
       <div class="scroll"><table class="t"><thead><tr><th>Leverancier / artikel</th><th class="n">Aantal</th><th class="n">Waarde p/st</th><th class="n">Verzekerd</th></tr></thead><tbody>
       ${perLev.map(g => `<tr><td colspan="3"><b>${esc(lev(g.l).naam)}</b></td><td class="n"><b>${eur0(g.verz)}</b></td></tr>${g.r.map(r=>`<tr><td style="padding-left:18px">${esc(artNaam(r.art))}</td><td class="n">${num(r.q)}</td><td class="n">${eur(r.verz)}</td><td class="n">${eur0(num(r.verz)*num(r.q))}</td></tr>`).join("")}`).join("")}
-      <tr><td colspan="3"><b>Totaal</b></td><td class="n"><b>${eur0(p.verzekerd)}</b></td></tr></tbody></table></div>
-      <h3 style="margin-top:26px">Offerteaanvragen <span style="font:500 14px Inter;color:var(--muted)">· ${telling.concept} te controleren · ${telling.goedgekeurd} goedgekeurd · ${telling.verzonden} verstuurd</span></h3>
+      <tr><td colspan="3"><b>Totaal</b></td><td class="n"><b>${eur0(p.verzekerd)}</b></td></tr></tbody></table></div>` : `<div class="info">Er zit nog geen materiaal in dit project. Stel een aanvraag samen via <b>Nieuwe aanvraag</b>.</div>`}
+      <h3 style="margin-top:26px">Aanvragen <span style="font:500 14px Inter;color:var(--muted)">· ${telling.concept} te controleren · ${telling.goedgekeurd} goedgekeurd · ${telling.verzonden} verstuurd</span></h3>
       <div class="info noprint">Controleer elke mail, vink aan dat je hem hebt gecontroleerd en keur hem goed. Daarna kun je hem versturen. Automatisch versturen werkt zodra Gmail of Outlook aan Claude is gekoppeld.</div>
-      ${(p.levs||[]).map(l => mailKaart(p, l, (p.mails||{})[l] || {})).join("")}
+      ${[...(p.levs||[]), ...Object.keys(p.mails||{}).filter(k => k.startsWith("loc_") || k.startsWith("spr_"))].map(l => mailKaart(p, l, (p.mails||{})[l] || {})).join("")}
     </div>
   </div>`;
 }
+function lsBlok(p){
+  const rij = (soort, id, e) => { const o = (soort==="loc" ? S.loc : S.spr)[id] || {naam:"(verwijderd)"};
+    return `<tr><td><button class="linkbtn" style="padding:0" data-${soort}="${esc(id)}">${esc(o.naam)}</button><small style="display:block;color:var(--muted)">${soort==="loc" ? "Locatie"+(e.gasten ? " · "+e.gasten+" gasten" : "") : esc(o.rol||"Spreker")+(e.duur ? " · "+esc(e.duur) : "")}</small></td><td class="n">${eur0(e.prijs)}</td><td>${e.status==="geboekt" ? `<span class="pill p-mine">Geboekt</span>` : `<span class="pill st-concept">Aangevraagd</span>`}</td><td class="n noprint">${e.status!=="geboekt" ? `<button class="btn ghost sm" data-boek="${soort}:${esc(id)}">Geboekt</button> ` : ""}<button class="x" data-uit="${soort}:${esc(id)}" aria-label="Uit project halen">×</button></td></tr>`; };
+  const r = [...Object.entries(p.locaties||{}).map(([id,e]) => rij("loc", id, e)), ...Object.entries(p.sprekers||{}).map(([id,e]) => rij("spr", id, e))];
+  return `<h3 style="margin-top:20px">Locatie & sprekers</h3>${r.length ? `<div class="scroll"><table class="t"><thead><tr><th>Naam</th><th class="n">Prijs</th><th>Status</th><th></th></tr></thead><tbody>${r.join("")}</tbody></table></div>` : ""}
+  <div class="row noprint" style="margin-top:8px"><button class="btn ghost sm" data-go="locaties">+ Locatie kiezen</button><button class="btn ghost sm" data-go="sprekers">+ Spreker kiezen</button></div>`;
+}
 function mailKaart(p, l, m){
-  const s = m.status || "concept", L = lev(l), dis = s!=="concept" ? "disabled" : "";
+  const s = m.status || "concept", L = {naam:ontvanger(l)}, dis = s!=="concept" ? "disabled" : "";
   const href = "mailto:" + encodeURIComponent(m.aan||"") + "?subject=" + encodeURIComponent(m.onderwerp||"") + "&body=" + encodeURIComponent(m.tekst||"");
   return `<div class="mail" data-ml="${esc(l)}">
     <div class="row" style="justify-content:space-between"><b>${esc(L.naam)}</b><span class="pill st-${s}">${s==="concept"?"Te controleren":s==="goedgekeurd"?"Goedgekeurd":"Verstuurd"}</span></div>
@@ -922,6 +1581,8 @@ na.projecten = () => {
   $("#print").onclick = () => { try{ window.print(); }catch(e){ toast("Afdrukken kan niet in deze weergave"); } };
   $("#pdel").onclick = async (e) => { const b = e.currentTarget; if(b.dataset.zeker){ await verwijder("projecten", p.id); V.proj=null; render(); } else { b.dataset.zeker="1"; b.textContent="Zeker weten?"; } };
   if(p.door) naam(p.door).then(n => { const d=$("#door"); if(d && n) d.textContent = " door " + n; });
+  document.querySelectorAll("[data-boek]").forEach(b => b.onclick = () => { const [so, id] = b.dataset.boek.split(":"); markeerGeboekt(p, so, id); });
+  document.querySelectorAll("[data-uit]").forEach(b => b.onclick = () => { if(!b.dataset.zeker){ b.dataset.zeker = "1"; b.textContent = "?"; b.title = "Klik nogmaals om te verwijderen"; return; } const [so, id] = b.dataset.uit.split(":"); haalUitProject(p, so, id); });
   document.querySelectorAll("[data-ml]").forEach(box => {
     const l = box.dataset.ml, m = (p.mails||{})[l] || {};
     const vals = () => ({aan:box.querySelector(".m-aan").value.trim(), onderwerp:box.querySelector(".m-ond").value, tekst:box.querySelector(".m-txt").value});

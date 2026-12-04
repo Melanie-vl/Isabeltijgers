@@ -21,3 +21,15 @@ Buiten Claude, bijvoorbeeld via GitHub Pages, draait de pagina in **demo-modus**
 - **Mails versturen:** dit gebeurt nu via *Open in mailprogramma* of *Kopieer tekst*, daarna markeer je de mail als verstuurd. Automatisch versturen na goedkeuring vraagt een gekoppelde Gmail- of Outlook-koppeling, of een eigen backend.
 
 Alle leveranciers en prijzen zijn **verzonnen voorbeelddata**.
+
+## Nieuw: accounts, locaties en sprekers
+
+- **Account per bedrijf.** Je maakt een account en een bedrijfsomgeving aan (bijvoorbeeld Isabeltijgers) en nodigt collega's uit met een uitnodigingscode. Iedereen ziet alleen de leveranciers, locaties, sprekers en projecten van het eigen bedrijf.
+  - In Claude log je in met je Claude-account.
+  - Buiten Claude (GitHub Pages) werkt een demo-login: accounts en gegevens staan dan alleen in die browser, zonder echte beveiliging.
+- **Locaties:** eerder geboekte en nieuwe locaties, met zoeken, filters (type, minimaal aantal gasten), sorteren, capaciteit, faciliteiten, jullie ervaring en de boekingsgeschiedenis.
+- **Sprekers & artiesten:** sprekers, dagvoorzitters en artiesten met honorarium, onderwerpen, eigen ervaring en de boekingsgeschiedenis.
+- Locaties en sprekers koppel je aan een project. Er staat dan een aanvraagmail klaar. "Geboekt" zet de boeking in de geschiedenis.
+- **Mobiel:** een navigatiebalk onderaan en alle schermen passend op een telefoon.
+
+In de echte versie (Supabase) controleert de database zelf wie lid is van een bedrijf. In dit prototype is de uitnodigingscode de sleutel.
